@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tenant Dashboard</title>
+</head>
+<body>
+    <h1>Witaj w panelu tenanta</h1>
+    <p>To jest dashboard dla schematu: <strong>{{ tenant.schema_name }}</strong></p>
+    <p>Nazwa organizacji: {{ tenant.name }}</p>
+    <a href="{% url 'account_logout' %}">Wyloguj się</a>
+</body>
+</html>

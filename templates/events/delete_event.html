@@ -1,0 +1,83 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Usuń wydarzenie" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Blog</a>
+            </li>
+            <li class="breadcrumb-item active">Usuń wydarzenie</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Usuń wydarzenie</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-12 text-center">
+              <p>Czy na pewno chcesz usunąć wydarzenie "{{ event.title }}"?</p>
+              <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Usuń</button>
+                <a href="{% url 'events:event_detail' tenant_path=request.tenant.schema_name event_id=event.id %}" class="btn btn-secondary">Anuluj</a>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+{% endblock %}

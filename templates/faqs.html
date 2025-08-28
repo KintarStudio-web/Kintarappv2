@@ -1,0 +1,564 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block head_title %}{% trans "Home" %}{% endblock head_title %}
+
+{% block css %}
+<!-- This file stores project-specific CSS -->
+<!-- App css -->
+<link href="{% static 'css/config/default/bootstrap.min.css' %}" rel="stylesheet" type="text/css"
+id="bs-default-stylesheet" />
+
+<!-- icons -->
+<link href="{% static 'css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+<!-- Custom  sCss -->
+<link href="{% static 'css/landing.min.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block page_content %}
+    <!--Navbar Start-->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom sticky sticky-dark">
+      <div class="container-fluid">
+          <!-- LOGO -->
+          <a class="logo text-uppercase" href="{% url 'home' %}">
+              <img src="{% static 'images/logo-light.png' %}" alt="" class="logo-light" height="21">
+              <img src="{% static 'images/logo-dark.png' %}" alt="" class="logo-dark" height="21">
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+              <i class="mdi mdi-menu"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+              <ul class="navbar-nav mx-auto navbar-center" id="mySidenav">
+                  <li class="nav-item active">
+                      <a href="#home" class="nav-link">Home</a>
+                  </li>
+                  {% if request.user.is_authenticated %}
+
+                  {% else %}
+                  <li class="nav-item">
+                      <a href="#features" class="nav-link">Dostępne funcje</a>
+                  </li>
+                  {% endif %}
+                  <li class="nav-item">
+                      <a href="{% url 'tabela_planow' %}" class="nav-link">Tabela planów</a>
+                  </li>
+                  <li class="nav-item">
+                      <a href="#" class="nav-link">Aktualności</a>
+                  </li>
+                  <li class="nav-item">
+                      <a href="{% url 'pomoc' %}" class="nav-link">Centrum pomocy</a>
+                  </li>
+              </ul>
+              {% if request.user.is_authenticated %}
+                  {% if user.is_owner or user.is_admin %}
+                  <a class="btn btn-primary navbar-btn ms-2" href="/app/dashboard">
+                      <i class="fe-shopping-bag me-1"></i>
+                      Panel administracyjny
+                  </a>
+                  {% endif %}
+                  <a class="btn btn-success navbar-btn ms-2" href="/{{ tenant_path }}/blog">
+                      <i class="fe-shopping-bag me-1"></i>
+                      Moja organizacja
+                  </a>
+                  <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:logout' %}">
+                      <i class="fe-shopping-bag me-1"></i>
+                      Wyloguj
+                  </a>
+                  
+              {% else %}
+                  <a href="{% url 'app:login' %}" class="nav-link navbar-nav ms-auto navbar-center">Zaloguj się</a>
+                  <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:register' %}">
+                      <i class="fe-shopping-bag me-1"></i>
+                      Zarejestruj organizację
+                  </a>
+              {% endif %}
+          </div>
+      </div>
+  </nav>
+  <!-- Navbar End -->
+
+
+    <div style="padding:60px;"></div>
+
+  <div class="row">
+    <div class="col-8">
+      <div class="text-center">
+      
+      </div>
+    </div>
+  </div>
+    
+    <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <div class="text-center">
+                <i class="h1 mdi mdi-comment-multiple-outline text-muted"></i>
+                <h3 class="mb-3">Najczęściej zadawane pytania</h3>
+                <p class="text-muted">
+                  Witaj w naszym Centrum Pomocy, które zostało stworzone, aby pomóc Ci w pełnym wykorzystaniu funkcji naszej aplikacji. <br>
+                  W tej sekcji znajdziesz odpowiedzi na najczęściej zadawane pytania (Q/A), które pomogą Ci rozwiązać ewentualne problemy,<br>lepiej zrozumieć dostępne funkcje oraz dowiedzieć się, jak efektywnie korzystać z naszego systemu.
+                  <br><br> Jeśli nie możesz znaleźć odpowiedzi na swoje pytanie, skontaktuj się z naszym zespołem wsparcia technicznego. Jesteśmy tutaj, aby Ci pomóc!
+                </p>
+    
+                <a href="mailto:kintarstudio@gmail.com"
+                  type="button"
+                  class="btn btn-success waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-email-outline me-1"></i> Wyślij pytanie mailowo
+              </a>
+                <button
+                  type="button"
+                  class="btn btn-primary waves-effect waves-light mt-2"
+                >
+                  <i class="mdi mdi-facebook me-1"></i> Napisz do nas na Facebooku
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- end col -->
+      </div>
+      <!-- end row -->
+    
+      <div style="padding:20px;"></div>
+    
+      <div class="row">
+        <div class="col-12">
+          <div class="text-center">
+          <h3 class="mb-3">Zarządzanie projektami</h3>
+          </div>
+        </div>
+      </div>
+    
+      <div class="row pt-5">
+        <div class="col-lg-5 offset-lg-1">
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question" data-wow-delay=".1s">Jak mogę dodać nowego członka zespołu do mojego projektu?</h4>
+            <p class="faq-answer mb-4">
+              Aby dodać nowego członka do projektu, przejdź do listy projektów, wybierz projekt, a następnie kliknij ikonę kropek wybranego projektu i z rozwijanej listy wybierz link "Dodaj osobę".<br><br>
+              Możesz też użyć opcji "Edytuj" z rozwijanego menu i w formularzu dodać dodatkową osobę w polu "Członkowie zespołu"
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Jak mogę zmienić status mojego projektu?</h4>
+            <p class="faq-answer mb-4">
+              Zmiana statusu projektu może odbyć się na każdym etapie ich przeglądania. W liście projektów możesz skorzystać z opcji "Zmień status" w rozwijanym menu pod ikonką kropek zarówno w liście projektów jak i w szczegółowym widoku projektu.
+            </p>
+          </div>
+    
+          
+        </div>
+        <!--/col-md-5 -->
+    
+        <div class="col-lg-5">
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Czy mogę tworzyć podzadania w moim zadaniu?</h4>
+            <p class="faq-answer mb-4">
+              Możesz tworzyć dowolną ilość podzadań w formie listy kontrolnej. Wystarczy, że wejdziesz do szczegółów zadania i skorzystasz z przygotowanego pola dodania podzadania do checklisty. 
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Czy mogę archiwizować projekty, które już się zakończyły?</h4>
+            <p class="faq-answer mb-4">
+              Tak, w dowolnym momencie możesz zmienić status projektu na "Archiwum", aby go zarchiwizować. Projekt zostanie przeniesiony do sekcji archiwum, ale nadal będziesz mieć do niego dostęp w razie potrzeby.
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question" data-wow-delay=".1s">Jak mogę przypisać zadanie do członka zespołu?</h4>
+            <p class="faq-answer mb-4">
+              Przypisywanie zadania do członka zespołu odbywa się w formularzu podczas tworzenia nowego zadania w polu "Przypisani użytkownicy". Możesz też dodać dodatkowych użytkowników do istniejącego zadania wchodząc w szczegóły zadania i edytując zadanie wybierając opckę "Edytuj" z listy rozwijanej. 
+            </p>
+          </div>
+        </div>
+        <!--/col-md-5-->
+      </div>
+      <!-- end row -->
+    
+      <div class="row">
+        <div class="col-12">
+          <div class="text-center">
+          <h3 class="mb-3">Zarządzanie wydarzeniami</h3>
+          </div>
+        </div>
+      </div>
+    
+      <div class="row pt-5">
+        <div class="col-lg-5 offset-lg-1">
+    
+          
+          <br>
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question" data-wow-delay=".1s">Jak mogę dodać uczestników do wydarzenia?</h4>
+            <p class="faq-answer mb-4">
+              Aby dodać uczestników do wydarzenia, możesz skorzystać z funkcji dodawania uczestników dostępnej z poziomu szczegółów wydarzenia. Wybierz użytkowników z listy dostępnych osób w Twojej organizacji, a system automatycznie wyśle im powiadomienia e-mail.
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Czy mogę eksportować wydarzenia do pliku CSV lub Excel?</h4>
+            <p class="faq-answer mb-4">
+              Tak, nasza aplikacja pozwala na eksport wydarzeń w formacie CSV oraz Excel. Możesz pobrać listę wszystkich wydarzeń związanych z Twoją organizacją, co ułatwia zarządzanie i raportowanie.
+            </p>
+          </div>
+    
+           <!-- Question/Answer -->
+           <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Jak mogę dodać kategorię do wydarzenia?</h4>
+            <p class="faq-answer mb-4">
+              Kategorie wydarzeń można dodawać z poziomu widoku kalendarza. Wystarczy wypełnić formularz dodawania kategorii, a nowa kategoria pojawi się w dostępnych opcjach podczas tworzenia wydarzeń.
+              Wybierz dowolny kolor jaki będzie dla Ciebie odpowiedni.
+            </p>
+          </div>
+    
+          
+        </div>
+        <!--/col-md-5 -->
+    
+        <div class="col-lg-5">
+          
+          <br>
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Jak mogę zarządzać materiałami promocyjnymi używanymi w wydarzeniach?</h4>
+            <p class="faq-answer mb-4">
+              Podczas tworzenia lub edycji wydarzenia możesz przypisać materiały promocyjne. System automatycznie zaktualizuje ilość dostępnych materiałów, a także umożliwi śledzenie ich użycia oraz zwrotu.
+              Ta funkcja może być ograniczona planem.
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Czy mogę dodać priorytet i status do wydarzenia?</h4>
+            <p class="faq-answer mb-4">
+              Tak, każde wydarzenie można oznaczyć priorytetem (niski, średni, wysoki) oraz statusem (zaplanowane, w trakcie, zakończone, anulowane). Te opcje pomagają w lepszym zarządzaniu i monitorowaniu postępów wydarzeń.
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question" data-wow-delay=".1s">Czy mogę edytować wydarzenie po jego utworzeniu?</h4>
+            <p class="faq-answer mb-4">
+              Tak, wydarzenia można edytować nawet po ich utworzeniu. Możesz zmieniać daty, uczestników, materiały oraz inne szczegóły wydarzenia. Wszelkie zmiany są automatycznie aktualizowane w systemie.
+              Możesz też przesuwać wydarzenia na kalendarzu. Ich daty zaktualizują się automatycznie.  
+            </p>
+          </div>
+        </div>
+        <!--/col-md-5-->
+      </div>
+      <!-- end row -->
+    
+    
+      <div class="row">
+        <div class="col-12">
+          <div class="text-center">
+          <h3 class="mb-3">Zarządzanie materiałami promocyjnymi</h3>
+          </div>
+        </div>
+      </div>
+    
+      <div class="row pt-5">
+        <div class="col-lg-5 offset-lg-1">
+    
+          
+          <br>
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question" data-wow-delay=".1s">Jak mogę dodać nowy materiał promocyjny?</h4>
+            <p class="faq-answer mb-4">
+              Nowe materiały promocyjne można dodać, korzystając z formularza dostępnego w sekcji materiałów. Wystarczy wprowadzić tytuł, krótki opis, dodać treść oraz wybrać kategorię. Istnieje także możliwość dodania linku do materiału na zewnętrznej lokalizacji.  
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Jak przypisać materiały do wydarzenia?</h4>
+            <p class="faq-answer mb-4">
+              Po utworzeniu wydarzenia w jego widoku będzie dostępna opcja dodania materiałów promocyjnych do wydarzenia. Wystarczy wskazać ilość użytych materiałów a system zajmie się ich dostępnością w magazynie. Po zakończeniu wydarzenia możesz skorzystać z opcji zwrotu materiałów zwrotnych do magazynu lub usunąć wydarzenie a system automatycznie zwróci materiały zwrotne do użytku. 
+            </p>
+          </div>
+    
+           <!-- Question/Answer -->
+           <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Czy mogę edytować lub usunąć dodane materiały promocyjne?</h4>
+            <p class="faq-answer mb-4">
+              Tak, istnieje możliwość edycji materiałów w dowolnym momencie, aby dostosować ich treść lub szczegóły. Możesz również usunąć materiały, które nie są już potrzebne, korzystając z opcji dostępnej w widoku materiału.
+            </p>
+          </div>
+    
+          
+        </div>
+        <!--/col-md-5 -->
+    
+        <div class="col-lg-5">
+          
+          <br>
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Jak mogę zarządzać materiałami promocyjnymi używanymi w wydarzeniach?</h4>
+            <p class="faq-answer mb-4">
+              Podczas tworzenia lub edycji wydarzenia możesz przypisać materiały promocyjne. System automatycznie zaktualizuje ilość dostępnych materiałów, a także umożliwi śledzenie ich użycia oraz zwrotu.
+              Ta funkcja może być ograniczona planem.
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Jak śledzić zużycie i dostępność materiałów promocyjnych?</h4>
+            <p class="faq-answer mb-4">
+              System umożliwia dokładne śledzenie zużycia materiałów przypisanych do wydarzeń. W każdej chwili możesz sprawdzić, ile sztuk materiału zostało wykorzystanych oraz czy materiały są zwrotne, co pozwala na lepsze zarządzanie zapasami.  
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question" data-wow-delay=".1s">Jak kategoryzować materiały?</h4>
+            <p class="faq-answer mb-4">
+              System umożliwia tworzenie kategorii materiałów promocyjnych. Wskaże Ci też na jakich wydarzeniach materiał został użyty. Możesz tym samym śledzić dystrybujce materiałów i określać ich przydatność. W wyższych planach AI może analizować Twoje preferencje i pomóc analizować strategię.  
+            </p>
+          </div>
+        </div>
+        <!--/col-md-5-->
+      </div>
+      <!-- end row -->
+    
+    
+      <div class="row">
+        <div class="col-12">
+          <div class="text-center">
+          <h3 class="mb-3">Zarządzanie Blog / materiałami</h3>
+          </div>
+        </div>
+      </div>
+    
+      <div class="row pt-5">
+        <div class="col-lg-5 offset-lg-1">
+    
+          
+          <br>
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question" data-wow-delay=".1s">Jak mogę dodać nowy post?</h4>
+            <p class="faq-answer mb-4">
+              Każdy użytkownik może dodać nowy post promocyjny, korzystając z formularza dodawania materiału. W formularzu można wprowadzić tytuł, treść, wybrać kategorię oraz dołączyć obrazki lub linki do plików na serwerze. 
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Czy mogę przypisać posty promocyjne do wielu kategorii?</h4>
+            <p class="faq-answer mb-4">
+              Tak, każdy materiał może być przypisany do więcej niż jednej kategorii. Podczas dodawania lub edycji materiału możesz zaznaczyć wiele kategorii, przytrzymując klawisz "Ctrl" na klawiaturze.  
+            </p>
+          </div>
+    
+           <!-- Question/Answer -->
+           <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Jak działa system punktacji za posty promocyjne?</h4>
+            <p class="faq-answer mb-4">
+              Punkty są przyznawane autorowi postu promocyjnego na podstawie kategorii, do których przypisano dany post. Kategorie mogą mieć różną liczbę punktów, a autor automatycznie zdobywa punkty po opublikowaniu materiału.
+            </p>
+          </div>
+    
+          
+        </div>
+        <!--/col-md-5 -->
+    
+        <div class="col-lg-5">
+          
+          <br>
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Jakie są statusy postów promocyjnych i co oznaczają?</h4>
+            <p class="faq-answer mb-4">
+              Każdy materiał promocyjny może mieć jeden z kilku statusów, takich jak: „Wersja robocza”, „Oczekujący”, „Do poprawy”, „Opublikowany” i „Zarchiwizowany”. Statusy pomagają w śledzeniu etapu, na którym znajduje się materiał.  
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question">Czy mogę edytować opublikowane posty promocyjne?</h4>
+            <p class="faq-answer mb-4">
+              Tak, opublikowane posty mogą być edytowane. Możesz zaktualizować treść, kategorie, załączone pliki oraz inne szczegóły postu. Po edycji status postu może być ponownie zaktualizowany, a użytkownicy otrzymają powiadomienia o zmianach.  
+            </p>
+          </div>
+    
+          <!-- Question/Answer -->
+          <div>
+            <div class="faq-question-q-box">Q.</div>
+            <h4 class="faq-question" data-wow-delay=".1s">Jak mogę przypisać punkty do kategorii postów promocyjnych?</h4>
+            <p class="faq-answer mb-4">
+              Podczas tworzenia lub edycji kategorii postów promocyjnych można przypisać określoną liczbę punktów, które będą przyznawane autorom za przypisanie postu do tej kategorii. Opcja przypisywania punktów może być ograniczona przez plan subskrypcyjny.  
+            </p>
+          </div>
+        </div>
+        <!--/col-md-5-->
+      </div>
+      <!-- end row -->
+    
+    
+    </div>
+    <!-- container -->
+
+    <!-- footer start -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row mb-0">
+                <div class="col-md-4">
+                    <div class="pr-lg-4">
+                        <div class="mb-4">
+                            <img src="{% static 'images/logo-dark.png'%}" alt="" height="20">
+                        </div>
+                        <p class="text">Oprogramowanie KintarApp jest własnością firmy Kintar Studio.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <h5 class="f-16 footer-list-title">Informacje i pomoc</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a href="mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Poproś o dane demonstracyjne</strong></small></a></li>
+                        <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Support techniczny</strong></small></a></li>
+                        <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Najczęściej zadawane pytania</strong></small></a></li>
+                        <li><a href="#"><small class="text-primary"><strong>Aktualności</strong></small></a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 offset-md-1">
+                    <h5 class="f-16 footer-list-title">Pomocne Informacje</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Regulamin</strong></small></a></li>
+                        <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Polityka prywatności</strong></small></a></li>
+                        <li><a href="Mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Napisz do nas</strong></small></a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="float-left pull-none">
+                        <p class="">2024 © KintarApp. Design by <a href="https://kintarstudio.pl/" target="_blank" class="">KintarSrudio.pl</a> </p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- container-fluid -->
+    </footer>
+    <!-- footer end -->
+
+    <!-- Back to top -->
+    <a href="#" class="back-to-top" id="back-to-top"> <i class="mdi mdi-chevron-up"> </i> </a>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/vendor.min.js' %}"></script>
+
+ <!-- custom js -->
+    <script type="text/javascript">
+        ! function($) {
+            "use strict";
+
+            var Ubold = function() {};
+
+            Ubold.prototype.initStickyMenu = function() {
+                    $(window).scroll(function() {
+                        var scroll = $(window).scrollTop();
+
+                        if (scroll >= 50) {
+                            $(".sticky").addClass("nav-sticky");
+                        } else {
+                            $(".sticky").removeClass("nav-sticky");
+                        }
+                    });
+                },
+
+                Ubold.prototype.initSmoothLink = function() {
+                    $('.navbar-nav a').on('click', function(event) {
+                        var $anchor = $(this);
+                        $('html, body').stop().animate({
+                            scrollTop: $($anchor.attr('href')).offset().top - 50
+                        }, 1500);
+                        event.preventDefault();
+                    });
+
+                    // general
+                    $("a.smooth-scroll").on('click', function(e) {
+                        e.preventDefault();
+                        var dest = $(this).attr('href');
+                        $('html,body').animate({
+                            scrollTop: $(dest).offset().top
+                        }, 'slow');
+                    });
+                },
+
+
+                Ubold.prototype.initBacktoTop = function() {
+                    $(window).scroll(function() {
+                        if ($(this).scrollTop() > 100) {
+                            $('.back-to-top').fadeIn();
+                        } else {
+                            $('.back-to-top').fadeOut();
+                        }
+                    });
+                    $('.back-to-top').click(function() {
+                        $("html, body").animate({
+                            scrollTop: 0
+                        }, 1000);
+                        return false;
+                    });
+                },
+
+
+                Ubold.prototype.init = function() {
+                    this.initStickyMenu();
+                    this.initSmoothLink();
+                    this.initBacktoTop();
+                },
+                //init
+                $.Ubold = new Ubold, $.Ubold.Constructor = Ubold
+        }(window.jQuery),
+
+        //initializing
+        function($) {
+            "use strict";
+            $.Ubold.init();
+        }(window.jQuery);
+    </script>
+{% endblock javascript %}
+

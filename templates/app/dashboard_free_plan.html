@@ -1,0 +1,9 @@
+{% extends "account_base.html" %}
+{% block head_title %}Dashboard Free{% endblock %}
+
+{% block page_content %}
+    <h1>Darmowy plan</h1>
+    <p>{{ message }}</p>
+    <a href="{% url 'app:choose_plan' %}">Wybierz plan subskrypcyjny</a>
+
+{% endblock %}

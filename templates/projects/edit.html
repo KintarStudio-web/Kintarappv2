@@ -1,0 +1,171 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Edytuj Project" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+{% if form %}
+        {{ form.media }}  <!-- Załadowanie plików multimedialnych CKEditor, jeśli formularz zawiera pole RichText -->
+{% endif %}
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Projekty</a>
+            </li>
+            <li class="breadcrumb-item active">Edytuj projekt</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Edytuj projekt</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-sm-12 col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-12">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Nazwa projektu -->
+                    <div class="mb-3">
+                      <label for="projectname" class="form-label">Nazwa projektu</label>
+                      <input type="text" id="projectname" name="title" class="form-control" value="{{ form.title.value|default_if_none:projekt.title }}" placeholder="Wpisz nazwę projektu">
+                      {% if form.title.errors %}
+                        <div class="text-danger">{{ form.title.errors|join:", " }}</div>
+                      {% endif %}
+                    </div>
+        
+                    
+                    <!-- Opis projektu -->
+                    <div class="mb-3">
+                      <label for="description" class="form-label">Opis projektu</label>
+                      {{ form.description }}
+                      {% if form.description.errors %}
+                        <div class="text-danger">{{ form.description.errors|join:", " }}</div>
+                      {% endif %}
+                    </div>
+        
+                    <!-- Tagi projektu -->
+                    <div class="mb-3">
+                      <label for="tags" class="form-label">Tagi projektu</label>
+                      <input type="text" id="tags" name="tags" class="form-control" value="{{ form.tags.value|default_if_none:projekt.tags }}" placeholder="Wpisz tagi oddzielone przecinkiem">
+                      {% if form.tags.errors %}
+                        <div class="text-danger">{{ form.tags.errors|join:", " }}</div>
+                      {% endif %}
+                    </div>
+        
+                    <!-- Budżet projektu -->
+                    <div class="mb-3">
+                      <label for="budget" class="form-label">Budżet projektu</label>
+                      <input type="number" id="budget" name="budget" class="form-control" value="{{ form.budget.value|default_if_none:projekt.budget }}" step="0.01" placeholder="Podaj budżet">
+                      {% if form.budget.errors %}
+                        <div class="text-danger">{{ form.budget.errors|join:", " }}</div>
+                      {% endif %}
+                    </div>
+        
+                    <!-- Data rozpoczęcia projektu -->
+                    <div class="mb-3">
+                      <label for="start_date" class="form-label">Data rozpoczęcia</label>
+                      <input type="date" id="start_date" name="start_date" class="form-control" value="{{ form.start_date.value|default_if_none:projekt.start_date|date:'Y-m-d' }}">
+                      {% if form.start_date.errors %}
+                          <div class="text-danger">{{ form.start_date.errors|join:", " }}</div>
+                      {% endif %}
+                    </div>
+
+                    <!-- Team Members -->
+                    <div class="mb-3">
+                      <label for="team_members" class="form-label">Członkowie zespołu</label>
+                      <select id="team_members" name="team_members" class="form-select select2" multiple>
+                          {% for user in form.team_members.field.queryset %}
+                              <option value="{{ user.pk }}" {% if user.pk in form.team_members.value %}selected{% endif %}>
+                                  {{ user.username }}
+                              </option>
+                          {% endfor %}
+                      </select>
+                      {% if form.team_members.errors %}
+                          <div class="text-danger">{{ form.team_members.errors|join:", " }}</div>
+                      {% endif %}
+                    </div>
+        
+                    
+        
+                    <!-- Przycisk zapisania -->
+                    <button type="submit" class="btn btn-success">Zapisz zmiany</button>
+                    <a href="{% url 'projects:project_list' tenant_path=request.tenant.schema_name %}" class="btn btn-danger">Anuluj</a>
+                  </form>
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+<script>
+    $(document).ready(function() {
+      $('.select2').select2();
+    });
+  </script>
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+<!-- TinyMCE js -->
+<script src="{% static 'js/tinymce/tinymce.min.js' %}"></script>
+<script>
+  tinymce.init({
+    selector: '#id_description',  // Inicjalizuje TinyMCE dla pola 'description'
+    menubar: false,
+    plugins: 'lists link image preview',
+    toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright | outdent indent | link image',
+    height: 300
+  });
+</script>
+
+<script>
+  $(document).ready(function() {
+    $('.select2').select2();
+  });
+</script>
+{% endblock %}

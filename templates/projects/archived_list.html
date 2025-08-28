@@ -1,0 +1,310 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Archiwum projektów" %}{% endblock head_title %} 
+{% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Aplikacje</a>
+            </li>
+            <li class="breadcrumb-item active">Projekty</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Archiwum projektów</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  
+
+  <div class="row">
+    {% for project in archived_projects %}
+    <div class="col-lg-4">
+      <div class="card project-box">
+        <div class="card-body">
+          <div class="dropdown float-end">
+            <a
+              href="#"
+              class="dropdown-toggle card-drop arrow-none"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="mdi mdi-dots-horizontal m-0 text-muted h3"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end">
+              
+            <a href="#" class="dropdown-item" onclick="showStatusForm({{ project.pk }}, '{{ project.status }}')"><i class="mdi mdi-alert-circle me-1"></i> Zmień status</a>
+            <a href="#" class="dropdown-item" onclick="confirmDelete({{ project.pk }})"> <i class="mdi mdi-delete me-1"></i> Usuń projekt</a>       
+            </div>
+          </div>
+          <!-- end dropdown -->
+          <!-- Title-->
+          <h4 class="mt-0">
+            <a href="{% url 'projects:project_detail' tenant_path=request.tenant.schema_name pk=project.pk %}" class="text-dark"
+              >{{ project.title }}</a
+            >
+          </h4>
+          
+          <div class="badge {% if project.status == 'ongoing' %} bg-soft-info text-info 
+          {% elif project.status == 'completed' %} bg-soft-success text-success 
+          {% elif project.status == 'on_hold' %} bg-soft-warning text-warning 
+          {% elif project.status == 'cancelled' %} bg-soft-danger text-danger 
+          {% elif project.status == 'archived' %} bg-soft-secondary text-secondary 
+          {% else %} bg-soft-dark text-dark 
+          {% endif %} mb-3">
+        {{ project.get_status_display }}
+          </div>
+          <!-- Desc-->
+          <p class="text-muted font-13 mb-3 sp-line-2">
+            {{ project.description|safe|truncatewords:20 }}<br>
+            
+          </p>
+          <p>
+            <a
+              href="{% url 'projects:project_detail' tenant_path=request.tenant.schema_name pk=project.pk %}"
+              class="btn btn-sm btn-primary"
+              >Wejdź do projektu</a
+            >
+          </p>
+          <!-- Task info-->
+          <p class="mb-1">
+            <span class="pe-2 text-nowrap mb-2 d-inline-block">
+              <i class="mdi mdi-format-list-bulleted-type text-muted"></i>
+              <b>{{ project.num_tasks }}</b> Zadań
+            </span>
+            <span class="text-nowrap mb-2 d-inline-block">
+              <i class="mdi mdi-comment-multiple-outline text-muted"></i>
+              <b>{{ project.num_comments }}</b> Komentarzy
+            </span>
+          </p>
+          <!-- Team-->
+          <div class="avatar-group mb-3" id="tooltips-container">
+            {% for user in project.team_members.all %}
+            <a href="javascript: void(0);" class="avatar-group-item">
+              <img
+                src="{{ user.avatar.url }}"
+                class="rounded-circle avatar-sm"
+                alt="{{ user.username }}"
+                data-bs-container="#tooltips-container"
+                data-bs-toggle="tooltip"
+                data-bs-placement="bottom"
+                title="{{ user.username }}"
+              />
+            </a>
+            {% empty %}
+            <p><small>Brak przypisanych użytkowników.</small></p>
+            {% endfor %}
+          </div>
+           <!-- Pasek postępu -->
+        <p class="mb-2 fw-semibold">
+          Task completed: <span class="float-end">{{ project.num_completed_tasks }}/{{ project.num_tasks }}</span>
+      </p>
+      <div class="progress mb-1" style="height: 7px">
+          <div
+            class="progress-bar"
+            role="progressbar"
+            aria-valuenow="{{ project.completion_percentage|floatformat:0 }}"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            style="width: {{ project.completion_percentage|floatformat:0 }}%"
+          ></div>
+      </div>
+      <!-- Koniec paska postępu -->
+           
+        </div>
+      </div>
+      <!-- end card box-->
+    </div>
+    <!-- end col-->
+    {% endfor %}
+    
+    <!-- end col-->
+  </div>
+  <!-- end row -->
+
+  <hr>
+  <div class="row">
+    <div class="col-7">
+      <small>
+        <p>Powyżej znajdziesz listę zarchiwizowanych projektów. Archiwizowanie projektów pozwala na przechowywanie zakończonych lub wstrzymanych inicjatyw w bezpieczny sposób, bez konieczności ich całkowitego usuwania. Dzięki archiwum masz łatwy dostęp do wcześniejszych projektów, co może okazać się niezwykle przydatne podczas analizowania wcześniejszych prac, weryfikowania decyzji lub przywracania zadań do aktywnej pracy. Archiwum jest również pomocne w celach dokumentacyjnych, pozwalając zachować historię działań zespołu oraz wyciągnąć wnioski, które mogą być wykorzystane w przyszłych projektach. Dodatkowo, archiwizacja umożliwia lepsze zarządzanie bieżącymi zadaniami, odciążając główną listę projektów, a jednocześnie zachowując możliwość powrotu do archiwalnych danych w dowolnym momencie.
+
+        </p>
+        <p>
+          Zarchiwizowane projekty nie są uwzględnianie w limicie aktywnych projektów w planie. Pamiętaj! Ilość projektów w archiwum jest ograniczona. 
+        </p>
+      </small>
+    </div>
+  </div>
+
+  
+  <!-- end row -->
+</div>
+<!-- container -->
+
+
+
+
+
+{% endblock %}{% block extra_javascript %}
+
+<!-- Third party js -->
+<script src="{% static 'libs/sweetalert2/sweetalert2.all.min.js' %}"></script>
+
+<!-- Third party js ends -->
+
+<script>
+function confirmDelete(projectId) {
+    Swal.fire({
+        title: 'Czy na pewno chcesz usunąć ten projekt?',
+        text: "Tej operacji nie można cofnąć!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Tak, usuń',
+        cancelButtonText: 'Anuluj',
+        preConfirm: () => {
+            // Dynamiczne konstruowanie URL w JavaScript
+            const url = `/${tenantPath}/projekty/delete/${projectId}/`;  // tenantPath możesz przekazać jako zmienną globalną z Django
+            return fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(response.statusText);
+                }
+                return response.json();
+            })
+            .catch(error => {
+                Swal.showValidationMessage(`Usuwanie nie powiodło się: ${error}`);
+            });
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire('Usunięto!', 'Projekt został pomyślnie usunięty.', 'success').then(() => {
+                window.location.reload();  // Przeładuj stronę po usunięciu projektu
+            });
+        }
+    });
+}
+  </script>
+
+<script>
+  const tenantPath = "{{ request.tenant.schema_name }}";
+</script>
+
+<script>
+  function showStatusForm(projectId, currentStatus) {
+      Swal.fire({
+          title: 'Zmień status projektu',
+          html: `
+              <form id="status-form">
+                  <div style="text-align: left;">
+                      <label><input type="radio" name="status" value="ongoing" ${currentStatus === 'ongoing' ? 'checked' : ''}> W trakcie</label><br>
+                      <label><input type="radio" name="status" value="completed" ${currentStatus === 'completed' ? 'checked' : ''}> Zakończone</label><br>
+                      <label><input type="radio" name="status" value="on_hold" ${currentStatus === 'on_hold' ? 'checked' : ''}> Wstrzymano</label><br>
+                      <label><input type="radio" name="status" value="cancelled" ${currentStatus === 'cancelled' ? 'checked' : ''}> Anulowano</label><br>
+                      <label><input type="radio" name="status" value="archived" ${currentStatus === 'archived' ? 'checked' : ''}> Archiwum</label>
+                  </div>
+              </form>
+          `,
+          showCancelButton: true,
+          confirmButtonText: 'Zapisz zmiany',
+          preConfirm: () => {
+              const status = Swal.getPopup().querySelector('input[name="status"]:checked').value;
+              return fetch("{% url 'projects:project_update_status' tenant_path=request.tenant.schema_name %}", {
+                  method: 'POST',
+                  headers: {
+                      'Content-Type': 'application/json',
+                      'X-CSRFToken': '{{ csrf_token }}',
+                  },
+                  body: JSON.stringify({
+                      project_id: projectId,
+                      status: status
+                  })
+              })
+              .then(response => {
+                  if (!response.ok) {
+                      throw new Error(response.statusText);
+                  }
+                  return response.json();
+              })
+              .catch(error => {
+                  Swal.showValidationMessage(`Request failed: ${error}`);
+              });
+          }
+      }).then((result) => {
+          if (result.isConfirmed) {
+              Swal.fire('Zmieniono!', 'Status projektu został zaktualizowany.', 'success').then(() => {
+                  window.location.reload();  // Przeładuj stronę, aby zaktualizować status
+              });
+          }
+      });
+  }
+  </script>
+
+<script>
+function addTeamMembers(projectId) {
+    Swal.fire({
+        title: 'Dodaj osoby do projektu',
+        html: `
+            <form id="team-members-form">
+                <div style="text-align: left;">
+                    {% for user in available_users %}
+                        <label><input type="checkbox" name="team_members" value="{{ user.pk }}"> {{ user.username }}</label><br>
+                    {% endfor %}
+                </div>
+            </form>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'Dodaj osoby',
+        cancelButtonText: 'Anuluj',
+        preConfirm: () => {
+            const selectedMembers = Array.from(document.querySelectorAll('input[name="team_members"]:checked')).map(el => el.value);
+            if (selectedMembers.length === 0) {
+                Swal.showValidationMessage('Musisz wybrać co najmniej jedną osobę!');
+                return false;
+            }
+            return fetch(`/{{ request.tenant.schema_name }}/projekty/add_members/${projectId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+                body: JSON.stringify({
+                    team_members: selectedMembers
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(response.statusText);
+                }
+                return response.json();
+            })
+            .catch(error => {
+                Swal.showValidationMessage(`Dodawanie nie powiodło się: ${error}`);
+            });
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire('Dodano!', 'Osoby zostały dodane do projektu.', 'success').then(() => {
+                window.location.reload();  // Przeładuj stronę po dodaniu osób
+            });
+        }
+    });
+}
+  </script>
+
+{% endblock %}

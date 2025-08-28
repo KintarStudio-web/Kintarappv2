@@ -1,0 +1,593 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block head_title %}{% trans "Home" %}{% endblock head_title %}
+
+{% block css %}
+<!-- This file stores project-specific CSS -->
+<!-- App css -->
+<link href="{% static 'css/config/default/bootstrap.min.css' %}" rel="stylesheet" type="text/css"
+id="bs-default-stylesheet" />
+
+<!-- icons -->
+<link href="{% static 'css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+<!-- Custom  sCss -->
+<link href="{% static 'css/landing.min.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block page_content %}
+    <!--Navbar Start-->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom sticky sticky-dark">
+        <div class="container-fluid">
+            <!-- LOGO -->
+            <a class="logo text-uppercase" href="{% url 'dashboard:index' %}">
+                <img src="{% static 'images/logo-light.png' %}" alt="" class="logo-light" height="21">
+                <img src="{% static 'images/logo-dark.png' %}" alt="" class="logo-dark" height="21">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="mdi mdi-menu"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mx-auto navbar-center" id="mySidenav">
+                    <li class="nav-item active">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#features" class="nav-link">Dostępne funcje</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#demo" class="nav-link">Demos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#faq" class="nav-link">Centrum pomocy</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto navbar-center">
+                    <li class="nav-item">
+                        <a href="{% url 'app:login' %}" class="nav-link">Zaloguj się</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Zarejestruj firmę</a>
+                    </li>
+                </ul>
+                <a class="btn btn-danger navbar-btn ms-2" href="https://1.envato.market/uboldlaravel" target="_blank">
+                    <i class="fe-shopping-bag me-1"></i>
+                    Zarejestruj się
+                </a>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- home start -->
+    <section class="bg-home" id="home">
+        <div class="home-center">
+            <div class="home-desc-center">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-md-5">
+                            <div class="pr-lg-4">
+                                <div class="badge badge-primary">KintarApp</div>
+                                <h1 class="mb-4 mt-3">
+                                    Zarządzaj procesami swojej firmy w jednym kompleksowym narzędziu
+                                </h1>
+
+                                <p class="mb-4 pt-2 f-16">KintarApp pozwali Ci zautomatyzować procesy Twojej firmy, badać aktywność pracowników oraz ewidencjonować zasoby. Wszystko to w przyjaznym i prostym interfejsie pozwalającym dostoswać procesy do Twoich potrzeb.</p>
+
+                                <a href="#demos" class="btn btn-primary btn-lg smooth-scroll"><i class="fe-eye me-1"></i> Zobacz demo <i class="fe-arrow-right ms-1"></i></a>
+                                <a href="/docs" class="btn btn-success btn-lg"><i class="fe-eye me-1"></i>Zarejestruj się<i class="fe-arrow-right ms-1"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-md-7 text-right">
+                            <img src="{% static 'images/landing/main.png'%}" class="img-fluid shadow-lg animate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- home end -->
+
+
+    <!-- features start -->
+    <section class="section-sm" id="features">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="text-center mb-4 pb-1">
+                        <h2 class="mb-1">Twoja firma pod kontrolą</h2>
+                        <p class="text-muted f-15">
+                            A clean & modern design with many functionality and features. The clean and well commented code allows easy customization of the theme.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/browsercode.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2">Zarządzanie projektami</h4>
+                        <p class="text-muted">
+                            Organizuj swoje projekty za pomocą szczegółowych tablic Kanban, z których każda jest dedykowana różnym działom lub zespołom w Twojej organizacji. Zarządzaj zadaniami, podzadaniami i monitoruj postępy efektywnie, wszystko w jednym, intuicyjnym interfejsie.
+                        </p>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/webdesign.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2">Zarządzanie wydarzeniami</h4>
+                        <p class="text-muted">Planuj i zarządzaj wydarzeniami bez problemów dzięki zintegrowanej aplikacji kalendarza. Określaj priorytety wydarzeń, budżety i statusy, a następnie bezpośrednio powiąż je z materiałami promocyjnymi. Nasze narzędzie do zarządzania wydarzeniami zapewnia, że wszystkie niezbędne materiały są przygotowane, co gwarantuje sprawny i dobrze zorganizowany przebieg wydarzeń.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/paperdesk.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2">Materiały promocyjne</h4>
+                        <p class="text-muted">Śledź swoje materiały promocyjne, w tym poziomy zapasów i statusy użycia. Podczas planowania wydarzeń, łatwo alokuj i zarządzaj materiałami promocyjnymi, aby upewnić się, że Twój zespół jest w pełni przygotowany na każdą okazję.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+
+            <div class="row justify-content-center">
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/browserscript.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2">Przepływ treści</h4>
+                        <p class="text-muted">Umożliw swoim pracownikom tworzenie, edytowanie i współpracę nad treściami. Nasza aplikacja do zarządzania treściami zawiera funkcję statusu publikacji, zapewniając, że tylko wysokiej jakości, zrecenzowane materiały trafiają do publikacji. W wyższych planach subskrypcyjnych autorzy opublikowanych materiałów zdobywają punkty, co wspiera zaangażowanie i rywalizację w zespole.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/cloudplug.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2">Regularny Update</h4>
+                        <p class="text-muted">Regularne aktualizacje naszej platformy zapewnią, że zawsze będziesz mieć dostęp do najnowszych funkcji i usprawnień. Każda aktualizacja nie tylko naprawia ewentualne błędy, ale także wprowadza nowe narzędzia, które jeszcze bardziej ułatwią zarządzanie procesami. Dzięki temu Twoja firma będzie mogła stale się rozwijać, korzystając z najnowszych technologii i najlepszych praktyk rynkowych.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/phonesent.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2">Pomoc techniczna</h4>
+                        <p class="text-muted">Nasz dedykowany zespół wsparcia technicznego jest zawsze gotowy, aby pomóc Ci w pełni wykorzystać możliwości platformy. Oferujemy szybką i fachową pomoc, niezależnie od problemu czy pytania, które napotkasz. Dzięki bezpośredniemu wsparciu od twórców, masz pewność, że każde zgłoszenie zostanie obsłużone sprawnie i profesjonalnie, pomagając Ci skupić się na tym, co najważniejsze - rozwoju Twojej firmy.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div> <!-- end row -->
+        </div> <!-- end container-fluid -->
+    </section>
+    <!-- features end -->
+
+    
+
+    <!-- available demos start -->
+    <section class="section bg-gradient" id="demos">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="title text-center mb-3">
+                        <h2 class="mb-1">Multiple Demos with flexible layouts</h2>
+                        <p class="text-muted f-15">There are six different demos available now with multiple layout options to
+                            cater the needs of any modern web application.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 rounded">
+                        <a href="{% url 'dashboard:index' %}" class="text-dark">
+                            <img src="{% static 'images/landing/demo/layout-1.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Default (Vertical)</h5>
+                            <div class="my-2 text-center">
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:index' %}" target="_blank">Light</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.default-dark' %}" target="_blank">Dark</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.default-rtl' %}" target="_blank">RTL</a>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+                        <a href="{% url 'dashboard:demo.creative-horizontal' %}" class="text-dark">
+                            <img src="{% static 'images/landing/demo/layout-2.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Creative (Horizontal)</h5>
+                            <div class="my-2 text-center">
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.creative-horizontal' %}" target="_blank">Light</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.creative-horizontal-rtl' %}" target="_blank">Dark</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.creative-horizontal-dark' %}" target="_blank">RTL</a>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+                        <a href="{% url 'dashboard:demo.material' %}" class="text-dark">
+                            <img src="{% static 'images/landing/demo/layout-3.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Material</h5>
+                            <div class="my-2 text-center">
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.material' %}" target="_blank">Light</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.material-dark' %}" target="_blank">Dark</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.material-rtl' %}" target="_blank">RTL</a>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+                        <a href="{% url 'dashboard:demo.modern-detached' %}" class="text-dark">
+                            <img src="{% static 'images/landing/demo/layout-4.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Modern (Detached)</h5>
+                            <div class="my-2 text-center">
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.modern-detached' %}" target="_blank">Light</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.modern-detached-dark' %}" target="_blank">Dark</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.modern-detached-rtl' %}" target="_blank">RTL</a>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+                        <a href="{% url 'dashboard:demo.saas-two-column' %}" class="text-dark">
+                            <img src="{% static 'images/landing/demo/layout-6.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Saas (Two-Column)</h5>
+                            <div class="my-2 text-center">
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.saas-two-column' %}" target="_blank">Light</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.saas-two-column-dark' %}" target="_blank">Dark</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.saas-two-column-rtl' %}" target="_blank">RTL</a>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+                        <a href="{% url 'dashboard:demo.purple' %}" class="text-dark">
+                            <img src="{% static 'images/landing/demo/layout-5.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Purple</h5>
+                            <div class="my-2 text-center">
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.purple' %}" target="_blank">Light</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.purple-dark' %}" target="_blank">Dark</a>
+                                <a class="btn btn-success font-weight-bold btn-sm" href="{% url 'dashboard:demo.purple-rtl' %}" target="_blank">RTL</a>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="text-center mt-5">
+                        <a href="{% url 'dashboard:index' %}" class="btn btn-primary btn-lg">More <i class="mdi mdi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- end row -->
+        </div> <!-- end container-fluid -->
+    </section>
+    <!-- available demos end -->
+
+
+    <!-- faqs start -->
+    
+        <div class="container-fluid">
+
+            
+
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                  <!-- Pricing Title-->
+                  <div class="text-center">
+                    <h3 class="mb-2">Dostępne <b>Plany</b></h3>
+                    <p class="text-muted w-50 m-auto">
+                      Wybierz plan, który najlepiej sprawdzi się dla Twojej organizacji
+                    </p>
+                  </div>
+            
+                  <!-- Plans -->
+                  <div class="row my-3">
+                    <div class="col-md-4">
+                      <div class="card border-secondary border mb-3">
+                        <div class="card-body text-center">
+                          <p class="card-pricing-plan-name fw-bold text-uppercase">
+                            <h3>PREMIUM</h3>
+                          </p>
+                          <span class="card-pricing-icon text-primary">
+                            <i class="fe-users"></i>
+                          </span>
+                          <h2 class="card-pricing-price">280 PLN netto <span>/ miesiąc</span></h2>
+                          
+                            <p></p>
+                            <p><i class="fas fa-project-diagram"></i>  Zarządzanie 3 projektami / działami</p>
+                            <p><i class="fas fa-table"></i>  Tablice kanban dla każdego projektu / działu</p>
+                            <p><i class="fas fa-tasks"></i>  20 zadań do każdego projektu / działu</p>
+                            <p><i class="fab fa-microblog"></i>  Wymiana zasobów</p>
+                            <p><i class="fas fa-calendar"></i>  Zarządzanie wydarzeniami</p>
+                            <p><i class="fas fa-user-friends"></i>  4 dodatkowych użytkowników</p>
+                            <p><i class="fas fa-headphones-alt"></i>  Wsparcie techniczne</p>
+                        
+                          <button
+                            class="
+                              btn btn-secondary
+                              waves-effect waves-light
+                              mt-4
+                              mb-2
+                              width-sm
+                            " onclick="location.href='{% url 'app:register' %}?plan=premium'"
+                          >
+                            Zarejestruj organizację
+                          </button>
+                        </div>
+                      </div>
+                      <!-- end Pricing_card -->
+                    </div>
+                    <!-- end col -->
+            
+                    <div class="col-md-4">
+                      <div class="card card-pricing border-primary border mb-3">
+                        <div class="card-body text-center">
+                          <p class="card-pricing-plan-name fw-bold text-uppercase">
+                            <h3 class="text-primary">ENTERPRISE</h3>
+                          </p>
+                          <span class="card-pricing-icon text-primary">
+                            <i class="fe-award"></i>
+                          </span>
+                          <h2 class="card-pricing-price text-primary">
+                            420 PLN netto <span>/ miesiąc</span>
+                          </h2>
+                          <p></p>
+                          <p><i class="fas fa-project-diagram text-primary"></i>  Zarządzanie 7 projektami / działami</p>
+                            <p><i class="fas fa-table text-primary"></i>  Tablice kanban dla każdego projektu / działu</p>
+                            <p><i class="fas fa-tasks text-primary"></i>  50 zadań do każdego projektu / działu</p>
+                            <p><i class="fab fa-microblog text-primary"></i>  Wymiana zasobów</p>
+                            <p><i class="fas fa-sort-numeric-up-alt text-primary"></i> System punktów za zasoby</p>
+                            <p><i class="fas fa-chart-area text-primary"></i>  Statystyki aktywności punktowej</p>
+                            <p><i class="fab fa-slideshare text-primary"></i>  Zarządzanie materiałami promocyjnymi</p>
+                            <p><i class="fas fa-calendar-alt text-primary"></i>  Wykorzystanie materiałów na wydarzeniach</p>
+                            <p><i class="fas fa-calendar text-primary"></i>  Zarządzanie wydarzeniami</p>
+                            <p><i class="fas fa-user-friends text-primary"></i>  9 dodatkowych użytkowników</p>
+                            <p><i class="fas fa-headphones-alt text-primary"></i>  Wsparcie techniczne</p>
+                          
+                          <button class="btn btn-primary
+                          waves-effect waves-light
+                          mt-4
+                          mb-2
+                          width-sm" onclick="location.href='{% url 'app:register' %}?plan=enterprise'">
+                            Zarejestruj organizację
+                          </button>
+                        </div>
+                      </div>
+                      <!-- end Pricing_card -->
+                    </div>
+                    <!-- end col -->
+            
+                    <div class="col-md-4">
+                      <div class="card border-danger border mb-3">
+                        <div class="card-body text-center">
+                          <p class="card-pricing-plan-name fw-bold text-uppercase">
+                            <h3 class="text-danger">ULTRA</h3>
+                          </p>
+                          <span class="card-pricing-icon text-danger">
+                            <i class="fe-aperture"></i>
+                          </span>
+                          <h2 class="card-pricing-price text-danger">600 PLN netto <span>/ miesiąc</span></h2>
+                          
+                            <p><i class="fas fa-project-diagram text-danger"></i>  Zarządzanie 20 projektami / działami</p>
+                            <p><i class="fas fa-table text-danger"></i>  Tablice kanban dla każdego projektu / działu</p>
+                            <p><i class="fas fa-tasks text-danger"></i>  100 zadań do każdego projektu / działu</p>
+                            <p><i class="fab fa-microblog text-danger"></i>  Wymiana zasobów</p>
+                            <p><i class="fas fa-sort-numeric-up-alt text-danger"></i>  System punktów za zasoby</p>
+                            <p><i class="fas fa-chart-area text-danger"></i>  Statystyki aktywności punktowej</p>
+                            <p><i class="far fa-chart-bar text-danger"></i>  Raporty kwartalne</p>
+                            <p><i class="fab fa-slideshare text-danger"></i>  Zarządzanie materiałami promocyjnymi</p>
+                            <p><i class="fas fa-calendar-alt text-danger"></i>  Wykorzystanie materiałów na wydarzeniach</p>
+                            <p><i class="fas fa-calendar text-danger"></i>  Zarządzanie wydarzeniami</p>
+                            <p><i class="fas fa-user-friends text-danger"></i>  19 dodatkowych użytkowników</p>
+                            <p><i class="fas fa-brain text-danger"></i> Wsparcie AI</p>
+                            <p><i class="fas fa-headphones-alt text-danger"></i>  Wsparcie techniczne</p>
+                          
+                          <button
+                            class="
+                              btn btn-danger
+                              waves-effect waves-light
+                              mt-4
+                              mb-2
+                              width-sm
+                            " onclick="location.href='{% url 'app:register' %}?plan=ultra'"
+                          >
+                            Zarejestruj organizację
+                          </button>
+                        </div>
+                      </div>
+                      <!-- end Pricing_card -->
+                    </div>
+                    <!-- end col -->
+                  </div>
+                  <!-- end row -->
+                </div>
+                <!-- end col-->
+              </div>
+              <!-- end row -->
+
+        </div> <!-- end container-fluid -->
+    
+    <!-- faqs end -->
+
+    <!-- cta start -->
+    <section class="section-sm bg-gradient">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="card text-white bg-primary text-xs-center">
+                        <div class="card-body">
+                          <strong>Biznes pod kontrolą!</strong>
+                          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+                          <a href="mailto:kintarstudio@gmail.com" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+                        </div>
+                      </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="mb-0 mo-mb-20">
+                        Masz pytania lub chciałbyś coś zmienić?
+                    </h3>
+                    <p>Zachęcamy do kontaktu jeśli masz problemy z obsługą lub chciałbyś dodać coś do systemu.</p>
+                </div>
+                <div class="col-md-2">
+                    <div class="text-md-right">
+                        <a href="https://coderthemes.com/#contact" class="btn btn-primary btn-lg">
+                            <i class="mdi mdi-email-outline me-1"></i> Napisz do nas</a>
+                    </div>
+                </div>
+
+                
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- end container-fluid -->
+    </section>
+    <!-- cta end -->
+
+    <!-- footer start -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row mb-0">
+                <div class="col-md-4">
+                    <div class="pr-lg-4">
+                        <div class="mb-4">
+                            <img src="{% static 'images/logo-dark.png'%}" alt="" height="20">
+                        </div>
+                        <p class="text">Ubold makes it easier to build better websites with great speed. Save hundreds of hours of design and development by using it.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 offset-md-4">
+                    <h5 class="f-16 footer-list-title">Help</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a target="_blank" href="https://coderthemes.com/#contact">Support</a></li>
+                        <li><a target="_blank" href="https://coderthemes.com/#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="float-left pull-none">
+                        <p class="">2024 © KintarApp. Design by <a href="https://kintarstudio.pl/" target="_blank" class="">KintarSrudio.pl</a> </p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- container-fluid -->
+    </footer>
+    <!-- footer end -->
+
+    <!-- Back to top -->
+    <a href="#" class="back-to-top" id="back-to-top"> <i class="mdi mdi-chevron-up"> </i> </a>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/vendor.min.js' %}"></script>
+
+ <!-- custom js -->
+    <script type="text/javascript">
+        ! function($) {
+            "use strict";
+
+            var Ubold = function() {};
+
+            Ubold.prototype.initStickyMenu = function() {
+                    $(window).scroll(function() {
+                        var scroll = $(window).scrollTop();
+
+                        if (scroll >= 50) {
+                            $(".sticky").addClass("nav-sticky");
+                        } else {
+                            $(".sticky").removeClass("nav-sticky");
+                        }
+                    });
+                },
+
+                Ubold.prototype.initSmoothLink = function() {
+                    $('.navbar-nav a').on('click', function(event) {
+                        var $anchor = $(this);
+                        $('html, body').stop().animate({
+                            scrollTop: $($anchor.attr('href')).offset().top - 50
+                        }, 1500);
+                        event.preventDefault();
+                    });
+
+                    // general
+                    $("a.smooth-scroll").on('click', function(e) {
+                        e.preventDefault();
+                        var dest = $(this).attr('href');
+                        $('html,body').animate({
+                            scrollTop: $(dest).offset().top
+                        }, 'slow');
+                    });
+                },
+
+
+                Ubold.prototype.initBacktoTop = function() {
+                    $(window).scroll(function() {
+                        if ($(this).scrollTop() > 100) {
+                            $('.back-to-top').fadeIn();
+                        } else {
+                            $('.back-to-top').fadeOut();
+                        }
+                    });
+                    $('.back-to-top').click(function() {
+                        $("html, body").animate({
+                            scrollTop: 0
+                        }, 1000);
+                        return false;
+                    });
+                },
+
+
+                Ubold.prototype.init = function() {
+                    this.initStickyMenu();
+                    this.initSmoothLink();
+                    this.initBacktoTop();
+                },
+                //init
+                $.Ubold = new Ubold, $.Ubold.Constructor = Ubold
+        }(window.jQuery),
+
+        //initializing
+        function($) {
+            "use strict";
+            $.Ubold.init();
+        }(window.jQuery);
+    </script>
+{% endblock javascript %}
+

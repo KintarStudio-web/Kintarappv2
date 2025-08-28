@@ -1,0 +1,10 @@
+Witaj {{ user.email }}!
+
+Dziękujemy za rejestrację w KintarApp.
+
+Aby potwierdzić swoje konto, kliknij poniższy link:
+{{ activate_url }}
+
+Pozdrawiamy,
+Zespół KintarApp
+Zespół KintarApp

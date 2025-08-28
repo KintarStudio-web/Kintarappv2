@@ -1,0 +1,106 @@
+{% extends "vertical_base.html" %}
+{% load static i18n %}
+{% block head_title %}{% trans "Chat GPT" %}{% endblock head_title %}
+{% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Wydarzenia</a>
+            </li>
+            <li class="breadcrumb-item active">{{ event.title }}</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Szczegóły wydarzenia</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  
+
+  <div class="row">
+    <div class="col-xl-8 col-lg-6">
+      <!-- event card -->
+      <div class="card d-block">
+        <div class="card-body">
+          
+          <!-- event title-->
+          <h3 class="mt-0 font-20">Pomoc AI</h3>
+          
+          <form id="chat-form" method="post">
+            {% csrf_token %}
+            <textarea id="user-input" name="message" placeholder="Zadaj pytanie..."></textarea>
+            <button type="submit">Wyślij</button>
+        </form>
+    
+        <div id="response"></div>
+    
+        <!-- Skrypt do wysyłania zapytań do API ChatGPT -->
+        <script>
+        document.getElementById('chat-form').addEventListener('submit', function(event) {
+            event.preventDefault();  // Zapobiega przeładowaniu strony
+
+            let message = document.getElementById('user-input').value;
+
+            fetch('/api/chat/', {  // Upewnij się, że ścieżka URL jest poprawna
+                method: 'POST',  // Metoda POST
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': '{{ csrf_token }}',  // Pobranie tokenu CSRF
+                },
+                body: new URLSearchParams({ 'message': message })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById('response').innerHTML = data.response;
+            })
+            .catch(error => {
+                document.getElementById('response').innerHTML = 'Wystąpił błąd: ' + error.message;
+            });
+        });
+        </script>
+
+        
+        <!-- end card-body-->
+       </div>
+      <!-- end card-->
+      </div>
+    <!-- end col -->
+   </div>
+    <div class="col-lg-3 col-xl-4">
+
+      <div class="card border-success border mb-3">
+        <h5 class="card-header">Materiały promocyjne na wydarzeniu</h5>
+        <div class="card-body">
+
+         
+        </div>
+      </div>
+
+      
+
+      
+    
+    </div>
+  
+  <!-- end row -->
+</div>
+<!-- container -->
+
+
+
+{% endblock %}

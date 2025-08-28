@@ -1,0 +1,451 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block head_title %}{% trans "Home" %}{% endblock head_title %}
+
+{% block css %}
+<!-- This file stores project-specific CSS -->
+<!-- App css -->
+<link href="{% static 'css/config/default/bootstrap.min.css' %}" rel="stylesheet" type="text/css"
+id="bs-default-stylesheet" />
+
+<!-- icons -->
+<link href="{% static 'css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+<!-- Custom  sCss -->
+<link href="{% static 'css/landing.min.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block page_content %}
+    <!--Navbar Start-->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom sticky sticky-dark">
+        <div class="container-fluid">
+            <!-- LOGO -->
+            <a class="logo text-uppercase" href="{% url 'home' %}">
+                <img src="{% static 'images/logo-light.png' %}" alt="" class="logo-light" height="21">
+                <img src="{% static 'images/logo-dark.png' %}" alt="" class="logo-dark" height="21">
+            </a>
+  
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="mdi mdi-menu"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mx-auto navbar-center" id="mySidenav">
+                    <li class="nav-item active">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    {% if request.user.is_authenticated %}
+  
+                    {% else %}
+                    <li class="nav-item">
+                        <a href="#features" class="nav-link">Dostępne funcje</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a href="{% url 'tabela_planow' %}" class="nav-link">Tabela planów</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Aktualności</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'pomoc' %}" class="nav-link">Centrum pomocy</a>
+                    </li>
+                </ul>
+                {% if request.user.is_authenticated %}
+                    {% if user.is_owner or user.is_admin %}
+                    <a class="btn btn-primary navbar-btn ms-2" href="/app/dashboard">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Panel administracyjny
+                    </a>
+                    {% endif %}
+                    <a class="btn btn-success navbar-btn ms-2" href="/{{ tenant_path }}/blog">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Moja organizacja
+                    </a>
+                    <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:logout' %}">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Wyloguj
+                    </a>
+                    
+                {% else %}
+                    <a href="{% url 'app:login' %}" class="nav-link navbar-nav ms-auto navbar-center">Zaloguj się</a>
+                    <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:register' %}">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Zarejestruj organizację
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+
+    <div style="padding:60px;"></div>
+
+  <div class="row">
+    <div class="col-8">
+      <div class="text-center">
+      
+      </div>
+    </div>
+  </div>
+    
+    <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <div class="text-center">
+                <i class="h1 mdi mdi-comment-multiple-outline text-muted"></i>
+                <h3 class="mb-3">Regulamin KintarApp</h3>
+                <p class="text-muted">
+                  
+                </p>
+    
+                <a href="mailto:kintarstudio@gmail.com"
+                  type="button"
+                  class="btn btn-success waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-email-outline me-1"></i> Wyślij pytanie mailowo
+              </a>
+                <button
+                  type="button"
+                  class="btn btn-primary waves-effect waves-light mt-2"
+                >
+                  <i class="mdi mdi-facebook me-1"></i> Napisz do nas na Facebooku
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- end col -->
+      </div>
+      <!-- end row -->
+    
+      <div style="padding:20px;"></div>
+    
+      
+
+      <div class="container">
+      <div class="row">
+        <div class="col-sm-12 col-lg-4">
+            <a href="#postanowienia"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Postanowienia ogólne
+              </a>
+              <br>
+              <a href="#dane"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Dane osobowe
+              </a>
+              <br>
+              <a href="#kategorie"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Kategorie użytkowników
+              </a>
+              <br>
+              <a href="#oznaczenia"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Oznaczenia i własność
+              </a>
+              <br>
+              <a href="#subskrypcje"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Subskrypcje i Market aplikacji
+              </a>
+              <br>
+              <a href="#ochrona"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Ochrona danych i prywatność
+              </a>
+              <br>
+              <a href="#ograniczenie"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Ograniczenie odpowiedzialności
+              </a>
+              <br>
+              <a href="#zakonczenie"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Zakończenie świadczenia usług
+              </a>
+              <br>
+              <a href="#wlasnosc"
+                  type="button"
+                  class="btn btn-secondary waves-effect waves-light mt-2 me-1"
+                >
+                  <i class="mdi mdi-chat me-1"></i> Własność intelektualna
+              </a>
+        </div>
+        <div class="col-sm-12 col-lg-8">
+          
+          <p>
+            Witamy! Dziękujemy za wybór KintarApp, usługi oferowanej przez Kintar Studio Piotr Kawecki, z siedzibą przy ul. Krakowska 38/6, 33-100 Tarnów, NIP: 8733082802. KintarApp to narzędzie SaaS, które wspiera zarządzanie projektami, wydarzeniami, blogiem firmowym oraz materiałami promocyjnymi, wspierając współpracę w zespołach i organizację pracy.
+            </p>
+            <p>Niniejszy Regulamin świadczenia usług („Regulamin”) stanowi wiążącą prawnie umowę pomiędzy Użytkownikiem a Kintar Studio. Korzystając z KintarApp, Użytkownik zgadza się przestrzegać niniejszego Regulaminu i potwierdza, że przeczytał i zrozumiał naszą Politykę prywatności, która jest włączona przez odniesienie. Kintar Studio zastrzega sobie prawo do okresowego zmieniania niniejszego Regulaminu. Wszelkie zmiany zostaną ogłoszone na stronie lub za pośrednictwem e-maila.
+
+          </p>
+
+          <div style="padding:10px;"></div>
+          
+          <p><h5 id="postanowienia">Postanowienia ogólne</h5></p>
+          <p>
+            Niniejszy Regulamin określa zasady korzystania z oprogramowania KintarApp. za pośrednictwem oficjalnej strony Serwisu.<br>
+           Zapoznanie się i akceptacja niniejszego regulaminu i jego postanowień jest warunkiem koniecznym do korzystania z serwisu.</p>
+           <p> Przedmiotem działalności serwisu jest udostępnienie za opłatą dostępu do oprogramowania w zakresie jakim określa niniejszy regulamin.</p>
+           <p> Właściciel serwisu zastrzega sobie prawo wprowadzenia zmian i aktualizacji do niniejszego regulaminu oraz zobowiązuje się do  informowania o tym swoich klientów.
+          </p>
+          <div style="padding:10px;"></div>
+        
+        
+          <p><h5 id="dane">Dane osobowe</h5></p>
+          <p>
+            Użytkownik przyjmuje do wiadomości, że w celu pełnego korzystania z funkcjonalności serwisu KintarApp oraz prawidłowego świadczenia usługj, Użytkownik we wszystkich wymaganych formularzach obowiązany jest do podania swoich danych osobowych wymaganych w polach obowiązkowych. Udostępnienie tych danych jest dobrowolne jednak nie podanie ich uniemożliwi rejestrację organizacji lub użytkownika.
+            </p>
+            <p>W przypadku podania danych przez właściela organizacji danych pracowników przy zakładniu dla nich kont, właściciel oświadcza, że usyzkał zgodę tych osób na podanie danych i zgodę na ich przetwarzanie. 
+            </p>
+            <p>Zgodnie z Rozporządzeniem Parlamentu Europejskiego I Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (Dz. Urz. UE L 119 z 04.05.2016) o ochronie danych osobowych, w skrócie RODO, osoba, której dane dotyczą posiada prawo do cofnięcia zgody w dowolnym momencie, prawo do żądania od administratora dostępu do danych osobowych, prawo do ich sprostowania, usunięcia lub ograniczenia przetwarzania, prawo do wniesienia sprzeciwu wobec przetwarzania, prawo do przenoszenia danych.
+            </p>
+            <p>Z powyższych uprawnień można skorzystać poprzez przesłanie wiadomości e-mail na adres Administratora Danych Osobowych: kintarstudio@gmail.com wraz z żądaniem.
+            </p>Właściciel serwisu może przesyłać Użytkownikowi na podane przez nich adresy e-mail, informacje handlowe i marketingowe na temat towarów i usług oferowanych przez właściciela serwisu  lub podmioty z nim współpracujące (newsletter), pod warunkiem, że Użytkownik wyraził uprzednio zgodę na ich otrzymywanie. Użytkownik może w każdej chwili wyrażoną zgodę cofnąć. Aby otrzymywać newsletter nie jest wymagane zarejestrowanie w Serwisie. W przypadku Użytkowników, którzy nie posiadają konta w Serwisie umowa na newsletter zostaje zawarta w momencie przesłania na adres e-mail Klienta potwierdzającej wiadomości mailowej. Obu Stronom przysługuje prawo do rozwiązania umowy na newsletter ze skutkiem natychmiastowym. 
+            <p>
+            Użytkownik wyraża też zgodę na otrzymywanie powiadomień związanych z procesem korzystania z serwisu wysyłanych automatycznie przez oprogramowanie KintarApp na adresy e-mail podane podczas rejestracji. 
+            </p>
+          
+
+            <div style="padding:10px;"></div>
+            <h5 id="kategorie">Kategorie użytkowników</h5>
+            <p>Korzystając z KintarApp, Użytkownikiem nazywamy Organizację jaka zarejestrowała swoje konto w serwisie. Użytkownik może należeć do jednej z trzech kategorii w zależności od wybranego planu subskrypcyjnego:
+            </p>
+            <p>
+                <strong>Użytkownicy Promo</strong> – Użytkownicy korzystający z planu, który zapewnia dostęp do podstawowych funkcji KintarApp
+
+            </p>
+            <p>
+                <strong>Użytkownicy Enterprise</strong> – Użytkownicy mający dostęp do wszystkich funkcji aplikacji. 
+
+            </p>
+            <p>
+                <strong>Użytkownicy Ultra</strong> – Użytkownicy, którzy mają dostęp do dodatkowych zaawansowanych funkcji oprogramowania wraz dodatkowymi modułami analitycznymi
+
+            </p>
+            <p>
+                Dodatkowo, Użytkownikami są również konta pracowników, które zakłada właściciel organizacji, objęte planami subskrypcyjnymi swojej organizacji i dostępami wynikającymi z tych planów. 
+            </p>
+
+            <div style="padding:10px;"></div>
+            <h5 id="oznaczenia">Oznaczenia i własność</h5>
+            <p>
+                Wszelkie użyte materiały w rdzeniu systemu tj. oznaczenia, produkty oraz znaki towarowe są użyte w celach identyfikacji określonej usługi/produktu i mogą być zastrzeżonymi materiałami właściciela serwisu lub podmiotów z nim współpracujących. 
+
+            </p>
+
+            <div style="padding:10px;"></div>
+            <h5 id="subskrypcje">Subskrypcje i Market aplikacji</h5>
+            <p>
+                KintarApp oferuje różne plany subskrypcyjne, które umożliwiają Użytkownikom dostęp do określonych funkcji w zależności od wybranego planu. Użytkownik może zmieniać swój plan subskrypcyjny w dowolnym momencie za pomocą panelu zarządzania subskrypcjami.
+            </p>
+            <p>
+                Market aplikacji umożliwia włączenie lub zakup dodatkowych aplikacji (np. raporty analityczne, integracje z narzędziami zewnętrznymi) oraz ich aktywację w ramach subskrypcji. Użytkownik może dodawać lub usuwać aplikacje w zależności od potrzeb swojej organizacji. Niektóre aplikacje dostępne w Markecie aplikacji są dedykowane do konkretnych planów i nie będą widoczne dla innych planów
+            </p>
+            <p>
+                Kintar Studio jako developer i właściciel aplikacji dostępnych w Markecie aplikacji zobowiązuje się do poinformowania użytkowników KintarApp o publikacji każdej pozycji oraz zasad z jej korzystania w przeznaczonej do tego sekcji KintarApp.
+            </p>
+            <p>
+                Kintar Studio zastrzega sobie prawo do zawieszenia lub zakończenia dostępu do płatnych funkcji w przypadku braku płatności lub naruszenia warunków Regulaminu przez Użytkownika.
+                
+            </p>
+
+            <div style="padding:10px;"></div>
+            <h5 id="ochrona">Ochrona danych i prywatność</h5>
+            <p>
+                KintarApp działa w modelu multi-tenancy, co oznacza, że każda organizacja korzystająca z aplikacji posiada swoją własną, odseparowaną bazę danych (tenant). Każdy tenant jest odpowiedzialny za przetwarzanie danych swoich użytkowników oraz zapewnienie zgodności z obowiązującymi przepisami o ochronie danych osobowych, takimi jak RODO. Użytkownicy danego tenanta mają możliwość wykonywać operację, wyświetlać i przetwarzać dane tylko i wyłącznie w obrębie własnego tenanta. 
+
+            </p>
+            <p>
+                Kintar Studio zobowiązuje się do stosowania odpowiednich środków technicznych i organizacyjnych, aby zapewnić bezpieczeństwo danych, w tym ich szyfrowanie i regularne tworzenie kopii zapasowych.
+            </p>
+            <p>
+                Każdy użytkownik ma prawo do wglądu, modyfikacji oraz usunięcia swoich danych osobowych, zgodnie z Polityką prywatności.
+            </p>
+
+            <div style="padding:10px;"></div>
+            <h5 id="ograniczenie">Ograniczenie odpowiedzialności</h5>
+            <p>Kintar Studio nie ponosi odpowiedzialności za przerwy w działaniu usługi, utratę danych ani za nieautoryzowane wykorzystanie kont przez osoby trzecie. Użytkownicy są zobowiązani do zachowania poufności swoich danych logowania i są odpowiedzialni za wszelkie działania podejmowane na ich kontach.
+            </p>
+            <p>
+                W przypadku naruszenia warunków Regulaminu, Kintar Studio może, według własnego uznania, zawiesić lub zakończyć dostęp Użytkownika do KintarApp. Odpowiedzialność Kintar Studio za wszelkie roszczenia ogranicza się do kwoty ostatniej wniesionej opłaty subskrypcyjnej przez Użytkownika.   
+            </p>
+
+            <div style="padding:10px;"></div>
+            <h5 id="zakonczenie">Zakończenie świadczenia usług</h5>
+            <p>Kintar Studio zastrzega sobie prawo do zakończenia świadczenia usług w dowolnym momencie, z powiadomieniem Użytkownika lub bez niego, w szczególności w przypadku naruszenia warunków Regulaminu lub braku płatności za subskrypcję.
+            </p>
+            <p>
+                Po zakończeniu świadczenia usług, Użytkownik nie będzie miał dostępu do danych zgromadzonych w aplikacji, chyba że uzgodniono inaczej. Dane mogą być usunięte po upływie 30 dni od zakończenia subskrypcji.
+            </p>
+           
+
+            <div style="padding:10px;"></div>
+            <h5 id="zwlasnosc">Własność intelektualna</h5>
+            <p>Kintar Studio i jej licencjodawcy posiadają wszystkie prawa do oprogramowania KintarApp, w tym prawa autorskie, znaki towarowe oraz inne prawa własności intelektualnej. Korzystanie z KintarApp nie oznacza przeniesienia żadnych praw własności intelektualnej na Użytkownika. Wszelkie materiały i informacje dostarczane przez Kintar Studio są chronione prawem.
+            </p>
+            <p>Zasady współpracy oraz działania dedykowanych rozwiązań KintarApp instalowanych na serwerach klienta określa umowa sporządzona z klientem. Niniejszy regulamin w tych rozwiązaniach nie ma zastosowania. 
+
+            </p>
+            <div style="padding:30px;"></div>
+        </div>
+
+
+      </div>
+    </div>
+    
+      
+      
+    
+    
+    </div>
+    <!-- container -->
+
+    <!-- footer start -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row mb-0">
+                <div class="col-md-4">
+                    <div class="pr-lg-4">
+                        <div class="mb-4">
+                            <img src="{% static 'images/logo-dark.png'%}" alt="" height="20">
+                        </div>
+                        <p class="text">Oprogramowanie KintarApp jest własnością firmy Kintar Studio.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <h5 class="f-16 footer-list-title">Informacje i pomoc</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a href="mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Poproś o dane demonstracyjne</strong></small></a></li>
+                        <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Support techniczny</strong></small></a></li>
+                        <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Najczęściej zadawane pytania</strong></small></a></li>
+                        <li><a href="#"><small class="text-primary"><strong>Aktualności</strong></small></a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 offset-md-1">
+                    <h5 class="f-16 footer-list-title">Pomocne Informacje</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Regulamin</strong></small></a></li>
+                        <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Polityka prywatności</strong></small></a></li>
+                        <li><a href="Mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Napisz do nas</strong></small></a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="float-left pull-none">
+                        <p class="">2024 © KintarApp. Design by <a href="https://kintarstudio.pl/" target="_blank" class="">KintarSrudio.pl</a> </p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- container-fluid -->
+    </footer>
+    <!-- footer end -->
+
+    <!-- Back to top -->
+    <a href="#" class="back-to-top" id="back-to-top"> <i class="mdi mdi-chevron-up"> </i> </a>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/vendor.min.js' %}"></script>
+
+ <!-- custom js -->
+    <script type="text/javascript">
+        ! function($) {
+            "use strict";
+
+            var Ubold = function() {};
+
+            Ubold.prototype.initStickyMenu = function() {
+                    $(window).scroll(function() {
+                        var scroll = $(window).scrollTop();
+
+                        if (scroll >= 50) {
+                            $(".sticky").addClass("nav-sticky");
+                        } else {
+                            $(".sticky").removeClass("nav-sticky");
+                        }
+                    });
+                },
+
+                Ubold.prototype.initSmoothLink = function() {
+                    $('.navbar-nav a').on('click', function(event) {
+                        var $anchor = $(this);
+                        $('html, body').stop().animate({
+                            scrollTop: $($anchor.attr('href')).offset().top - 50
+                        }, 1500);
+                        event.preventDefault();
+                    });
+
+                    // general
+                    $("a.smooth-scroll").on('click', function(e) {
+                        e.preventDefault();
+                        var dest = $(this).attr('href');
+                        $('html,body').animate({
+                            scrollTop: $(dest).offset().top
+                        }, 'slow');
+                    });
+                },
+
+
+                Ubold.prototype.initBacktoTop = function() {
+                    $(window).scroll(function() {
+                        if ($(this).scrollTop() > 100) {
+                            $('.back-to-top').fadeIn();
+                        } else {
+                            $('.back-to-top').fadeOut();
+                        }
+                    });
+                    $('.back-to-top').click(function() {
+                        $("html, body").animate({
+                            scrollTop: 0
+                        }, 1000);
+                        return false;
+                    });
+                },
+
+
+                Ubold.prototype.init = function() {
+                    this.initStickyMenu();
+                    this.initSmoothLink();
+                    this.initBacktoTop();
+                },
+                //init
+                $.Ubold = new Ubold, $.Ubold.Constructor = Ubold
+        }(window.jQuery),
+
+        //initializing
+        function($) {
+            "use strict";
+            $.Ubold.init();
+        }(window.jQuery);
+    </script>
+{% endblock javascript %}
+

@@ -1,0 +1,198 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Edytuj profil" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Profil</a>
+            </li>
+            <li class="breadcrumb-item active">Edycja</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Edycja danych profilu</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-6">
+              
+                
+                
+                <form method="post" enctype="multipart/form-data" action="{% url 'edit_profile' tenant_path=tenant_path %}">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nazwa użytkownika</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="text-danger">
+                                {{ form.username.errors|join:", " }}
+                            </div>
+                        {% endif %}
+                    </div>
+            
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger">
+                                {{ form.email.errors|join:", " }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                      <label for="first_name" class="form-label">Imię</label>
+                      {{ form.user.first_name }}
+                      {% if form.first_name.errors %}
+                          <div class="text-danger">{{ form.first_name.errors|join:", " }}</div>
+                      {% endif %}
+                  </div>
+                  
+                  <div class="mb-3">
+                      <label for="last_name" class="form-label">Nazwisko</label>
+                      {{ form.user.last_name }}
+                      {% if form.last_name.errors %}
+                          <div class="text-danger">{{ form.last_name.errors|join:", " }}</div>
+                      {% endif %}
+                  </div>
+
+                    <div class="mb-3">
+                        <label for="phone_number" class="form-label">Numer telefonu</label>
+                        {{ form.phone_number }}
+                        {% if form.phone_number.errors %}
+                            <div class="text-danger">
+                                {{ form.phone_number.errors|join:", " }}
+                            </div>
+                        {% endif %}
+                    </div>
+            
+                    <div class="mb-3">
+                        <label for="stanowisko" class="form-label">Stanowisko</label>
+                        {{ form.stanowisko }}
+                        {% if form.stanowisko.errors %}
+                            <div class="text-danger">
+                                {{ form.stanowisko.errors|join:", " }}
+                            </div>
+                        {% endif %}
+                    </div>
+            
+                    <div class="mb-3">
+                        <label for="bio" class="form-label">O mnie</label>
+                        {{ form.bio }}
+                        {% if form.bio.errors %}
+                            <div class="text-danger">
+                                {{ form.bio.errors|join:", " }}
+                            </div>
+                        {% endif %}
+                    </div>
+            
+                    <div class="mb-3">
+                        <label for="profile_picture" class="form-label">Zdjęcie profilowe</label>
+                        {{ form.profile_picture }}
+                        {% if form.profile_picture.errors %}
+                            <div class="text-danger">
+                                {{ form.profile_picture.errors|join:", " }}
+                            </div>
+                        {% endif %}
+                    </div>
+            
+                    <div class="mb-3">
+                        <label for="avatar" class="form-label">Avatar</label>
+                        {{ form.avatar }}
+                        {% if form.avatar.errors %}
+                            <div class="text-danger">
+                                {{ form.avatar.errors|join:", " }}
+                            </div>
+                        {% endif %}
+                    </div>
+            
+                    <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+
+    <!-- instrukcja -->
+    <div class="col-6">
+    <div class="card border-primary border mb-3">
+      <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+      <div class="card-body">
+        <small>
+          <h5> <i data-feather="award" class="icon"></i> Dlaczego warto korzystać z punktów w kategoriach?</h5>
+          <p>
+            Punkty w kategoriach to proste, a zarazem potężne narzędzie, które pozwala na bardziej zróżnicowaną i motywującą organizację treści w Twojej aplikacji blogowej. Dzięki punktom możesz nagradzać autorów za ich wkład w tworzenie materiałów, co nie tylko zwiększa ich zaangażowanie, ale również wprowadza zdrową rywalizację w zespole.
+          </p>
+          <p>
+            Możliwość przypisywania punktów do różnych kategorii pozwala na elastyczne zarządzanie priorytetami i celami zespołu. Dział marketingu może na przykład nagradzać za tworzenie kluczowych treści, które są strategiczne dla firmy, podczas gdy inne działy mogą skupić się na różnych aspektach tworzenia wartościowych materiałów.
+          </p>
+          <p>
+            Zastosowanie tej funkcji może przynieść dodatkową wartość Twojemu zespołowi, poprawiając nie tylko jakość tworzonych materiałów, ale także satysfakcję z pracy. Spróbuj przypisać punkty do swoich kategorii i zobacz, jak Twoi pracownicy zareagują na dodatkową motywację!
+          </p>
+          <hr>
+          <center>
+            <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=tenant_path %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+              <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=tenant_path %}">Administratorem</a>
+            </small>
+          </center>
+        </small>
+      </div>
+    </div>
+  </div>
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+{% endblock %}

@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block head_title %}{% trans "Home" %}{% endblock head_title %}
+
+{% block css %}
+<!-- This file stores project-specific CSS -->
+<!-- App css -->
+<link href="{% static 'css/config/default/bootstrap.min.css' %}" rel="stylesheet" type="text/css"
+id="bs-default-stylesheet" />
+
+<!-- icons -->
+<link href="{% static 'css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+<!-- Custom  sCss -->
+<link href="{% static 'css/landing.min.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block page_content %}
+    <!--Navbar Start-->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom sticky sticky-dark">
+        <div class="container-fluid">
+            <!-- LOGO -->
+            <a class="logo text-uppercase" href="{% url 'home' %}">
+                <img src="{% static 'images/logo-light.png' %}" alt="" class="logo-light" height="21">
+                <img src="{% static 'images/logo-dark.png' %}" alt="" class="logo-dark" height="21">
+            </a>
+  
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="mdi mdi-menu"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mx-auto navbar-center" id="mySidenav">
+                    <li class="nav-item active">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    {% if request.user.is_authenticated %}
+  
+                    {% else %}
+                    <li class="nav-item">
+                        <a href="#features" class="nav-link">Dostępne funcje</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a href="{% url 'tabela_planow' %}" class="nav-link">Tabela planów</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Aktualności</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'pomoc' %}" class="nav-link">Centrum pomocy</a>
+                    </li>
+                </ul>
+                {% if request.user.is_authenticated %}
+                    {% if user.is_owner or user.is_admin %}
+                    <a class="btn btn-primary navbar-btn ms-2" href="/app/dashboard">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Panel administracyjny
+                    </a>
+                    {% endif %}
+                    <a class="btn btn-success navbar-btn ms-2" href="/{{ tenant_path }}/blog">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Moja organizacja
+                    </a>
+                    <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:logout' %}">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Wyloguj
+                    </a>
+                    
+                {% else %}
+                    <a href="{% url 'app:login' %}" class="nav-link navbar-nav ms-auto navbar-center">Zaloguj się</a>
+                    <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:register' %}">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Zarejestruj organizację
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- home start -->
+    <section class="bg-home" id="home">
+        <div class="home-center">
+            <div class="home-desc-center">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-md-7">
+                            <div class="pr-lg-4">
+                                <div class="badge badge-primary">KintarApp</div>
+                                <h1 class="mb-4 mt-3">
+                                    Dowiedz sie o aktualnych zmianach i nadchodzących udoskonaleniach.
+                                </h1>
+
+                                <p class="mb-4 pt-2 f-16">Nasza aplikacja stale się rozwija, aby lepiej odpowiadać na potrzeby użytkowników i zapewniać najlepsze narzędzia do zarządzania procesami i zespołami. W tej sekcji omówimy najnowsze aktualizacje, które wprowadziliśmy, oraz nadchodzące funkcje, które wkrótce zostaną dodane. Naszym celem jest, aby korzystanie z aplikacji było jeszcze bardziej intuicyjne i efektywne, dlatego cieszymy się, że możemy podzielić się z Wami tym, co przygotowaliśmy.</p>
+
+                                <a href="{% url 'pomoc' %}" class="btn btn-primary btn-lg smooth-scroll"><i class="fe-eye me-1"></i> Zobacz najczęściej zadawane pytania <i class="fe-arrow-right ms-1"></i></a>
+                                <a href="{% url 'app:register' %}" class="btn btn-success btn-lg"><i class="fe-eye me-1"></i>Zarejestruj organizację<i class="fe-arrow-right ms-1"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-md-5 text-right">
+                            <img src="{% static 'images/aktualnosci.png'%}" class="img-fluid animate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- home end -->
+
+
+    <!-- features start -->
+    <section class="section-sm" id="features">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="text-center mb-4 pb-1">
+                        <h2 class="mb-1">Nadchodzące aktualizacje</h2>
+                        
+                    </div>
+                </div>
+            </div>
+            <!-- end row -->
+             
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card border-primary border">
+                        <div class="card-body">
+                            <h5>Asystent AI</h5>
+                            <hr>
+                            <p>Dynamicznie uczący się Twoich preferencji transformer będzie w stanie pomóc w zarządzaniu materiałami, analizować zużycie, generować rekomendacje, przetwarzać i generować dokumenty.</p>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card border-primary border">
+                        <div class="card-body">
+                            <h5>Zaawansowane statystyki</h5>
+                            <hr>
+                            <p>Zawansowany moduł statystyk, podsumowań i analiz działań Twojego zespołu.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div> <!-- end row -->
+
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card border-primary border">
+                        <div class="card-body">
+                            <h5>Market aplikacji</h5>
+                            <hr>
+                            <p>Market aplikacji w naszym projekcie będzie działał w prosty i intuicyjny sposób. Użytkownik zobaczy listę dostępnych aplikacji, których widoczność będzie zależała od posiadanego planu. Będzie możliwość zakupu aplikacji bezpośrednio z listy lub włączenia ich, jeśli są darmowe.</p>
+                            <p>Lista aplikacji będzie stale aktualizowana a liczba pozycji będzie rosła.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card border-primary border">
+                        <div class="card-body">
+                            <h5>Chat & usprawnienia</h5>
+                            <hr>
+                            <p>Wewnętrzny chat umożliwia szybkie i wygodne komunikowanie się pomiędzy członkami zespołu, co wspiera efektywną współpracę. Użytkownicy będą mogli wymieniać się wiadomościami w pokojach publicznych oraz prywatnie w prywatnych kanałach.</p>
+                            <p>Wraz z aplikacją Chat wprowadzone zostaną usprawnienia do obecnych funkcji.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div> <!-- end row -->
+        </div> <!-- end container-fluid -->
+    </section>
+    <!-- features end -->
+
+    <!-- available demos start -->
+    <section class="section bg-gradient" id="demos">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="title text-center mb-3">
+                        <h2 class="mb-1">Prywatny <span class="text-primary"><strong>KintarApp</strong></span> w Twojej firmie</h2>
+                        <p></p>
+                        <p class="text-muted f-15">Chcesz by aplikacja miała funkcje zaplanowane przez Ciebie? Chcesz dostosować każdy element do własnych potrzeb? Skontaktuj się z nami. Dedykowane rozwiązanie pozwoli pełną elastyczność konfiguracji, integracji z innymi systemami i dostosowania bezpośrednio do Twojej organizacji.</p>
+                        <div class="text-md-right">
+                            <a href="mailto:kintarstudio@gmail.com" class="btn btn-primary btn-lg">
+                                <i class="mdi mdi-email-outline me-1"></i> Napisz do nas</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end row -->
+
+            
+            <!-- end row -->
+
+            </div>
+            <!-- end row -->
+        </div> <!-- end container-fluid -->
+    </section>
+    <!-- available demos end -->
+
+
+    
+
+    
+
+    <!-- footer start -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row mb-0">
+                <div class="col-md-4">
+                    <div class="pr-lg-4">
+                        <div class="mb-4">
+                            <img src="{% static 'images/logo-dark.png'%}" alt="" height="20">
+                        </div>
+                        <p class="text">Oprogramowanie KintarApp jest własnością firmy Kintar Studio.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <h5 class="f-16 footer-list-title">Informacje i pomoc</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a href="mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Poproś o dane demonstracyjne</strong></small></a></li>
+                        <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Support techniczny</strong></small></a></li>
+                        <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Najczęściej zadawane pytania</strong></small></a></li>
+                        <li><a href="#"><small class="text-primary"><strong>Aktualności</strong></small></a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 offset-md-1">
+                    <h5 class="f-16 footer-list-title">Pomocne Informacje</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Regulamin</strong></small></a></li>
+                        <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Polityka prywatności</strong></small></a></li>
+                        <li><a href="Mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Napisz do nas</strong></small></a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="float-left pull-none">
+                        <p class="">2024 © KintarApp. Design by <a href="https://kintarstudio.pl/" target="_blank" class="">KintarSrudio.pl</a> </p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- container-fluid -->
+    </footer>
+    <!-- footer end -->
+
+    <!-- Back to top -->
+    <a href="#" class="back-to-top" id="back-to-top"> <i class="mdi mdi-chevron-up"> </i> </a>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/vendor.min.js' %}"></script>
+
+ <!-- custom js -->
+    <script type="text/javascript">
+        ! function($) {
+            "use strict";
+
+            var Ubold = function() {};
+
+            Ubold.prototype.initStickyMenu = function() {
+                    $(window).scroll(function() {
+                        var scroll = $(window).scrollTop();
+
+                        if (scroll >= 50) {
+                            $(".sticky").addClass("nav-sticky");
+                        } else {
+                            $(".sticky").removeClass("nav-sticky");
+                        }
+                    });
+                },
+
+                Ubold.prototype.initSmoothLink = function() {
+                    $('.navbar-nav a').on('click', function(event) {
+                        var $anchor = $(this);
+                        $('html, body').stop().animate({
+                            scrollTop: $($anchor.attr('href')).offset().top - 50
+                        }, 1500);
+                        event.preventDefault();
+                    });
+
+                    // general
+                    $("a.smooth-scroll").on('click', function(e) {
+                        e.preventDefault();
+                        var dest = $(this).attr('href');
+                        $('html,body').animate({
+                            scrollTop: $(dest).offset().top
+                        }, 'slow');
+                    });
+                },
+
+
+                Ubold.prototype.initBacktoTop = function() {
+                    $(window).scroll(function() {
+                        if ($(this).scrollTop() > 100) {
+                            $('.back-to-top').fadeIn();
+                        } else {
+                            $('.back-to-top').fadeOut();
+                        }
+                    });
+                    $('.back-to-top').click(function() {
+                        $("html, body").animate({
+                            scrollTop: 0
+                        }, 1000);
+                        return false;
+                    });
+                },
+
+
+                Ubold.prototype.init = function() {
+                    this.initStickyMenu();
+                    this.initSmoothLink();
+                    this.initBacktoTop();
+                },
+                //init
+                $.Ubold = new Ubold, $.Ubold.Constructor = Ubold
+        }(window.jQuery),
+
+        //initializing
+        function($) {
+            "use strict";
+            $.Ubold.init();
+        }(window.jQuery);
+    </script>
+{% endblock javascript %}
+

@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block head_title %}{% trans "Home" %}{% endblock head_title %}
+
+{% block css %}
+<!-- This file stores project-specific CSS -->
+<!-- App css -->
+<link href="{% static 'css/config/default/bootstrap.min.css' %}" rel="stylesheet" type="text/css"
+id="bs-default-stylesheet" />
+
+<!-- icons -->
+<link href="{% static 'css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+<!-- Custom  sCss -->
+<link href="{% static 'css/landing.min.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block page_content %}
+    <!--Navbar Start-->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom sticky sticky-dark">
+        <div class="container-fluid">
+            <!-- LOGO -->
+            <a class="logo text-uppercase" href="{% url 'home' %}">
+                <img src="{% static 'images/logo-light.png' %}" alt="" class="logo-light" height="21">
+                <img src="{% static 'images/logo-dark.png' %}" alt="" class="logo-dark" height="21">
+            </a>
+  
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="mdi mdi-menu"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mx-auto navbar-center" id="mySidenav">
+                    <li class="nav-item active">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    {% if request.user.is_authenticated %}
+  
+                    {% else %}
+                    <li class="nav-item">
+                        <a href="#features" class="nav-link">Dostępne funcje</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a href="{% url 'tabela_planow' %}" class="nav-link">Tabela planów</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Aktualności</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'pomoc' %}" class="nav-link">Centrum pomocy</a>
+                    </li>
+                </ul>
+                {% if request.user.is_authenticated %}
+                    {% if user.is_owner or user.is_admin %}
+                    <a class="btn btn-primary navbar-btn ms-2" href="/app/dashboard">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Panel administracyjny
+                    </a>
+                    {% endif %}
+                    <a class="btn btn-success navbar-btn ms-2" href="/{{ tenant_path }}/blog">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Moja organizacja
+                    </a>
+                    <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:logout' %}">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Wyloguj
+                    </a>
+                    
+                {% else %}
+                    <a href="{% url 'app:login' %}" class="nav-link navbar-nav ms-auto navbar-center">Zaloguj się</a>
+                    <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:register' %}">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Zarejestruj organizację
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+   <br><br>
+
+
+    <section class="section-sm bg-gradient">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    
+                    <h1>Lista zgłoszeń</h1>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Tytuł</th>
+                                <th>Status</th>
+                                <th>Data utworzenia</th>
+                                <th>Akcje</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ticket in tickets %}
+                            <tr>
+                                <td><a href="{% url 'support:ticket_detail' ticket.id %}">{{ ticket.title }}</a><br><small>{{ ticket.user }} | Organizacja : {{ ticket.user.tenant }}</small></td>
+                                <td>{{ ticket.get_status_display }}</td>
+                                <td>{{ ticket.created_at|date:"d-m-Y H:i" }}</td>
+                                <td><a href="">Edytuj</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <br>
+
+                    <!-- PAGINACJA -->
+                    <div class="d-flex justify-content-center mt-4">
+                        <nav>
+                            <ul class="pagination">
+                                {% if tickets.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page=1">Pierwsza</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ tickets.previous_page_number }}">Poprzednia</a>
+                                </li>
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#">Pierwsza</a>
+                                </li>
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#">Poprzednia</a>
+                                </li>
+                                {% endif %}
+                    
+                                <li class="page-item disabled">
+                                    <span class="page-link">Strona {{ tickets.number }} z {{ tickets.paginator.num_pages }}</span>
+                                </li>
+                    
+                                {% if tickets.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ tickets.next_page_number }}">Następna</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ tickets.paginator.num_pages }}">Ostatnia</a>
+                                </li>
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#">Następna</a>
+                                </li>
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#">Ostatnia</a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                    <!-- PAGINACJA KONIEC -->
+
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        
+                        <a href="{% url 'support:create_ticket' %}" class="btn btn-primary">Dodaj nowe zgłoszenie</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+      
+    
+    <!-- faqs end -->
+
+    <!-- cta start -->
+    <section class="section-sm bg-gradient">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="card text-white bg-primary text-xs-center">
+                        <div class="card-body">
+                          <strong>Biznes pod kontrolą!</strong>
+                          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+                          <a href="mailto:kintarstudio@gmail.com" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+                        </div>
+                      </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="mb-0 mo-mb-20">
+                        Masz pytania lub chciałbyś coś zmienić?
+                    </h3>
+                    <p>Zachęcamy do kontaktu jeśli masz problemy z obsługą lub chciałbyś dodać coś do systemu.</p>
+                </div>
+                <div class="col-md-2">
+                    <div class="text-md-right">
+                        <a href="https://coderthemes.com/#contact" class="btn btn-primary btn-lg">
+                            <i class="mdi mdi-email-outline me-1"></i> Napisz do nas</a>
+                    </div>
+                </div>
+
+                
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- end container-fluid -->
+    </section>
+    <!-- cta end -->
+
+    <!-- footer start -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row mb-0">
+                <div class="col-md-4">
+                    <div class="pr-lg-4">
+                        <div class="mb-4">
+                            <img src="{% static 'images/logo-dark.png'%}" alt="" height="20">
+                        </div>
+                        <p class="text">Ubold makes it easier to build better websites with great speed. Save hundreds of hours of design and development by using it.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 offset-md-4">
+                    <h5 class="f-16 footer-list-title">Help</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a target="_blank" href="https://coderthemes.com/#contact">Support</a></li>
+                        <li><a target="_blank" href="https://coderthemes.com/#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="float-left pull-none">
+                        <p class="">2024 © KintarApp. Design by <a href="https://kintarstudio.pl/" target="_blank" class="">KintarSrudio.pl</a> </p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- container-fluid -->
+    </footer>
+    <!-- footer end -->
+
+    <!-- Back to top -->
+    <a href="#" class="back-to-top" id="back-to-top"> <i class="mdi mdi-chevron-up"> </i> </a>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/vendor.min.js' %}"></script>
+
+ <!-- custom js -->
+    <script type="text/javascript">
+        ! function($) {
+            "use strict";
+
+            var Ubold = function() {};
+
+            Ubold.prototype.initStickyMenu = function() {
+                    $(window).scroll(function() {
+                        var scroll = $(window).scrollTop();
+
+                        if (scroll >= 50) {
+                            $(".sticky").addClass("nav-sticky");
+                        } else {
+                            $(".sticky").removeClass("nav-sticky");
+                        }
+                    });
+                },
+
+                Ubold.prototype.initSmoothLink = function() {
+                    $('.navbar-nav a').on('click', function(event) {
+                        var $anchor = $(this);
+                        $('html, body').stop().animate({
+                            scrollTop: $($anchor.attr('href')).offset().top - 50
+                        }, 1500);
+                        event.preventDefault();
+                    });
+
+                    // general
+                    $("a.smooth-scroll").on('click', function(e) {
+                        e.preventDefault();
+                        var dest = $(this).attr('href');
+                        $('html,body').animate({
+                            scrollTop: $(dest).offset().top
+                        }, 'slow');
+                    });
+                },
+
+
+                Ubold.prototype.initBacktoTop = function() {
+                    $(window).scroll(function() {
+                        if ($(this).scrollTop() > 100) {
+                            $('.back-to-top').fadeIn();
+                        } else {
+                            $('.back-to-top').fadeOut();
+                        }
+                    });
+                    $('.back-to-top').click(function() {
+                        $("html, body").animate({
+                            scrollTop: 0
+                        }, 1000);
+                        return false;
+                    });
+                },
+
+
+                Ubold.prototype.init = function() {
+                    this.initStickyMenu();
+                    this.initSmoothLink();
+                    this.initBacktoTop();
+                },
+                //init
+                $.Ubold = new Ubold, $.Ubold.Constructor = Ubold
+        }(window.jQuery),
+
+        //initializing
+        function($) {
+            "use strict";
+            $.Ubold.init();
+        }(window.jQuery);
+    </script>
+{% endblock javascript %}
+

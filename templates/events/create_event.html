@@ -1,0 +1,253 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Utwórz wydarzenie" %}{% endblock head_title %}
+
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+
+<script>
+  flatpickr("input[type=datetime-local]", {
+      enableTime: true,
+      dateFormat: "Y-m-d H:i",
+  });
+</script>
+{% if form %}
+        {{ form.media }}  <!-- Załadowanie plików multimedialnych CKEditor, jeśli formularz zawiera pole RichText -->
+{% endif %}
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+ {% load extras %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Blog</a>
+            </li>
+            <li class="breadcrumb-item active">Utwórz wydarzenie</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Utwórz wydarzenie</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-12 text-center">
+              <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="{{ form.title.id_for_label }}">Tytuł wydarzenia</label>
+                    {{ form.title|add_class:"form-control" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.location.id_for_label }}">Lokalizacja</label><br>
+                    <span class="small text-muted">Możesz dodać współrzędne by inni pracownicy mogli łatwo wyszukać lokalizację.</span>
+                    {{ form.location|add_class:"form-control" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.city.id_for_label }}">Miasto</label>
+                    {{ form.city|add_class:"form-control" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.start_time.id_for_label }}">Data rozpoczęcia</label>
+                    {{ form.start_time|add_class:"form-control" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.end_time.id_for_label }}">Data zakończenia</label>
+                    {{ form.end_time|add_class:"form-control" }}
+                </div>
+            
+                <!-- TinyMCE dla opisu -->
+            <div class="form-group">
+              <label for="{{ form.description.id_for_label }}">Opis</label>
+              {{ form.description|add_class:"form-control" }}
+            </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.priority.id_for_label }}">Priorytet</label>
+                    {{ form.priority|add_class:"form-control" }}
+                </div>
+            
+                <!-- TinyMCE dla celów -->
+            <div class="form-group">
+              <label for="{{ form.goals.id_for_label }}">Cele</label>
+              {{ form.goals|add_class:"form-control" }}
+            </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.budget.id_for_label }}">Budżet</label>
+                    {{ form.budget|add_class:"form-control" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.project.id_for_label }}">Powiązany projekt</label>
+                    {{ form.project|add_class:"form-control" }}
+                </div>
+            
+                <!-- Przypisani użytkownicy -->
+                <div class="mb-3">
+                  <label for="assigned_users" class="form-label">Przypisani użytkownicy</label>
+                  <select id="assigned_users" name="assigned_users" class="form-select select2" multiple>
+                      {% for user in form.fields.assigned_users.queryset %}
+                          <option value="{{ user.pk }}" {% if user.pk in form.initial.assigned_users %}selected{% endif %}>
+                              {{ user.username }}
+                          </option>
+                      {% endfor %}
+                  </select>
+                  {% if form.assigned_users.errors %}
+                      <div class="text-danger">{{ form.assigned_users.errors|join:", " }}</div>
+                  {% endif %}
+              </div>
+                
+                
+            
+                <div class="form-group">
+                    <label for="{{ form.status.id_for_label }}">Status</label>
+                    {{ form.status|add_class:"form-control" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.attachments.id_for_label }}">Załączniki</label>
+                    {{ form.attachments|add_class:"form-control" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.is_private.id_for_label }}">Czy wydarzenie jest prywatne?</label>
+                    {{ form.is_private|add_class:"form-check-input" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.tags.id_for_label }}">Tagi</label>
+                    {{ form.tags|add_class:"form-control" }}
+                </div>
+            
+                <div class="form-group">
+                    <label for="{{ form.category.id_for_label }}">Kategoria</label>
+                    {{ form.category|add_class:"form-control" }}
+                </div>
+            
+                <button type="submit" class="btn btn-success waves-effect waves-light m-1">
+                    <i class="fe-check-circle me-1"></i> Utwórz
+                </button>
+                
+            </form>
+            <a href="{% url 'events:calendar' tenant_path=tenant_path %}" class="btn btn-primary waves-effect waves-light m-1">
+              <i class="fe-arrow-left me-1"></i> Wróć do kalendarza
+            </a>
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-4">
+      <!-- instrukcja -->
+      <div class="card border-primary border mb-3">
+        <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+        <div class="card-body">
+          <small>
+            
+
+            <h5>Dodaj wydarzenie</h5>
+            <p>
+              Jeśli organizujesz nowe wydarzenie, upewnij się, że podasz wszystkie wymagane informacje, takie jak nazwa wydarzenia, data, opis oraz dodatkowe materiały. Dzięki temu Twoje wydarzenie będzie w pełni zrozumiałe dla uczestników i innych członków zespołu.  
+            </p>
+            
+            <hr>
+            <center>
+              <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="#"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                <br>lub skontaktuj się z <a href="{% url 'faqs' tenant_path=tenant_path %}">Administratorem</a>
+              </small>
+            </center>
+          </small>
+        </div>
+      </div>
+
+      <div class="card text-white bg-primary text-xs-center">
+        <div class="card-body">
+          <strong>Biznes pod kontrolą!</strong>
+          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+          <a href="{% url 'tenants:contact' tenant_path=tenant_path %}" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script>
+ 
+</script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+<script>
+  $(document).ready(function() {
+    $('.select2').select2();
+  });
+</script>
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+
+<script src="{% static 'js/tinymce/tinymce.min.js' %}"></script>
+<script>
+  tinymce.init({
+    selector: 'textarea',  // Zainicjuj TinyMCE na wszystkich polach textarea
+    menubar: false,
+    plugins: 'lists link image preview',
+    toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright | outdent indent | link image',
+    height: 300
+  });
+</script>
+
+<script>
+  $(document).ready(function() {
+    $('.select2').select2();
+  });
+</script>
+{% endblock %}

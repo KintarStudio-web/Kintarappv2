@@ -1,0 +1,89 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Edytuj wydarzenie" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Blog</a>
+            </li>
+            <li class="breadcrumb-item active">Edytuj wydarzenie</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Edytuj wydarzenie</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-12 text-center">
+              <form method="post">
+                {% csrf_token %}
+                <div>
+                    <label for="start_time">Start time:</label>
+                    <input type="datetime-local" name="start_time" id="start_time" value="{{ start_time }}">
+                </div>
+                <div>
+                    <label for="end_time">End time:</label>
+                    <input type="datetime-local" name="end_time" id="end_time" value="{{ end_time }}">
+                </div>
+                <button type="submit">Save</button>
+            </form>
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+{% endblock %}

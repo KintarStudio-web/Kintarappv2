@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block head_title %}{% trans "Lock Screen" %}{% endblock head_title %}
+
+{% block body_extra %}
+class="loading authentication-bg authentication-bg-pattern"
+{% endblock body_extra %}
+
+{% block page_content %}
+
+<div class="account-pages mt-5 mb-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 col-xl-4">
+                <div class="card bg-pattern">
+
+                    <div class="card-body p-4">
+                        
+                        <div class="text-center mb-4">
+                            <div class="auth-logo">
+                                <a href="" class="logo logo-dark text-center">
+                                    <span class="logo-lg">
+                                        <img src="{% static 'images/logo-dark.png' %}" alt="" height="22">
+                                    </span>
+                                </a>
+            
+                                <a href="" class="logo logo-light text-center">
+                                    <span class="logo-lg">
+                                        <img src="{% static 'images/logo-light.png' %}" alt="" height="22">
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="text-center w-75 m-auto">
+                           
+                            <h4 class="text-dark-50 text-center mt-3">Witaj {{ user.username }} </h4>
+                            <p class="text-muted mb-4">Niestety nie posiadasz dostępu do tego modułu.</p>
+                            <p>Twój plan subskrybcyjny to : <span class="badge bg-primary text-light">{{ user.plan }}</span></p>
+                            <p class="text-muted mb-4">Jeśli posiadasz uprawnienia użyj buttona poniżej by zmienić swój plan subskrybcyjny i uzyskać dostęp do tego modułu.</p>
+                            <p>Jeśli nie widzisz buttona skontaktuj się z właścicielem Twojej organizacji.</p>
+                        </div>
+
+
+                        <div class="text-center d-grid">
+                            
+                            {% if user.is_owner %}
+                                <a href="{% url 'app:change_plan' %}" class="btn btn-sm btn-outline-success waves-effect waves-light">Zmień plan subskrypcyjny</a>
+                            {% endif %}
+                        </div>
+
+                    </div> <!-- end card-body -->
+                </div>
+                <!-- end card -->
+
+                <div class="row mt-3">
+                    <div class="col-12 text-center">
+                        <center>
+                            <span class="badge badge-soft-warning rounded-pill">Uwaga</span><small class="text-white"> Jeśli potrzebujesz pomocy techniczenej odwiedź<br><a href="{% url 'faqs' tenant_path=tenant_path %}" class="text-white"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                              <br>lub skontaktuj się z <a href="mailto:kintarstudio@gmail.com" class="text-white">Administratorem</a>
+                            </small>
+                          </center>
+                    </div> <!-- end col -->
+                </div>
+                <!-- end row -->
+
+            </div> <!-- end col -->
+        </div>
+        <!-- end row -->
+    </div>
+    <!-- end container -->
+</div>
+<!-- end page -->
+
+{% endblock %}

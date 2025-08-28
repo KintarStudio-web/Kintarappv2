@@ -1,0 +1,443 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Zadanie" %}{% endblock head_title %}
+{% block extra_css %}
+
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Projekty</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'projects:project_kanban' tenant_path=tenant_path project_id=task.project.id %}">{{ task.project.title }}</a>
+            </li>
+            <li class="breadcrumb-item active">{{ task.title }}</li>
+          </ol>
+        </div>
+        <h4 class="page-title">{{ task.title }}</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-xl-8 col-lg-7">
+      <!-- project card -->
+      <div class="card d-block">
+        <div class="card-body">
+          <div class="dropdown float-end">
+            <a
+              href="#"
+              class="dropdown-toggle arrow-none text-muted"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="mdi mdi-dots-horizontal font-18"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end">
+              
+              <!-- item-->
+              <a href="{% url 'projects:edit_task' tenant_path=tenant_path task_id=task.id %}" class="dropdown-item">
+                <i class="mdi mdi-pencil-outline me-1"></i>Edytuj
+              </a>
+              <a href="{% url 'projects:archive_task' tenant_path=tenant_path task_id=task.id %}" class="dropdown-item">
+                <i class="mdi mdi-archive me-1"></i> Zarchiwizuj zadanie
+            </a>
+              
+              <div class="dropdown-divider"></div>
+              <!-- item-->
+              <a href="javascript:void(0);" class="dropdown-item text-danger" onclick="confirmDeleteTask({{ task.id }})">
+                <i class="mdi mdi-delete-outline me-1"></i>Usuń
+            </a>
+            </div>
+            <!-- end dropdown menu-->
+          </div>
+          <!-- end dropdown-->
+
+          <div class="float-start">
+            <a href="{% url 'projects:project_kanban' tenant_path=tenant_path project_id=task.project.id %}" class="btn btn-sm btn-secondary">
+              <i class="mdi mdi-arrow-left"></i> Wróć do tablicy
+          </a>
+          </div>
+
+          <div class="float-start">
+            <div style="margin:10px;"></div>
+          </div>
+
+          <div class="form-check float-start">
+            <form method="POST" action="">
+              {% csrf_token %}
+              <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="completedCheck" name="completedCheck" {% if task.status == 'DONE' %}checked{% endif %} />
+                  <label class="form-check-label" for="completedCheck">Oznacz jako zakończone</label>
+                  
+              </div>
+              <button type="submit" name="action" value="update_status" class="btn btn-xs btn-primary mt-2">Zapisz Status</button>
+            </form>
+          </div>
+          <!-- end form-check-->
+          <div class="clearfix"></div>
+
+          
+          <hr>
+          <h4>{{ task.title }}</h4>
+
+          <div class="row">
+            <div class="col-md-4">
+              <!-- assignee -->
+              <p class="mt-2 mb-1 text-muted">Przypisane osoby:</p>
+              <div class="d-flex align-items-start">
+                {% for user in assigned_users %}
+                <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="rounded-circle me-2" height="24"/>
+                <div class="w-100">
+                    <h5 class="mt-1 font-size-14">{{ user.first_name }} {{ user.last_name }}</h5>
+                </div>
+                {% endfor %}
+              </div>
+              <!-- end assignee -->
+            </div>
+            <!-- end col -->
+
+            <div class="col-md-2">
+              <!-- start due date -->
+              <p class="mt-2 mb-1 text-muted">Projekt:</p>
+              <div class="d-flex align-items-start">
+                <i
+                  class="
+                    mdi mdi-briefcase-check-outline
+                    font-18
+                    text-success
+                    me-1
+                  "
+                ></i>
+                <div class="w-100">
+                  <h5 class="mt-1 font-size-14">{{ task.project.title }}</h5>
+                </div>
+              </div>
+              <!-- end due date -->
+            </div>
+
+            <div class="col-md-2">
+              <!-- start due date -->
+              <p class="mt-2 mb-1 text-muted">Deadline:</p>
+              <div class="d-flex align-items-start">
+                <i
+                  class="
+                    mdi mdi-calendar-month-outline
+                    font-18
+                    text-success
+                    me-1
+                  "
+                ></i>
+                <div class="w-100">
+                  <h5 class="mt-1 font-size-14">{{ task.due_date }}</h5>
+                </div>
+              </div>
+              <!-- end due date -->
+            </div>
+            <!-- end col -->
+
+            <div class="col-md-2">
+              <!-- start due date -->
+              <p class="mt-2 mb-1 text-muted">Priorytet: </p>
+              <div class="d-flex align-items-start">
+                <span class="badge {{ task.get_priority_class }} float-end">{{ task.get_priority_display }}</span>
+              </div>
+              <!-- end due date -->
+            </div>
+            <!-- end col -->
+
+            <div class="col-md-2">
+              <!-- start due date -->
+              <p class="mt-2 mb-1 text-muted">Status: </p>
+              <div class="d-flex align-items-start">
+                <span class="badge {{ task.get_status_class }} float-end">{{ status_display }}</span>
+              </div>
+              <!-- end due date -->
+            </div>
+            <!-- end col -->
+          </div>
+          <!-- end row -->
+
+          <h5 class="mt-3">Opis zadania:</h5>
+
+          <p class="text-muted mb-4">
+            {{ task.description|safe }}
+          </p>
+
+          <hr>
+
+          <h5 class="mt-3">Dodatkowe materiały:</h5>
+
+          <p class="text-muted mb-4">
+            {{ task.additional_materials|safe }}
+          </p>
+
+         
+            
+            <!-- Formularz Dodawania Nowego Subzadania -->
+            <form method="POST" action="">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-8">
+                  <div class="form-floating mb-3">
+                  {{ subtask_form.title }}
+                  <label for="{{ subtask_form.title.id_for_label }}">Dodaj do checklisty</label>
+                  </div>
+                </div>
+                
+                <div class="col-4">
+                  <button type="submit" name="action" value="add_subtask" class="btn btn-xs btn-success mt-2">Dodaj </button>
+                </div>
+              </div>
+           
+                  
+                  
+              
+              
+            </form>
+
+            <!-- Formularz Aktualizacji Subzadań -->
+            <form method="POST" action="{% url 'projects:update_subtask_status2' tenant_path=tenant_path task_id=task.id %}">
+              {% csrf_token %}
+              <h5>Checklista</h5>
+              {% for subtask in subtasks %}
+                  <div class="form-check d-flex align-items-center">
+                      <input type="checkbox" class="form-check-input" id="subtaskCheck{{ subtask.id }}" 
+                            name="subtask_{{ subtask.id }}" {% if subtask.is_completed %}checked{% endif %} /><span style="padding:6px"></span>
+                      <label class="form-check-label flex-grow-1" for="subtaskCheck{{ subtask.id }}">{{ subtask.title }} <span style="padding:6px"></span><a href="{% url 'projects:delete_subtask' tenant_path=tenant_path task_id=task.id subtask_id=subtask.id %}"><span class="badge bg-danger text-light">Usuń</span></a></label>
+                      
+                      
+                  </div>
+              {% endfor %}
+              <button type="submit" name="action" value="update_subtasks" class="btn btn-xs btn-success mt-2">Zapisz oznaczenia</button>
+            </form>
+            
+        
+
+         
+          
+        </div>
+        <!-- end card-body-->
+      </div>
+      <!-- end card-->
+
+      <div class="card">
+          <div class="card-body">
+              <h4 class="mt-0 mb-3">Komentarze ({{ comments.count }})</h4>
+
+              <!-- Formularz dodawania komentarza -->
+              <form method="post" class="comment-form">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="add_comment">
+                  <div class="mb-3">
+                      <label for="comment-body" class="form-label">Dodaj komentarz</label>
+                      {{ comment_form.content }}
+                  </div>
+
+                  <div class="text-end">
+                      <button type="submit" class="btn btn-primary">Dodaj komentarz</button>
+                  </div>
+              </form>
+
+              <!-- Sekcja komentarzy -->
+              <div class="mt-4">
+                  {% for comment in comments %}
+                  <div class=" align-items-start mb-1 ">
+                      <div class="w-100">
+                          <h5 class="mt-0">{{ comment.author.username }}</h5>
+                          <p class="text-muted">{{ comment.content|safe }}</p>
+                          <small class="text-muted">dodano: <b>{{ comment.created_at|date:"d M Y H:i" }}</b></small>
+                      </div>
+                  </div>
+                  {% empty %}
+                  <p>Brak komentarzy.</p>
+                  {% endfor %}
+              </div>
+          </div>
+      </div>
+    </div>
+    <!-- end col -->
+
+    <div class="col-xl-4 col-lg-5">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <h5 class="card-title font-16 mb-3">Attachments</h5>
+
+          <form action="{% url 'projects:task_upload_file' tenant_path=tenant_path task_id=task.id %}" method="post" class="dropzone" id="myAwesomeDropzone" data-plugin="dropzone" data-previews-container="#file-previews" data-upload-preview-template="#uploadPreviewTemplate" multiple>
+            <div class="fallback">
+              <input name="file" type="file" />
+            </div>
+        
+            <div class="dz-message needsclick">
+              <i class="h3 text-muted dripicons-cloud-upload"></i>
+              <h4>Upuść pliki tutaj lub kliknij, aby je przesłać.</h4>
+            </div>
+        </form>
+        
+        <!-- Podgląd plików -->
+        <div class="dropzone-previews mt-3" id="file-previews"></div>
+        
+        <!-- Szablon podglądu plików -->
+        <div class="d-none" id="uploadPreviewTemplate">
+            <div class="card mt-1 mb-0 shadow-none border">
+                <div class="p-2">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <img data-dz-thumbnail src="#" class="avatar-sm rounded bg-light" alt="" />
+                        </div>
+                        <div class="col ps-0">
+                            <a href="javascript:void(0);" class="text-muted fw-bold" data-dz-name></a>
+                            <p class="mb-0" data-dz-size></p>
+                        </div>
+                        <div class="col-auto">
+                            <!-- Button -->
+                            <a href="" class="btn btn-link btn-lg text-muted" data-dz-remove>
+                                <i class="dripicons-cross"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+      </div>
+      <!-- Upload -->
+
+      <div class="card">
+        <div class="card-body">
+          <h5>Przesłane pliki:</h5>
+<div id="file-list">
+    {% if task.files.all %}
+        {% for task_file in task.files.all %}
+            <div class="card mb-1 shadow-none border">
+                <div class="p-2">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="avatar-sm">
+                                <!-- Możemy wyświetlić ikonę na podstawie rozszerzenia pliku -->
+                                {% with task_file.file.name|slice:"-3" as ext %}
+                                    {% if ext == "zip" %}
+                                        <span class="avatar-title badge-soft-primary text-primary rounded">ZIP</span>
+                                    {% elif ext == "jpg" or ext == "png" or ext == "jpeg" %}
+                                        <span class="avatar-title badge-soft-primary text-primary rounded">IMG</span>
+                                    {% elif ext == "pdf" %}
+                                        <span class="avatar-title badge-soft-primary text-primary rounded">PDF</span>
+                                    {% else %}
+                                        <span class="avatar-title badge-soft-primary text-primary rounded">FILE</span>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                        </div>
+                        <div class="col ps-0">
+                            <!-- Nazwa pliku z linkiem do pobrania -->
+                            <a href="{{ task_file.file.url }}" class="text-muted fw-bold" target="_blank">
+                                {{ task_file.file.name|cut:"testowy/projects/project_docs/uploads/" }}
+                            </a>
+                            <!-- Wyświetlamy rozmiar pliku w MB (dzielimy przez 1048576) -->
+                            <p class="mb-0">{{ task_file.file.size|floatformat:2 }} MB</p>
+                        </div>
+                        <div class="col-auto">
+                            <!-- Przycisk pobrania -->
+                            <a href="{{ task_file.file.url }}" class="btn btn-link btn-lg text-muted" target="_blank"><i class="dripicons-download"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Brak plików</p>
+    {% endif %}
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end row -->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<!-- Third party js ends -->
+<script src="{% static 'libs/sweetalert2/sweetalert2.all.min.js' %}"></script>
+
+<script>
+  Dropzone.options.myAwesomeDropzone = {
+      success: function(file, response) {
+          // Aktualizacja listy plików
+          $('#file-previews').append('<li>' + response.filename + '</li>');
+      },
+      error: function(file, response) {
+          alert('Wystąpił błąd podczas przesyłania pliku.');
+      }
+  };
+</script>
+
+<script>
+  function confirmDeleteTask(taskId) {
+      Swal.fire({
+          title: 'Czy na pewno chcesz usunąć to zadanie?',
+          text: "Tej operacji nie można cofnąć!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#d33',
+          cancelButtonColor: '#3085d6',
+          confirmButtonText: 'Tak, usuń to!',
+          cancelButtonText: 'Anuluj'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              // Używamy poprawnej ścieżki URL do usunięcia zadania
+              window.location.href = "{% url 'projects:delete_task' tenant_path=tenant_path task_id=task.id %}";
+          }
+      })
+  }
+</script>
+
+<script>
+  $(document).ready(function() {
+      $('#file-upload-form').on('submit', function(e) {
+          e.preventDefault(); // Zapobiegamy przeładowaniu strony
+
+          var formData = new FormData(this); // Pobieramy dane formularza
+
+          $.ajax({
+              url: $(this).attr('action'), // Adres z atrybutu 'action' formularza
+              type: $(this).attr('method'), // Metoda POST
+              data: formData,
+              processData: false, // Wyłączamy przetwarzanie danych
+              contentType: false, // Wyłączamy domyślne nagłówki
+              success: function(response) {
+                  // Aktualizacja widoku po sukcesie
+                  $('#file-list').append('<li>' + response.filename + '</li>');
+                  alert('Plik przesłany pomyślnie!');
+              },
+              error: function(response) {
+                  // Obsługa błędów
+                  alert('Wystąpił błąd podczas przesyłania pliku.');
+              }
+          });
+      });
+  });
+</script>
+{% endblock %}

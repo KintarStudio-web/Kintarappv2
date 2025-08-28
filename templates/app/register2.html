@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block head_title %}{% trans "Rejestracja" %}{% endblock head_title %}
+
+
+
+{% block body_extra %}
+class="loading auth-fluid-pages pb-0"
+{% endblock body_extra %}
+
+{% block page_content %}
+
+<div class="auth-fluid">
+    <!--Auth fluid left content -->
+    <div class="auth-fluid-form-box">
+        <div class="align-items-center d-flex h-100">
+            <div class="card-body">
+
+                <!-- Logo -->
+                <div class="auth-brand text-center text-lg-start">
+                    <div class="auth-logo">
+                        <a href="{% url 'home' %}" class="logo logo-dark text-center">
+                            <span class="logo-lg">
+                                <img src="{% static 'images/logo-dark.png' %}" alt="" height="22">
+                            </span>
+                        </a>
+
+                        <a href="{% url 'home' %}" class="logo logo-light text-center">
+                            <span class="logo-lg">
+                                <img src="{% static 'images/logo-light.png' %}" alt="" height="22">
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                {% if request.user.is_authenticated %}
+                    <div class="alert alert-success" role="alert">
+                        <h4 class="alert-heading">Jesteś już zalogowany!</h4>
+                        <p>Wygląda na to, że jesteś już zalogowany.</p>
+
+                        <div class="text-center">
+                            <a href="/{{ tenant_path }}/blog" class="btn btn-success">Przejdź do organizacji</a>
+                            <a href="{% url 'app:logout' %}" class="btn btn-primary">Wyloguj</a>
+                        </div>
+                    </div>
+                {% else %}
+                <!-- title-->
+
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    <ul>
+                        {% for field, errors in form.errors.items %}
+                            <li>{{ field }}: {{ errors }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                {% if messages %}
+                <div class="container mt-3">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <!-- form -->
+                <h2>Register</h2>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nazwa użytkownika</label>
+                        <input class="form-control" type="text" name="username" id="username" required placeholder="Wprowadź nazwę użytkownika">
+                    </div>
+                    <div class="mb-3">
+                        <label for="first_name" class="form-label">Imię</label>
+                        <input class="form-control" type="text" name="first_name" id="first_name" required placeholder="Wprowadź imię">
+                    </div>
+                    <div class="mb-3">
+                        <label for="last_name" class="form-label">Nazwisko</label>
+                        <input class="form-control" type="text" name="last_name" id="last_name" required placeholder="Wprowadź nazwisko">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input class="form-control" type="email" name="email" id="email" required placeholder="Wprowadź adres email">
+                    </div>
+                    <!--<div class="mb-3">
+                        <label for="organization_name" class="form-label">Nazwa organizacji</label>
+                        <input class="form-control" type="text" name="organization_name" id="organization_name" required placeholder="Wprowadź nazwę organizacji">
+                    </div>-->
+                    <div class="mb-3">
+                        <label for="password1" class="form-label">Hasło</label>
+                        <input class="form-control" type="password" name="password1" id="password1" required placeholder="Wprowadź hasło">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password2" class="form-label">Potwierdź hasło</label>
+                        <input class="form-control" type="password" name="password2" id="password2" required placeholder="Potwierdź hasło">
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                            <label class="form-check-label" for="terms"><span class="small muted">Akceptuję <a href="#">regulamin</a></span></label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="data_processing" name="data_processing" required>
+                            <label class="form-check-label" for="data_processing"><span class="small muted">
+                                Wyrażam zgodę na przetwarzanie przez firmę Kintar STudio z siedzibą w Tarnowie, ul. Krakowska 38/6, 33-100 Tarnów, moich danych osobowych zawartych w niniejszym formularzu, w celu kontaktu administracyjnego. Podanie danych jest dobrowolne, ale niezbędne do przetworzenia zapytania. Zostałem poinformowany o możliwości cofnięcia zgody w dowolnym momencie.</span></label>
+                        </div>
+                    </div>
+                    <input type="text" name="honeypot" style="display:none">
+                    <div class="text-center d-grid">
+                        <button class="btn btn-primary" type="submit">Zarejestruj się</button>
+                    </div>
+                </form>
+
+                <p class="text-muted mt-4">Masz już konto? <a href="{% url 'app:login' %}">Zaloguj się tutaj</a></p>
+                {% endif %}
+
+                <!-- Footer-->
+                <footer class="footer footer-alt">
+                    <p class="text-muted">Potrzebujesz pomocy? <a href="#" class="text-muted ms-1"><b>Skontaktuj sie z nami</b></a></p>
+                </footer>
+
+            </div> <!-- end .card-body -->
+        </div> <!-- end .align-items-center.d-flex.h-100-->
+    </div>
+    <!-- end auth-fluid-form-box-->
+
+    <!-- Auth fluid right content -->
+    <div class="auth-fluid-right text-center">
+        <div class="auth-user-testimonial">
+            <h2 class="mb-3 text-white">Rozpocznij działanie!</h2>
+            <p class="lead"><i class="mdi mdi-format-quote-open"></i> The secret of getting ahead is getting started. <i class="mdi mdi-format-quote-close"></i>
+            </p>
+            <h5 class="text-white">
+                - Mark Twain
+            </h5>
+        </div> <!-- end auth-user-testimonial-->
+    </div>
+    <!-- end Auth fluid right content -->
+</div>
+<!-- end auth-fluid-->
+
+{% endblock %}

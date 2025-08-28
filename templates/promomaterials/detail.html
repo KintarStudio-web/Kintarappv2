@@ -1,0 +1,227 @@
+{% extends "vertical_base.html" %}
+{% load static i18n %}
+{% block head_title %}{% trans "Materiał" %}{% endblock head_title %}
+{% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Materiały Promocyjne</a>
+            </li>
+            <li class="breadcrumb-item active">{{ material.name }}</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Szczegóły Materiału</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-md-6 col-xl-4">
+      <div class="widget-rounded-circle card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="avatar-lg rounded-circle bg-light">
+                <i class="fe-box font-26 avatar-title text-primary"></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-end">
+                <h3 class="text-dark mt-1">{{ material.name }}</h3>
+                <p class="text-muted mb-1 text-truncate">Nazwa Materiału</p>
+              </div>
+            </div>
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+      <!-- end widget-rounded-circle-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-md-6 col-xl-4">
+      <div class="widget-rounded-circle card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="avatar-lg rounded-circle bg-light">
+                <i class="fe-map-pin font-26 avatar-title text-info"></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-end">
+                <h3 class="text-dark mt-1">{{ material.location }}</h3>
+                <p class="text-muted mb-1 text-truncate">Lokalizacja</p>
+              </div>
+            </div>
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+      <!-- end widget-rounded-circle-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          <h5 class="card-title text-white">Zarządzaj materiałem</h5>
+          <a href="{% url 'promomaterials:edit_material' tenant_path=tenant_path pk=material.pk %}" class="btn btn-light waves-effect waves-light">
+            <b>EDYTUJ MATERIAŁ</b>
+          </a>
+        </div>
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+
+  <div class="row">
+    <div class="col-xl-8 col-lg-6">
+      <!-- material card -->
+      <div class="card d-block">
+        <div class="card-body">
+          <!-- material title-->
+          <h3 class="mt-0 font-20">{{ material.name }}</h3>
+          <div class="badge bg-secondary text-light mb-3">{{ material.category.name }}</div>
+
+          <h5>Przeznaczenie materiału:</h5>
+          <p class="text-muted mb-2">{{ material.purpose|safe }}</p>
+
+          <hr>
+          <h5>Specyfikacja:</h5>
+          <p class="text-muted mb-2">{{ material.specification|safe }}</p>
+
+          <hr>
+          <div class="mb-4">
+            <h5>Zalecane wykorzystanie</h5>
+            <p class="text-muted mb-2">{{ material.recommended_use|safe }}</p>
+          </div>
+
+          <div class="row">
+            <div class="col-md-2">
+              <div class="mb-4">
+                <h5>Ilość całkowita</h5>
+                <p><small class="text-muted">{{ material.quantity }}</small></p>
+                
+              </div>
+            </div>
+            <div class="col-md-2">
+              <div class="mb-4">
+                <h5>Ilość dostępna</h5>
+                <p><small class="text-muted">{{ material.available_quantity }}</small></p>
+                
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Dostępność</h5>
+                <p>
+                  <small class="badge 
+                    {% if material.availability == 'available' %}
+                        bg-success
+                    {% elif material.availability == 'in_use' %}
+                        bg-warning
+                    {% elif material.availability == 'out_of_stock' %}
+                        bg-danger
+                    {% endif %}
+                    text-white">
+                    {{ material.get_availability_display }}
+                  </small>
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Osoba odpowiedzialna</h5>
+                <p>{{ material.responsible_person.username }}</p>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+          <h5>Wydarzenia, w których materiał jest używany:</h5>
+          
+          {% if tenant_plan == 'ultra' or tenant_plan == 'enterprise' %}
+          
+      {% if related_events.exists %}
+          <table class="table table-striped">
+              <thead>
+                  <tr>
+                      <th>Nazwa wydarzenia</th>
+                      <th>Data rozpoczęcia</th>
+                      <th>Data zakończenia</th>
+                      <th>Priorytet</th>
+                      <th>Ilość użyta</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  {% for usage in related_events %}
+                      <tr>
+                          <!-- Link do szczegółów wydarzenia -->
+                          <td>
+                              <strong><a href="{% url 'events:event_detail' tenant_path=tenant_path event_id=usage.event.id %}">
+                                  {{ usage.event.title }}
+                              </a></strong>
+                          </td>
+                          <td>{{ usage.event.start_time|date:"d-m-Y" }}</td>
+                          <td>{{ usage.event.end_time|date:"d-m-Y" }}</td>
+
+                          <!-- Priorytet z odpowiednim stylem -->
+                          <td>
+                              {% if usage.event.priority == 'wysoki' %}
+                                  <span class="badge bg-danger">Wysoki</span>
+                              {% elif usage.event.priority == 'średni' %}
+                                  <span class="badge bg-warning text-dark">Średni</span>
+                              {% else %}
+                                  <span class="badge bg-success">Niski</span>
+                              {% endif %}
+                          </td>
+
+                          <td>{{ usage.quantity_used }}</td>
+                      </tr>
+                      {% endfor %}
+                  </tbody>
+              </table>
+          {% else %}
+              <p>Ten materiał nie był jeszcze używany na żadnym wydarzeniu.</p>
+          {% endif %}
+          {% elif tenant_plan == 'premium' %}
+          <div class="alert alert-info" style="width:40%;">
+            <strong>Ograniczenie planu:</strong> Funkcjonalność jest niedostępna w planie "Premium".
+        </div>
+          {% endif %}
+              
+
+        </div>
+        <!-- end card-body-->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col -->
+
+    <div class="col-4">
+      <!-- Wyświetlanie zdjęcia -->
+        {% if material.image %}
+        <div>
+            <img src="{{ material.image.url }}" alt="{{ material.name }}" class="img-fluid">
+        </div>
+        {% else %}
+        <p>Brak zdjęcia dla tego materiału.</p>
+        {% endif %}
+    </div>
+  </div>
+  <!-- end row -->
+</div>
+<!-- container -->
+{% endblock %}

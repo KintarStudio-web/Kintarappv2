@@ -1,0 +1,24 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logowanie</title>
+</head>
+<body>
+    <h1>Logowanie</h1>
+
+    <form method="post" action="{% url 'account_login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Zaloguj się</button>
+    </form>
+
+    <h2>Lub zaloguj przez:</h2>
+    <ul>
+        {% providers_media_js %}
+        {% for provider in socialaccount_providers %}
+            <li><a href="{% provider_login_url provider.id %}">{{ provider.name }}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

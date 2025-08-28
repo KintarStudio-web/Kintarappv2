@@ -1,0 +1,367 @@
+{% extends "account_base.html" %}
+{% load static i18n %}
+{% block head_title %}Dashboard brak organizacji{% endblock %}
+
+
+{% block page_content %}
+<!-- Begin page -->
+<div id="wrapper">
+
+    
+   <!-- Topbar Start -->
+<div class="navbar-custom">
+    <div class="container-fluid">
+      <ul class="list-unstyled topnav-menu float-end mb-0">
+        
+  
+        
+  
+        <li class="dropdown d-none d-lg-inline-block">
+          <a
+            class="nav-link dropdown-toggle arrow-none waves-effect waves-light"
+            data-toggle="fullscreen"
+            href="#"
+          >
+            <i class="fe-maximize noti-icon"></i>
+          </a>
+        </li>
+  
+        
+  
+        <li class="dropdown notification-list topbar-dropdown">
+          <a
+            class="
+              nav-link
+              dropdown-toggle
+              nav-user
+              me-0
+              waves-effect waves-light
+            "
+            data-bs-toggle="dropdown"
+            href="#"
+            role="button"
+            aria-haspopup="false"
+            aria-expanded="false"
+          >
+          {% if user.is_authenticated %}
+          
+          
+            <span class="pro-user-name ms-1">
+              {{user.get_full_name}} <i class="mdi mdi-chevron-down"></i>
+            </span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end profile-dropdown">
+            <!-- item-->
+            <div class="dropdown-header noti-title">
+              <h6 class="text-overflow m-0">Witaj {{ user.username }}!</h6>
+            </div>
+  
+            
+  
+            <!-- item-->
+            <!--<a href="javascript:void(0);" class="dropdown-item notify-item">
+              <i class="fe-lock"></i>
+              <span>Lock Screen</span>
+            </a>-->
+  
+            <div class="dropdown-divider"></div>
+  
+            <!-- item-->
+            <a href="javascript:void(0);" class="dropdown-item notify-item" onclick="event.preventDefault();
+              document.getElementById('logout-form').submit();">
+                <i class="fe-log-out"></i>
+                <span>Wyloguj</span>
+  
+                <form method="post" id="logout-form" action="{% url 'app:logout' %}" >
+                    {% csrf_token %}
+                    {% if redirect_field_value %}
+                    <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+                    {% endif %}
+                </form>
+            </a>
+          </div>
+          {% endif %}
+        </li>
+  
+        <!--<li class="dropdown notification-list">
+          <a
+            href="javascript:void(0);"
+            class="nav-link right-bar-toggle waves-effect waves-light"
+          >
+            <i class="fe-settings noti-icon"></i>
+          </a>
+        </li>-->
+      </ul>
+  
+      <!-- LOGO -->
+      <div class="logo-box">
+        <a href="#" class="logo logo-dark text-center">
+          <span class="logo-sm">
+            <img src="{% static 'images/logo-sm.png' %}" alt="" height="22" />
+            <!-- <span class="logo-lg-text-light">UBold</span> -->
+          </span>
+          <span class="logo-lg">
+            <img src="{% static 'images/logo-dark.png' %}" alt="" height="20" />
+            <!-- <span class="logo-lg-text-light">U</span> -->
+          </span>
+        </a>
+  
+        <a href="#" class="logo logo-light text-center">
+          <span class="logo-sm">
+            <img src="{% static 'images/logo-sm.png' %}" alt="" height="22" />
+          </span>
+          <span class="logo-lg">
+            <img src="{% static 'images/logo-light.png' %}" alt="" height="20" />
+          </span>
+        </a>
+      </div>
+  
+      <ul class="list-unstyled topnav-menu topnav-menu-left m-0">
+        <li>
+          <button class="button-menu-mobile waves-effect waves-light">
+            <i class="fe-menu"></i>
+          </button>
+        </li>
+  
+        <li>
+          <!-- Mobile menu toggle (Horizontal Layout)-->
+          <a
+            class="navbar-toggle nav-link"
+            data-bs-toggle="collapse"
+            data-bs-target="#topnav-menu-content"
+          >
+            <div class="lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </a>
+          <!-- End mobile menu toggle-->
+        </li>
+  
+        
+  
+        
+      </ul>
+      <div class="clearfix"></div>
+    </div>
+  </div>
+  <!-- end Topbar -->
+
+  <!-- ========== Left Sidebar Start ========== -->
+<div class="left-side-menu">
+    <div class="h-100" data-simplebar>
+      <!-- User box -->
+      
+  
+      <!--- Sidemenu -->
+      <div id="sidebar-menu">
+        <ul id="side-menu">
+          <li class="menu-title text-primary">Nawigacja</li>
+  
+          <li>
+            <a href="#">
+              <span> Musisz założyć organizację by korzystać z dostępnych aplikacji</span>
+            </a>
+          </li>
+  
+          <li class="menu-title mt-2 text-primary">Aplikacje</li>
+  
+          <li>
+            <a href="#">
+              <i data-feather="calendar"></i>
+              <span> Kalendarz eventowy </span>
+            </a>
+          </li>
+  
+          <li>
+            <a href="#sidebarBlog" data-bs-toggle="collapse">
+              <i data-feather="message-square"></i>
+              <span> Blog </span>
+              <span class="menu-arrow"></span>
+            </a>
+            
+          </li>
+  
+          
+  
+          
+  
+          <li>
+            <a href="#sidebarProjects" data-bs-toggle="collapse">
+              <i data-feather="briefcase"></i>
+              <span> Projekty </span>
+              <span class="menu-arrow"></span>
+            </a>
+            
+          </li>
+  
+          <li>
+            <a href="#sidebarMaterialy" data-bs-toggle="collapse">
+              <i data-feather="archive"></i>
+              <span> Materiały promocyjne </span>
+              <span class="menu-arrow"></span>
+            </a>
+            
+          </li>
+  
+          <li>
+            <a href="#sidebarOrganizacja" data-bs-toggle="collapse">
+              <i data-feather="users"></i>
+              <span> Organizacja</span>
+              <span class="menu-arrow"></span>
+            </a>
+            
+          </li>
+  
+  
+          
+  
+          
+  
+          <li class="menu-title mt-2 text-primary">Dodatkowe funkcje</li>
+  
+          <li>
+            <a href="#sidebarAi" data-bs-toggle="collapse">
+              <i data-feather="cpu"></i>
+              <span> Asystent AI </span>
+              <span class="menu-arrow"></span>
+            </a>
+            <div class="collapse" id="sidebarAi">
+              <ul class="nav-second-level">
+                <li>
+                  Dostępne wkrótce
+                </li>
+               
+                
+              </ul>
+            </div>
+          </li>
+  
+          <li>
+            <a href="#sidebarExpages" data-bs-toggle="collapse">
+              <i data-feather="git-merge"></i>
+              <span> Integracje </span>
+              <span class="menu-arrow"></span>
+            </a>
+            <div class="collapse" id="sidebarExpages">
+              <ul class="nav-second-level">
+                Dostępne wkrótce
+                
+              </ul>
+            </div>
+          </li>
+  
+          <li>
+            <a href="#sidebarShop" data-bs-toggle="collapse">
+              <i data-feather="shopping-cart"></i>
+              <span> Market aplikacji </span>
+              <span class="menu-arrow"></span>
+            </a>
+            <div class="collapse" id="sidebarShop">
+              <ul class="nav-second-level">
+                Dostępne wkrótce
+              </ul>
+            </div>
+          </li>
+  
+          
+          
+  
+          
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <!-- End Sidebar -->
+  
+      <div class="clearfix"></div>
+    </div>
+    <!-- Sidebar -left -->
+  </div>
+  <!-- Left Sidebar End -->
+
+
+    <!-- ============================================================== -->
+    <!-- Start Page Content here -->
+    <!-- ============================================================== -->
+    <div class="content-page">
+        <div class="content">
+
+            <div class="row">
+                <div class="col-12">
+                  <div class="page-title-box">
+                    <div class="page-title-right">
+                      <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                          Start
+                        </li>
+                        
+                      </ol>
+                    </div>
+                    <h4 class="page-title">Nie posiadasz organizacji</h4>
+                  </div>
+                </div>
+              </div>
+              <!-- end page title -->
+
+    <div class="row">
+        <div class="col-md-3 col-sm-12">
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>Witaj {{ user.username }}!</strong></p>
+                    <p>Nie posiadasz jeszcze utworzonej organizacji. Utwórz swoją organizację i wybierz plan subskrybcyjny by móc w pełni korzystać z KintarApp.</p>
+                    
+                    <p>{{ message }}</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <label for="organization_name">Nazwa organizacji:</label><br>
+                        <input type="text" name="organization_name" id="organization_name" required><br><br>
+                        {% if form.organization_name.errors %}
+                            <div class="text-danger">
+                                {{ form.organization_name.errors|join:" " }}
+                            </div>
+                            <br><br>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-primary">Utwórz Organizację</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!--SUPERUSER-->
+        <div class="col-md-3 col-sm-12">
+          <div class="card">
+              <div class="card-body">
+                {% if user.is_staff %}
+                <a href="{% url 'app:superadmin_panel' %}" class="btn btn-warning">Przejdź do panelu superadmina</a>
+                {% endif %}
+              </div>
+          </div>
+      </div>
+    </div>
+    
+
+    
+
+
+</div>
+<!-- content -->
+
+
+{% include 'partials/footer.html' %}
+
+
+</div>
+
+<!-- ============================================================== -->
+<!-- End Page content -->
+<!-- ============================================================== -->
+
+</div>
+<!-- END wrapper -->
+
+{% endblock %}
+

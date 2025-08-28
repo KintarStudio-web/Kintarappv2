@@ -1,0 +1,220 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Utwórz projekt" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+{% if form %}
+{{ form.media }}  <!-- Załadowanie plików multimedialnych CKEditor, jeśli formularz zawiera pole RichText -->
+{% endif %}
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Projekty</a>
+            </li>
+            <li class="breadcrumb-item active">Utwórz projekt</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Utwórz projekt</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-sm-12 col-lg-12">
+              <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Nazwa projektu -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Nazwa projektu:</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                        <div class="text-danger">{{ form.title.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Opis projektu -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">Opis projektu:</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                        <div class="text-danger">{{ form.description.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Tagi projektu -->
+                <div class="mb-3">
+                    <label for="tags" class="form-label">Tagi projektu:</label>
+                    {{ form.tags }}
+                    {% if form.tags.errors %}
+                        <div class="text-danger">{{ form.tags.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Budżet projektu -->
+                <div class="mb-3">
+                    <label for="budget" class="form-label">Budżet projektu:</label>
+                    {{ form.budget }}
+                    {% if form.budget.errors %}
+                        <div class="text-danger">{{ form.budget.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Data rozpoczęcia -->
+                <div class="mb-3">
+                    <label for="start_date" class="form-label">Data rozpoczęcia:</label>
+                    {{ form.start_date }}
+                    {% if form.start_date.errors %}
+                        <div class="text-danger">{{ form.start_date.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Data zakończenia -->
+                <div class="mb-3">
+                    <label for="end_date" class="form-label">Data zakończenia:</label>
+                    {{ form.end_date }}
+                    {% if form.end_date.errors %}
+                        <div class="text-danger">{{ form.end_date.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Członkowie zespołu -->
+                <div class="mb-3">
+                    <label for="team_members" class="form-label">Członkowie zespołu:</label>
+                    {{ form.team_members }}
+                    {% if form.team_members.errors %}
+                        <div class="text-danger">{{ form.team_members.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Przycisk Zapisz -->
+                <button type="submit" class="btn btn-success waves-effect waves-light m-1">
+                    <i class="fe-check-circle me-1"></i> Utwórz
+                </button>
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <ul>
+                            {% for field, errors in form.errors.items %}
+                                <li>{{ field }}: {{ errors }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            </form>
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-sm-6 col-lg-3">
+      <!-- instrukcja -->
+      <div class="card border-primary border mb-3">
+        <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+        <div class="card-body">
+          <small>
+            
+
+            <h5>Projekt - Zespół</h5>
+            <p>
+              Tworząc projekt, pamiętaj, że może on składać się z wielu zadań, które mają swoje unikalne cele i harmonogramy. Każdy projekt może być traktowany jako indywidualny, samodzielny proces, ale również jako część większej pracy zespołu lub całego działu. 
+            </p>
+            <p>  
+              Zarządzanie projektem pozwala na lepsze monitorowanie postępów, przydzielanie zadań do odpowiednich osób oraz koordynację pracy w zespole. Dzięki temu projekty mogą efektywnie wspierać realizację strategii i celów działu, jednocześnie zapewniając elastyczność w pracy nad poszczególnymi elementami.
+            </p>
+            <hr>
+            <center>
+              <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=tenant_path %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=tenant_path %}">Administratorem</a>
+              </small>
+            </center>
+          </small>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+
+<script>
+  $(document).ready(function() {
+      // Inicjalizacja select2 dla członków zespołu
+      $('.select2').select2();
+      
+      // Inicjalizacja Flatpickr dla dat
+      flatpickr("#id_start_date", {
+          dateFormat: "Y-m-d",
+      });
+      flatpickr("#id_end_date", {
+          dateFormat: "Y-m-d",
+      });
+  });
+</script>
+
+<script src="{% static 'js/tinymce/tinymce.min.js' %}"></script>
+<script>
+  tinymce.init({
+    selector: 'textarea',  // Zainicjuj TinyMCE na wszystkich polach textarea
+    menubar: false,
+    plugins: 'lists link image preview',
+    toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright | outdent indent | link image',
+    height: 300
+  });
+</script>
+
+<script>
+  $(document).ready(function() {
+    $('.select2').select2();
+  });
+</script>
+{% endblock %}

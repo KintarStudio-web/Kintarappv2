@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block head_title %}
+My Custom Page
+{% endblock head_title %}
+
+{% block page_content %}
+<h1>Welcome to the Management App</h1>
+    <p>Your current plan: {{ plan }}</p>
+
+    {% if user.is_authenticated %}
+        <p>Hello, {{ user.username }}! <a href="{% url 'logout' %}">Logout</a></p>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">Sign Up</a></p>
+    {% endif %}
+{% endblock page_content %}

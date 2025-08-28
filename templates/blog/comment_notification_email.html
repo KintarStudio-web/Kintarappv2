@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powiadomienie o zmianie statusu zadania</title>
+</head>
+<body>
+    <p>Witaj {{ post.author.username }},</p>
+
+<p>Twój post "{{ post.title }}" otrzymał nowy komentarz na KintarApp. Sprawdź szczegóły na stronie:</p>
+
+
+
+<p>Pozdrawiamy,<br>
+Zespół {{ post.tenant.name }}</p>
+<strong>KintarApp.pl</strong>
+</body>
+</html>

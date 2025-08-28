@@ -1,0 +1,251 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Dodaj materiał" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+{% if form %}
+{{ form.media }}  <!-- Załadowanie plików multimedialnych CKEditor, jeśli formularz zawiera pole RichText -->
+{% endif %}
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Materiały promocyjne</a>
+            </li>
+            <li class="breadcrumb-item active">Dodaj materiał</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Dodaj nowy materiał promocyjny</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-12 text-center">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                
+                    <div class="form-group">
+                        <label for="{{ form.name.id_for_label }}">Nazwa materiału</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger">
+                                {% for error in form.name.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="{{ form.category.id_for_label }}">Kategoria</label>
+                        {{ form.category }}
+                        {% if form.category.errors %}
+                            <div class="text-danger">
+                                {% for error in form.category.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="{{ form.image.id_for_label }}">Obraz podglądu</label>
+                        {{ form.image }}
+                        {% if form.image.errors %}
+                            <div class="text-danger">
+                                {% for error in form.image.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                
+                    <!-- Przeznaczenie materiału (bez TinyMCE) -->
+                    <div class="form-group">
+                      <label for="{{ form.purpose.id_for_label }}">Przeznaczenie materiału</label>
+                      {{ form.purpose }}
+                      {% if form.purpose.errors %}
+                        <div class="text-danger">
+                          {% for error in form.purpose.errors %}
+                            <p>{{ error }}</p>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="{{ form.quantity.id_for_label }}">Ilość</label>
+                        {{ form.quantity }}
+                        {% if form.quantity.errors %}
+                            <div class="text-danger">
+                                {% for error in form.quantity.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                
+                    <!-- Dostępność (bez TinyMCE) -->
+                    <div class="form-group">
+                      <label for="{{ form.availability.id_for_label }}">Dostępność</label>
+                      {{ form.availability }}
+                      {% if form.availability.errors %}
+                        <div class="text-danger">
+                          {% for error in form.availability.errors %}
+                            <p>{{ error }}</p>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                    </div>
+
+                    <!-- Specyfikacja (z TinyMCE) -->
+                    <div class="form-group">
+                      <label for="{{ form.specification.id_for_label }}">Specyfikacja</label>
+                      {{ form.specification }}
+                      {% if form.specification.errors %}
+                        <div class="text-danger">
+                          {% for error in form.specification.errors %}
+                            <p>{{ error }}</p>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="{{ form.recommended_use.id_for_label }}">Zalecane Wykorzystanie</label>
+                        {{ form.recommended_use }}
+                        {% if form.recommended_use.errors %}
+                            <div class="text-danger">
+                                {% for error in form.recommended_use.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="{{ form.responsible_person.id_for_label }}">Osoba Odpowiedzialna</label>
+                        {{ form.responsible_person }}
+                        {% if form.responsible_person.errors %}
+                            <div class="text-danger">
+                                {% for error in form.responsible_person.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="{{ form.location.id_for_label }}">Lokalizacja materiału <small>(np. magazyn, sekcja A)</small></label>
+                        {{ form.location }}
+                        {% if form.location.errors %}
+                            <div class="text-danger">
+                                {% for error in form.location.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <br>
+                    <button type="submit" class="btn btn-primary">Zapisz</button>
+                </form>
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+     
+    <div class="col-3">
+        <!-- instrukcja -->
+        <div class="card border-primary border mb-3">
+            <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+            <div class="card-body">
+              <small>
+                
+    
+                <h5>Materiały promocyjne</h5>
+                <p>
+                  Aby ułatwić nam przetwarzanie i ocenę przesłanego materiału, prosimy o dokładne jego opisanie. W opisie warto zawrzeć cel materiału, jego główne założenia oraz ewentualne dodatkowe informacje, które mogą pomóc w zrozumieniu jego wartości i zastosowania. Upewnij się, że wszystkie istotne szczegóły, takie jak źródła danych, kontekst lub specyfikacje techniczne, są jasno przedstawione. Im bardziej precyzyjny opis, tym szybciej i dokładniej będziemy w stanie odpowiedzieć na Twoje potrzeby.</p>
+                
+                <hr>
+                <center>
+                  <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=tenant_path %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                    <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=tenant_path %}">Administratorem</a>
+                  </small>
+                </center>
+              </small>
+            </div>
+          </div>
+  
+          <div class="card text-white bg-primary text-xs-center">
+            <div class="card-body">
+              <strong>Biznes pod kontrolą!</strong>
+              <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+              <a href="{% url 'tenants:contact' tenant_path=tenant_path %}" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+            </div>
+          </div>
+    </div>
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+
+<!-- TinyMCE -->
+<script src="{% static 'js/tinymce/tinymce.min.js' %}"></script>
+<script>
+  tinymce.init({
+    selector: '#id_specification',  // Inicjalizuje TinyMCE tylko dla pola 'specification'
+    menubar: false,
+    plugins: 'lists link image preview',
+    toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright | outdent indent | link image',
+    height: 300
+  });
+</script>
+{% endblock %}

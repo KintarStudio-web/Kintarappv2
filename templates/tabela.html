@@ -1,0 +1,759 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block head_title %}{% trans "Home" %}{% endblock head_title %}
+
+{% block css %}
+<!-- This file stores project-specific CSS -->
+<!-- App css -->
+<link href="{% static 'css/config/default/bootstrap.min.css' %}" rel="stylesheet" type="text/css"
+id="bs-default-stylesheet" />
+
+<!-- icons -->
+<link href="{% static 'css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+<!-- Custom  sCss -->
+<link href="{% static 'css/landing.min.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block page_content %}
+    <!--Navbar Start-->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom sticky sticky-dark">
+      <div class="container-fluid">
+          <!-- LOGO -->
+          <a class="logo text-uppercase" href="{% url 'home' %}">
+              <img src="{% static 'images/logo-light.png' %}" alt="" class="logo-light" height="21">
+              <img src="{% static 'images/logo-dark.png' %}" alt="" class="logo-dark" height="21">
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+              <i class="mdi mdi-menu"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+              <ul class="navbar-nav mx-auto navbar-center" id="mySidenav">
+                  <li class="nav-item active">
+                      <a href="#home" class="nav-link">Home</a>
+                  </li>
+                  {% if request.user.is_authenticated %}
+
+                  {% else %}
+                  <li class="nav-item">
+                      <a href="#features" class="nav-link">Dostępne funcje</a>
+                  </li>
+                  {% endif %}
+                  <li class="nav-item">
+                      <a href="{% url 'tabela_planow' %}" class="nav-link">Tabela planów</a>
+                  </li>
+                  <li class="nav-item">
+                      <a href="#" class="nav-link">Aktualności</a>
+                  </li>
+                  <li class="nav-item">
+                      <a href="{% url 'pomoc' %}" class="nav-link">Centrum pomocy</a>
+                  </li>
+              </ul>
+              {% if request.user.is_authenticated %}
+                  {% if user.is_owner or user.is_admin %}
+                  <a class="btn btn-primary navbar-btn ms-2" href="/app/dashboard">
+                      <i class="fe-shopping-bag me-1"></i>
+                      Panel administracyjny
+                  </a>
+                  {% endif %}
+                  <a class="btn btn-success navbar-btn ms-2" href="/{{ tenant_path }}/blog">
+                      <i class="fe-shopping-bag me-1"></i>
+                      Moja organizacja
+                  </a>
+                  <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:logout' %}">
+                      <i class="fe-shopping-bag me-1"></i>
+                      Wyloguj
+                  </a>
+                  
+              {% else %}
+                  <a href="{% url 'app:login' %}" class="nav-link navbar-nav ms-auto navbar-center">Zaloguj się</a>
+                  <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:register' %}">
+                      <i class="fe-shopping-bag me-1"></i>
+                      Zarejestruj organizację
+                  </a>
+              {% endif %}
+          </div>
+      </div>
+  </nav>
+  <!-- Navbar End -->
+
+    
+    <section class="bg-home" id="home">
+        <div class="home-center">
+            
+        </div>
+    </section>
+
+<!-- faqs start -->
+    
+<div class="container-fluid">
+
+            
+
+  <div class="row justify-content-center">
+      <div class="col-xl-10">
+        <!-- Pricing Title-->
+        <div class="text-center">
+          <h3 class="mb-2">Dostępne <b>Plany</b></h3>
+          <p class="text-muted w-50 m-auto">
+            Wybierz plan, który najlepiej sprawdzi się dla Twojej organizacji
+          </p>
+        </div>
+  
+        <!-- Plans -->
+        <div class="row my-3">
+          <div class="col-md-4">
+            <div class="card border-secondary border mb-3">
+              <div class="card-body text-center">
+                <p class="card-pricing-plan-name fw-bold text-uppercase">
+                  <h3>PREMIUM</h3>
+                </p>
+                <span class="card-pricing-icon text-primary">
+                  <i class="fe-users"></i>
+                </span>
+                <h2 class="card-pricing-price">380 PLN netto <span>/ miesiąc</span></h2>
+                
+                  <p></p>
+                  <p><i class="fas fa-project-diagram"></i>  Zarządzanie 3 projektami / działami</p>
+                  <p><i class="fas fa-table"></i>  Tablice kanban dla każdego projektu / działu</p>
+                  <p><i class="fas fa-tasks"></i>  20 zadań do każdego projektu / działu</p>
+                  <p><i class="fab fa-microblog"></i>  Wymiana zasobów</p>
+                  <p><i class="fas fa-calendar"></i>  Zarządzanie wydarzeniami</p>
+                  <p><i class="fas fa-user-friends"></i>  2 dodatkowych użytkowników</p>
+                  <p><i class="fas fa-headphones-alt"></i>  Wsparcie techniczne</p>
+              
+                <button
+                  class="
+                    btn btn-secondary
+                    waves-effect waves-light
+                    mt-4
+                    mb-2
+                    width-sm
+                  " onclick="location.href='{% url 'app:register' %}?plan=premium'"
+                >
+                  Zarejestruj organizację
+                </button>
+              </div>
+            </div>
+            <!-- end Pricing_card -->
+          </div>
+          <!-- end col -->
+  
+          <div class="col-md-4">
+            <div class="card card-pricing border-primary border mb-3">
+              <div class="card-body text-center">
+                <p class="card-pricing-plan-name fw-bold text-uppercase">
+                  <h3 class="text-primary">ENTERPRISE</h3>
+                </p>
+                <span class="card-pricing-icon text-primary">
+                  <i class="fe-award"></i>
+                </span>
+                <h2 class="card-pricing-price text-primary">
+                  520 PLN netto <span>/ miesiąc</span>
+                </h2>
+                <p></p>
+                <p><i class="fas fa-project-diagram text-primary"></i>  Zarządzanie 7 projektami / działami</p>
+                  <p><i class="fas fa-table text-primary"></i>  Tablice kanban dla każdego projektu / działu</p>
+                  <p><i class="fas fa-tasks text-primary"></i>  30 zadań do każdego projektu / działu</p>
+                  <p><i class="fab fa-microblog text-primary"></i>  Wymiana zasobów</p>
+                  <p><i class="fas fa-sort-numeric-up-alt text-primary"></i> System punktów za zasoby</p>
+                  <p><i class="fas fa-chart-area text-primary"></i>  Statystyki aktywności punktowej</p>
+                  <p><i class="fab fa-slideshare text-primary"></i>  Zarządzanie materiałami promocyjnymi</p>
+                  <p><i class="fas fa-calendar-alt text-primary"></i>  Wykorzystanie materiałów na wydarzeniach</p>
+                  <p><i class="fas fa-calendar text-primary"></i>  Zarządzanie wydarzeniami</p>
+                  <p><i class="fas fa-user-friends text-primary"></i>  5 dodatkowych użytkowników</p>
+                  <p><i class="fas fa-headphones-alt text-primary"></i>  Wsparcie techniczne</p>
+                
+                <button class="btn btn-primary
+                waves-effect waves-light
+                mt-4
+                mb-2
+                width-sm" onclick="location.href='{% url 'app:register' %}?plan=enterprise'">
+                  Zarejestruj organizację
+                </button>
+              </div>
+            </div>
+            <!-- end Pricing_card -->
+          </div>
+          <!-- end col -->
+  
+          <div class="col-md-4">
+            <div class="card border-danger border mb-3">
+              <div class="card-body text-center">
+                <p class="card-pricing-plan-name fw-bold text-uppercase">
+                  <h3 class="text-danger">ULTRA</h3>
+                </p>
+                <span class="card-pricing-icon text-danger">
+                  <i class="fe-aperture"></i>
+                </span>
+                <h2 class="card-pricing-price text-danger">750 PLN netto <span>/ miesiąc</span></h2>
+                
+                  <p><i class="fas fa-project-diagram text-danger"></i>  Zarządzanie 20 projektami / działami</p>
+                  <p><i class="fas fa-table text-danger"></i>  Tablice kanban dla każdego projektu / działu</p>
+                  <p><i class="fas fa-tasks text-danger"></i>  50 zadań do każdego projektu / działu</p>
+                  <p><i class="fab fa-microblog text-danger"></i>  Wymiana zasobów</p>
+                  <p><i class="fas fa-sort-numeric-up-alt text-danger"></i>  System punktów za zasoby</p>
+                  <p><i class="fas fa-chart-area text-danger"></i>  Statystyki aktywności punktowej</p>
+                  <p><i class="far fa-chart-bar text-danger"></i>  Raporty kwartalne</p>
+                  <p><i class="fab fa-slideshare text-danger"></i>  Zarządzanie materiałami promocyjnymi</p>
+                  <p><i class="fas fa-calendar-alt text-danger"></i>  Wykorzystanie materiałów na wydarzeniach</p>
+                  <p><i class="fas fa-calendar text-danger"></i>  Zarządzanie wydarzeniami</p>
+                  <p><i class="fas fa-user-friends text-danger"></i>  14 dodatkowych użytkowników</p>
+                  <p><i class="fas fa-brain text-danger"></i> Wsparcie AI</p>
+                  <p><i class="fas fa-headphones-alt text-danger"></i>  Wsparcie techniczne</p>
+                
+                <button
+                  class="
+                    btn btn-danger
+                    waves-effect waves-light
+                    mt-4
+                    mb-2
+                    width-sm
+                  " onclick="location.href='{% url 'app:register' %}?plan=ultra'"
+                >
+                  Zarejestruj organizację
+                </button>
+              </div>
+            </div>
+            <!-- end Pricing_card -->
+          </div>
+          <!-- end col -->
+        </div>
+        <!-- end row -->
+      </div>
+      <!-- end col-->
+    </div>
+    <!-- end row -->
+
+</div> <!-- end container-fluid -->
+
+<!-- faqs end -->
+     
+    <!-- home start -->
+    <section class="bg-home" id="home">
+        <div class="home-center">
+            <div class="home-desc-center">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <center>
+                        <h4 class="header-title">Tabela funkcjonalności zgodnie z planem</h4>
+            <p class="sub-header">
+              Tabela przedstawia spis głównych funkcjonalności jakie otrzymujesz do dyspozycji w planach  <code>PREMIUM</code>, <code>ENTERPRISE</code> oraz <code>ULTRA</code>.
+              
+            
+            </p>
+        </center>
+            <div class="table-responsive">
+              <table class="table mb-0">
+                <thead class="table-dark">
+                  <tr>
+                    <th></th>
+                    <th>Plan PREMIUM</th>
+                    <th>PLAN <span class="text-primary">ENTERPRISE</span></th>
+                    <th>PLAN <span class="text-danger">ULTRA</span></th>
+                  </tr>
+                </thead>
+
+                <thead class="table-light">
+                  <tr>
+                    <th colspan="4" class="text-primary"><center><i class="fas fa-user-cog "></i><span style="margin-right:20px;"></span>ZARZĄDZANIE ORGANIZACJĄ</center></th>
+                    
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th><i class="fas fa-user-cog "></i><span style="margin-right:20px;"></span>Panel administracyjny</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-user-friends "></i><span style="margin-right:20px;"></span>Dostępna ilość kont pracowników</th>
+                    <td>2</td>
+                    <td>5</td>
+                    <td>14</td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-users-cog "></i><span style="margin-right:20px;"></span>Wyznaczanie administratorów</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class=" fas fa-user "></i><span style="margin-right:20px;"></span>Profile użytkowników</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-chart-area "></i><span style="margin-right:20px;"></span>Statystyki profilowe</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                </tbody>
+                <thead class="table-light">
+                  <tr>
+                    <th colspan="4" class="text-primary"><center><i class="fab fa-rocketchat"></i><span style="margin-right:20px;"></span>ZARZĄDZANIE MATERIAŁAMI / BLOG</center></th>
+                    
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th><i class="fe-message-square"></i><span style="margin-right:20px;"></span>Publikowanie materiałów</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fe-bar-chart-line-"></i><span style="margin-right:20px;"></span>Śledzenie statusu postępu</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fe-message-circle "></i><span style="margin-right:20px;"></span>Komentarze do materiału</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class=" fas fa-file "></i><span style="margin-right:20px;"></span>Załączniki do materiałów</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-list-ul "></i><span style="margin-right:20px;"></span>Tworzenie kategorii materiałów</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fe-award"></i><span style="margin-right:20px;"></span>Przypisywanie ilości pkt do kategorii</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fe-bar-chart "></i><span style="margin-right:20px;"></span>System punktacji pracowników</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fe-pie-chart"></i><span style="margin-right:20px;"></span>Statystyki systemu punktowego</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fe-archive"></i><span style="margin-right:20px;"></span>Archiwizacja</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-file-export "></i><span style="margin-right:20px;"></span>Eskport danych do pliku</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                </tbody>
+                <thead class="table-light">
+                  <tr>
+                    <th colspan="4" class="text-primary"><center><i class="fas fa-project-diagram"></i><span style="margin-right:20px;"></span>ZARZĄDZANIE PROJEKTAMI</center></th>
+                    
+                  </tr>
+                </thead>
+                  <tbody>
+                  <tr>
+                    <th ><i class="fas fa-project-diagram"></i><span style="margin-right:20px;"></span>Dostępna ilość aktywnych projektów</th>
+                    <td>3</td>
+                    <td>7</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Archiwizacja Projektów</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-tasks"></i><span style="margin-right:20px;"></span>Dostępna ilość Zadań w projekcie</th>
+                    <td>20</td>
+                    <td>30</td>
+                    <td>50</td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Archiwizacja Zadań</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-tasks"></i><span style="margin-right:20px;"></span>Czecklista podzadań w zadaniach</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-table"></i><span style="margin-right:20px;"></span>Tablice kanban dla zadań każdego projektu</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-comment-alt"></i><span style="margin-right:20px;"></span>Komentarze do Projektów</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-comment-alt"></i><span style="margin-right:20px;"></span>Komentarze do zadań</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-mail-bulk"></i><span style="margin-right:20px;"></span>Powiadomienia o zmianach</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-user-friends"></i><span style="margin-right:20px;"></span>Przydzielanie pracowników</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-star"></i><span style="margin-right:20px;"></span>Statusy projektów</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-money-bill-wave"></i><span style="margin-right:20px;"></span>Budżet projektu</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-list-ul"></i><span style="margin-right:20px;"></span>Prioretyzacja zadań</th>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                  <tr>
+                    <th><i class="fas fa-file-export"></i><span style="margin-right:20px;"></span>Eksport danych do pliku</th>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-times text-danger"></i></td>
+                    <td><i class="fas fa-check text-success"></i></td>
+                  </tr>
+                </tbody>
+                <thead class="table-light">
+                    <tr>
+                      <th colspan="4" class="text-primary"><center><i class="fas fa-calendar-alt"></i><span style="margin-right:20px;"></span>ZARZĄDZANIE WYDARZENIAMI</center></th>
+                      
+                    </tr>
+                  </thead>
+
+                <tbody>
+                      <tr>
+                        <th><i class="fas fa-calendar-alt"></i><span style="margin-right:20px;"></span>Dostępna ilość aktywnych wydarzeń</th>
+                        <td>20</td>
+                        <td>40</td>
+                        <td>100</td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Archiwizacja wydarzeń</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-list"></i><span style="margin-right:20px;"></span>Kategorie wydarzeń</th>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-list-ol"></i><span style="margin-right:20px;"></span>Ilość dostępnych kategorii</th>
+                        <td>5</td>
+                        <td>20</td>
+                        <td>50</td>
+                      </tr>
+                      
+                      <tr>
+                        <th><i class="fas fa-edit"></i><span style="margin-right:20px;"></span>Personalizacja kategorii</th>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-money-bill-wave"></i><span style="margin-right:20px;"></span>Dudżet wydarzenia</th>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-star"></i><span style="margin-right:20px;"></span>Prioretyzacja</th>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-user-friends"></i><span style="margin-right:20px;"></span>Przypisywanie pracowników</th>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-mail-bulk"></i><span style="margin-right:20px;"></span>Powiadomienia o zmianach</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-mail-bulk"></i><span style="margin-right:20px;"></span>Przypomnienia o nadchodzących</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Przypisanie materiałów promocyjnych</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-file-export"></i><span style="margin-right:20px;"></span>Eksport danych do pliku</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                </tbody>
+                <thead class="table-light">
+                    <tr>
+                      <th colspan="4" class="text-primary"><center><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>ZARZĄDZANIE MATERIAŁAMI PROMOCYJNYMI</center></th>
+                      
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                        <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Materiały promocyjne</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Automatyczna obsługa dostępności</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Tworzenie kategorii materiałów</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Śledzenie dostępnej ilości</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Przypisanie osoby odpowiedzialnej</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-archive"></i><span style="margin-right:20px;"></span>Śledzenie materiałów na wydarzeniach</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      <tr>
+                        <th><i class="fas fa-file-export"></i><span style="margin-right:20px;"></span>Eksport danych do pliku</th>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                      </tr>
+                      
+                  </tbody>
+              </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- home end -->
+
+    <!-- cta start -->
+    <section class="section-sm bg-gradient">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="card text-white bg-primary text-xs-center">
+                        <div class="card-body">
+                          <strong>Biznes pod kontrolą!</strong>
+                          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+                          <a href="mailto:kintarstudio@gmail.com" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+                        </div>
+                      </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="mb-0 mo-mb-20">
+                        Masz pytania lub chciałbyś coś zmienić?
+                    </h3>
+                    <p>Zachęcamy do kontaktu jeśli masz problemy z obsługą lub chciałbyś dodać coś do systemu.</p>
+                </div>
+                <div class="col-md-2">
+                    <div class="text-md-right">
+                        <a href="https://coderthemes.com/#contact" class="btn btn-primary btn-lg">
+                            <i class="mdi mdi-email-outline me-1"></i> Napisz do nas</a>
+                    </div>
+                </div>
+
+                
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- end container-fluid -->
+    </section>
+    <!-- cta end -->
+
+    <!-- footer start -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row mb-0">
+                <div class="col-md-4">
+                    <div class="pr-lg-4">
+                        <div class="mb-4">
+                            <img src="{% static 'images/logo-dark.png'%}" alt="" height="20">
+                        </div>
+                        <p class="text">Oprogramowanie KintarApp jest własnością firmy Kintar Studio.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                  <h5 class="f-16 footer-list-title">Informacje i pomoc</h5>
+                  <ul class="list-unstyled mb-0 mt-3 footer-list">
+                      <li><a href="mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Poproś o dane demonstracyjne</strong></small></a></li>
+                      <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Support techniczny</strong></small></a></li>
+                      <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Najczęściej zadawane pytania</strong></small></a></li>
+                      <li><a href="#"><small class="text-primary"><strong>Aktualności</strong></small></a></li>
+                  </ul>
+              </div>
+              <div class="col-md-3 offset-md-1">
+                  <h5 class="f-16 footer-list-title">Pomocne Informacje</h5>
+                  <ul class="list-unstyled mb-0 mt-3 footer-list">
+                      <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Regulamin</strong></small></a></li>
+                      <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Polityka prywatności</strong></small></a></li>
+                      <li><a href="Mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Napisz do nas</strong></small></a></li>
+                  </ul>
+              </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="float-left pull-none">
+                        <p class="">2024 © KintarApp. Design by <a href="https://kintarstudio.pl/" target="_blank" class="">KintarSrudio.pl</a> </p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- container-fluid -->
+    </footer>
+    <!-- footer end -->
+
+    <!-- Back to top -->
+    <a href="#" class="back-to-top" id="back-to-top"> <i class="mdi mdi-chevron-up"> </i> </a>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/vendor.min.js' %}"></script>
+
+ <!-- custom js -->
+    <script type="text/javascript">
+        ! function($) {
+            "use strict";
+
+            var Ubold = function() {};
+
+            Ubold.prototype.initStickyMenu = function() {
+                    $(window).scroll(function() {
+                        var scroll = $(window).scrollTop();
+
+                        if (scroll >= 50) {
+                            $(".sticky").addClass("nav-sticky");
+                        } else {
+                            $(".sticky").removeClass("nav-sticky");
+                        }
+                    });
+                },
+
+                Ubold.prototype.initSmoothLink = function() {
+                    $('.navbar-nav a').on('click', function(event) {
+                        var $anchor = $(this);
+                        $('html, body').stop().animate({
+                            scrollTop: $($anchor.attr('href')).offset().top - 50
+                        }, 1500);
+                        event.preventDefault();
+                    });
+
+                    // general
+                    $("a.smooth-scroll").on('click', function(e) {
+                        e.preventDefault();
+                        var dest = $(this).attr('href');
+                        $('html,body').animate({
+                            scrollTop: $(dest).offset().top
+                        }, 'slow');
+                    });
+                },
+
+
+                Ubold.prototype.initBacktoTop = function() {
+                    $(window).scroll(function() {
+                        if ($(this).scrollTop() > 100) {
+                            $('.back-to-top').fadeIn();
+                        } else {
+                            $('.back-to-top').fadeOut();
+                        }
+                    });
+                    $('.back-to-top').click(function() {
+                        $("html, body").animate({
+                            scrollTop: 0
+                        }, 1000);
+                        return false;
+                    });
+                },
+
+
+                Ubold.prototype.init = function() {
+                    this.initStickyMenu();
+                    this.initSmoothLink();
+                    this.initBacktoTop();
+                },
+                //init
+                $.Ubold = new Ubold, $.Ubold.Constructor = Ubold
+        }(window.jQuery),
+
+        //initializing
+        function($) {
+            "use strict";
+            $.Ubold.init();
+        }(window.jQuery);
+    </script>
+{% endblock javascript %}
+

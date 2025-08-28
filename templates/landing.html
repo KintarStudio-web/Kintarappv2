@@ -1,0 +1,744 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+
+{% block css %}
+<!-- This file stores project-specific CSS -->
+<!-- App css -->
+<link href="{% static 'css/config/default/bootstrap.min.css' %}" rel="stylesheet" type="text/css"
+id="bs-default-stylesheet" />
+
+<!-- icons -->
+<link href="{% static 'css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+<!-- Custom  sCss -->
+<link href="{% static 'css/landing.min.css' %}" rel="stylesheet" type="text/css" />
+<style>
+.tel-none {
+  padding: 1px;
+}
+
+.normal-none {
+  display: none;
+}
+.padding-big {
+  padding: 50px !important;
+}
+.padding-small {
+  padding:20px !important;
+}
+
+@media (max-width: 767px) {
+  .tel-none {
+    display: none;
+  }
+
+  .normal-none {
+    padding: 1px;
+    display: block;
+  }
+
+}
+
+@media (max-width: 793px) {
+  .tel-none {
+    display: none;
+  }
+
+  .normal-none {
+    padding: 1px;
+    display: block;
+  }
+
+}
+
+@media (max-width: 1024px) {
+
+  .tel-none {
+    display: none;
+  }
+
+  .normal-none {
+    padding: 1px;
+    display: block;
+  }
+
+}
+</style>
+{% endblock %}
+
+{% block page_content %}
+    <!--Navbar Start-->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom sticky sticky-dark">
+        <div class="container-fluid">
+            <!-- LOGO -->
+            <a class="logo text-uppercase" href="{% url 'home' %}">
+                <img src="{% static 'images/logo-light.png' %}" alt="" class="logo-light" height="21">
+                <img src="{% static 'images/logo-dark.png' %}" alt="" class="logo-dark" height="21">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="mdi mdi-menu"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mx-auto navbar-center" id="mySidenav">
+                    <li class="nav-item active">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    {% if request.user.is_authenticated %}
+
+                    {% else %}
+                    <li class="nav-item">
+                        <a href="#features" class="nav-link">Dostępne funcje</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a href="{% url 'tabela_planow' %}" class="nav-link">Tabela planów</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Aktualności</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'pomoc' %}" class="nav-link">Centrum pomocy</a>
+                    </li>
+                </ul>
+                {% if request.user.is_authenticated %}
+                    {% if user.is_owner or user.is_admin %}
+                    <a class="btn btn-primary navbar-btn ms-2" href="/app/dashboard">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Panel administracyjny
+                    </a>
+                    {% endif %}
+                    <a class="btn btn-success navbar-btn ms-2" href="/{{ tenant_path }}/blog">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Moja organizacja
+                    </a>
+                    <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:logout' %}">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Wyloguj
+                    </a>
+
+                {% else %}
+                    <a href="{% url 'app:login' %}" class="nav-link navbar-nav ms-auto navbar-center">Zaloguj się</a>
+                    <a class="btn btn-danger navbar-btn ms-2" href="{% url 'app:register' %}">
+                        <i class="fe-shopping-bag me-1"></i>
+                        Zarejestruj organizację
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- home start -->
+    <section class="bg-home" id="home">
+        <div class="home-center">
+            <div class="home-desc-center">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-md-5">
+                            <div class="pr-lg-4">
+                                <div class="badge badge-primary">KintarApp</div>
+                                <h1 class="mb-4 mt-3">
+                                    Zarządzaj procesami swojej firmy w jednym kompleksowym narzędziu
+                                </h1>
+
+                                <p class="mb-4 pt-2 f-16">KintarApp pozwali Ci zautomatyzować procesy Twojej firmy, badać aktywność pracowników oraz ewidencjonować zasoby. Wszystko to w przyjaznym i prostym interfejsie pozwalającym dostoswać procesy do Twoich potrzeb.</p>
+
+                                <a href="mailto:kintarstudio@gmail.com" class="btn btn-primary btn-lg"><i class="fe-mail"></i> Napisz do nas <i class="fe-arrow-right ms-1"></i></a>
+                                <a href="{% url 'app:register'%}" class="btn btn-success btn-lg"><i class="fe-eye me-1"></i>Zarejestruj się<i class="fe-arrow-right ms-1"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-md-7 text-right">
+                            <img src="{% static 'images/landing/main.png'%}" class="img-fluid shadow-lg animate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- home end -->
+
+    <div style="padding:30px;"></div>
+    <!-- zaufali nam -->
+    <section id="partners">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="text-center mb-4 pb-1">
+                    <h2 class="mb-1">Zaufali nam:</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                    <img src="{% static 'images/landing/partners/uj-krakow.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                    <img src="{% static 'images/landing/partners/uj-krakow.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/amazon.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/amazon.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/businesslink.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/businesslink.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/energylandia.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/energylandia.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/ifj.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/ifj.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/cheval.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/cheval.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+            </div>
+            <div style="padding:20px;"></div>
+            <div class="row justify-content-center">
+
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/zps.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/zps.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/henkel.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/henkel.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/akuku.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/akuku.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/satis.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/satis.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/ubs.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/ubs.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <center>
+                        <img src="{% static 'images/landing/partners/business-starter.png'%}" alt="" width="78%" class="animate shadow-lg tel-none">
+                        <img src="{% static 'images/landing/partners/business-starter.png'%}" alt="" width="78%" class="animate normal-none">
+                    </center>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- zaufali nam koniec -->
+
+    <div style="padding:50px;"></div>
+
+    <!-- features start -->
+    <section class="section-sm" id="features">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="text-center mb-4 pb-1">
+                        <h2 class="mb-1">Twoja firma pod kontrolą</h2>
+                        <p class="text-muted f-15">
+                            Zoptymalizuj procesy, zwiększ efektywność i zyskaj pełną kontrolę nad swoim biznesem dzięki nowoczesnym rozwiązaniom wspierającym zarządzanie</p>
+                    </div>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/browsercode.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2 text-primary">Zarządzanie projektami</h4>
+                        <p class="text-muted">
+                            Organizuj swoje projekty za pomocą szczegółowych tablic Kanban, z których każda jest dedykowana różnym działom lub zespołom w Twojej organizacji. Zarządzaj zadaniami, podzadaniami i monitoruj postępy efektywnie, wszystko w jednym, intuicyjnym interfejsie.
+                        </p>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/webdesign.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2 text-primary">Zarządzanie wydarzeniami</h4>
+                        <p class="text-muted">Planuj i zarządzaj wydarzeniami bez problemów dzięki zintegrowanej aplikacji kalendarza. Określaj priorytety wydarzeń, budżety i statusy, a następnie bezpośrednio powiąż je z materiałami promocyjnymi. Nasze narzędzie do zarządzania wydarzeniami zapewnia, że wszystkie niezbędne materiały są przygotowane, co gwarantuje sprawny i dobrze zorganizowany przebieg wydarzeń.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/paperdesk.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2 text-primary">Materiały promocyjne</h4>
+                        <p class="text-muted">Śledź swoje materiały promocyjne, w tym poziomy zapasów i statusy użycia. Podczas planowania wydarzeń, łatwo alokuj i zarządzaj materiałami promocyjnymi, aby upewnić się, że Twój zespół jest w pełni przygotowany na każdą okazję.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+
+            <div class="row justify-content-center">
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/browserscript.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2 text-primary">Przepływ treści</h4>
+                        <p class="text-muted">Umożliw swoim pracownikom tworzenie, edytowanie i współpracę nad treściami. Nasza aplikacja do zarządzania treściami zawiera funkcję statusu publikacji, zapewniając, że tylko wysokiej jakości, zrecenzowane materiały trafiają do publikacji. W wyższych planach subskrypcyjnych autorzy opublikowanych materiałów zdobywają punkty, co wspiera zaangażowanie i rywalizację w zespole.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/cloudplug.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2 text-primary">Regularny Update</h4>
+                        <p class="text-muted">Regularne aktualizacje naszej platformy zapewnią, że zawsze będziesz mieć dostęp do najnowszych funkcji i usprawnień. Każda aktualizacja nie tylko naprawia ewentualne błędy, ale także wprowadza nowe narzędzia, które jeszcze bardziej ułatwią zarządzanie procesami. Dzięki temu Twoja firma będzie mogła stale się rozwijać, korzystając z najnowszych technologii i najlepszych praktyk rynkowych.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4">
+                    <div class="features-box">
+                        <div class="features-img mb-3">
+                            <img src="{% static 'images/landing/icons/phonesent.png'%}" alt="">
+                        </div>
+                        <h4 class="mb-2 text-primary">Pomoc techniczna</h4>
+                        <p class="text-muted">Nasz dedykowany zespół wsparcia technicznego jest zawsze gotowy, aby pomóc Ci w pełni wykorzystać możliwości platformy. Oferujemy szybką i fachową pomoc, niezależnie od problemu czy pytania, które napotkasz. Dzięki bezpośredniemu wsparciu od twórców, masz pewność, że każde zgłoszenie zostanie obsłużone sprawnie i profesjonalnie, pomagając Ci skupić się na tym, co najważniejsze - rozwoju Twojej firmy.</p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div> <!-- end row -->
+        </div> <!-- end container-fluid -->
+    </section>
+    <!-- features end -->
+
+
+
+    <!-- available demos start -->
+    <section class="section bg-gradient" id="demos">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="title text-center mb-3">
+                        <h2 class="mb-1">Biznes pod kotrolą</h2>
+                        <p class="text-muted f-15">Zarządzaj procesami swojej organizacji w jednym miejscu</p>
+                    </div>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+
+                            <img src="{% static 'images/landing/demo/layout-1-projekty.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Zarządzanie projektami</h5>
+
+
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+
+                            <img src="{% static 'images/landing/demo/layout-2-zadania.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Zarządzanie zadaniami</h5>
+
+
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+
+                            <img src="{% static 'images/landing/demo/layout-3-profil.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Profile pracowników</h5>
+
+
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+
+                            <img src="{% static 'images/landing/demo/layout-4-kalendarz.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Zarządzanie wydarzeniami</h5>
+
+
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+
+                            <img src="{% static 'images/landing/demo/layout-5-blog.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Zarządzanie blog / materiały</h5>
+
+
+                    </div>
+                </div>
+                <!-- end col -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="shadow bg-white mt-4 p-2 animate rounded">
+
+                            <img src="{% static 'images/landing/demo/layout-6-materialy.png'%}" alt="" class="img-fluid mx-auto d-block">
+                            <h5 class="mb-0 py-2 text-center">Materiały promocyjne</h5>
+
+
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="text-center mt-5">
+                        <a href="{% url 'app:register' %}" class="btn btn-primary btn-lg">Zarejestruj organizację<i class="mdi mdi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- end row -->
+        </div> <!-- end container-fluid -->
+    </section>
+    <!-- available demos end -->
+
+
+    <!-- faqs start -->
+
+        <div class="container-fluid">
+
+
+
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                  <!-- Pricing Title-->
+                  <div class="text-center">
+                    <h3 class="mb-2">Dostępne <b>Plany</b></h3>
+                    <p class="text-muted w-50 m-auto">
+                      Wybierz plan, który najlepiej sprawdzi się dla Twojej organizacji
+                    </p>
+                  </div>
+
+                  <!-- Plans -->
+                  <div class="row my-3">
+                    <div class="col-md-4">
+                      <div class="card border-secondary border mb-3">
+                        <div class="card-body text-center">
+                          <p class="card-pricing-plan-name fw-bold text-uppercase">
+                            <h3>PREMIUM</h3>
+                          </p>
+                          <span class="card-pricing-icon text-primary">
+                            <i class="fe-users"></i>
+                          </span>
+                          <h2 class="card-pricing-price">380 PLN netto <span>/ miesiąc</span></h2>
+
+                            <p></p>
+                            <p><i class="fas fa-project-diagram"></i>  Zarządzanie 3 projektami / działami</p>
+                            <p><i class="fas fa-table"></i>  Tablice kanban dla każdego projektu / działu</p>
+                            <p><i class="fas fa-tasks"></i>  20 zadań do każdego projektu / działu</p>
+                            <p><i class="fab fa-microblog"></i>  Wymiana zasobów</p>
+                            <p><i class="fas fa-calendar"></i>  Zarządzanie wydarzeniami</p>
+                            <p><i class="fas fa-user-friends"></i>  2 dodatkowych użytkowników</p>
+                            <p><i class="fas fa-headphones-alt"></i>  Wsparcie techniczne</p>
+
+                          <button
+                            class="
+                              btn btn-secondary
+                              waves-effect waves-light
+                              mt-4
+                              mb-2
+                              width-sm
+                            " onclick="location.href='{% url 'app:register' %}?plan=premium'"
+                          >
+                            Zarejestruj organizację
+                          </button>
+                        </div>
+                      </div>
+                      <!-- end Pricing_card -->
+                    </div>
+                    <!-- end col -->
+
+                    <div class="col-md-4">
+                      <div class="card card-pricing border-primary border mb-3">
+                        <div class="card-body text-center">
+                          <p class="card-pricing-plan-name fw-bold text-uppercase">
+                            <h3 class="text-primary">ENTERPRISE</h3>
+                          </p>
+                          <span class="card-pricing-icon text-primary">
+                            <i class="fe-award"></i>
+                          </span>
+                          <h2 class="card-pricing-price text-primary">
+                            520 PLN netto <span>/ miesiąc</span>
+                          </h2>
+                          <p></p>
+                          <p><i class="fas fa-project-diagram text-primary"></i>  Zarządzanie 7 projektami / działami</p>
+                            <p><i class="fas fa-table text-primary"></i>  Tablice kanban dla każdego projektu / działu</p>
+                            <p><i class="fas fa-tasks text-primary"></i>  30 zadań do każdego projektu / działu</p>
+                            <p><i class="fab fa-microblog text-primary"></i>  Wymiana zasobów</p>
+                            <p><i class="fas fa-sort-numeric-up-alt text-primary"></i> System punktów za zasoby</p>
+                            <p><i class="fas fa-chart-area text-primary"></i>  Statystyki aktywności punktowej</p>
+                            <p><i class="fab fa-slideshare text-primary"></i>  Zarządzanie materiałami promocyjnymi</p>
+                            <p><i class="fas fa-calendar-alt text-primary"></i>  Wykorzystanie materiałów na wydarzeniach</p>
+                            <p><i class="fas fa-calendar text-primary"></i>  Zarządzanie wydarzeniami</p>
+                            <p><i class="fas fa-user-friends text-primary"></i>  5 dodatkowych użytkowników</p>
+                            <p><i class="fas fa-headphones-alt text-primary"></i>  Wsparcie techniczne</p>
+
+                          <button class="btn btn-primary
+                          waves-effect waves-light
+                          mt-4
+                          mb-2
+                          width-sm" onclick="location.href='{% url 'app:register' %}?plan=enterprise'">
+                            Zarejestruj organizację
+                          </button>
+                        </div>
+                      </div>
+                      <!-- end Pricing_card -->
+                    </div>
+                    <!-- end col -->
+
+                    <div class="col-md-4">
+                      <div class="card border-danger border mb-3">
+                        <div class="card-body text-center">
+                          <p class="card-pricing-plan-name fw-bold text-uppercase">
+                            <h3 class="text-danger">ULTRA</h3>
+                          </p>
+                          <span class="card-pricing-icon text-danger">
+                            <i class="fe-aperture"></i>
+                          </span>
+                          <h2 class="card-pricing-price text-danger">750 PLN netto <span>/ miesiąc</span></h2>
+
+                            <p><i class="fas fa-project-diagram text-danger"></i>  Zarządzanie 20 projektami / działami</p>
+                            <p><i class="fas fa-table text-danger"></i>  Tablice kanban dla każdego projektu / działu</p>
+                            <p><i class="fas fa-tasks text-danger"></i>  50 zadań do każdego projektu / działu</p>
+                            <p><i class="fab fa-microblog text-danger"></i>  Wymiana zasobów</p>
+                            <p><i class="fas fa-sort-numeric-up-alt text-danger"></i>  System punktów za zasoby</p>
+                            <p><i class="fas fa-chart-area text-danger"></i>  Statystyki aktywności punktowej</p>
+                            <p><i class="far fa-chart-bar text-danger"></i>  Raporty kwartalne</p>
+                            <p><i class="fab fa-slideshare text-danger"></i>  Zarządzanie materiałami promocyjnymi</p>
+                            <p><i class="fas fa-calendar-alt text-danger"></i>  Wykorzystanie materiałów na wydarzeniach</p>
+                            <p><i class="fas fa-calendar text-danger"></i>  Zarządzanie wydarzeniami</p>
+                            <p><i class="fas fa-user-friends text-danger"></i>  14 dodatkowych użytkowników</p>
+                            <p><i class="fas fa-brain text-danger"></i> Wsparcie AI</p>
+                            <p><i class="fas fa-headphones-alt text-danger"></i>  Wsparcie techniczne</p>
+
+                          <button
+                            class="
+                              btn btn-danger
+                              waves-effect waves-light
+                              mt-4
+                              mb-2
+                              width-sm
+                            " onclick="location.href='{% url 'app:register' %}?plan=ultra'"
+                          >
+                            Zarejestruj organizację
+                          </button>
+                        </div>
+                      </div>
+                      <!-- end Pricing_card -->
+                    </div>
+                    <!-- end col -->
+                  </div>
+                  <!-- end row -->
+                </div>
+                <!-- end col-->
+              </div>
+              <!-- end row -->
+
+        </div> <!-- end container-fluid -->
+
+    <!-- faqs end -->
+
+    <!-- cta start -->
+    <section class="section-sm bg-gradient">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="card text-white bg-primary text-xs-center">
+                        <div class="card-body">
+                          <strong>Biznes pod kontrolą!</strong>
+                          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+                          <a href="mailto:kintarstudio@gmail.com" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+                        </div>
+                      </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="mb-0 mo-mb-20">
+                        Masz pytania lub chciałbyś coś zmienić?
+                    </h3>
+                    <p>Zachęcamy do kontaktu jeśli masz problemy z obsługą lub chciałbyś dodać coś do systemu.</p>
+                </div>
+                <div class="col-md-2">
+                    <div class="text-md-right">
+                        <a href="mailto:kintarstudio@gmail.com" class="btn btn-primary btn-lg">
+                            <i class="mdi mdi-email-outline me-1"></i> Napisz do nas</a>
+                    </div>
+                </div>
+
+
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- end container-fluid -->
+    </section>
+    <!-- cta end -->
+
+    <!-- footer start -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row mb-0">
+                <div class="col-md-4">
+                    <div class="pr-lg-4">
+                        <div class="mb-4">
+                            <img src="{% static 'images/logo-dark.png'%}" alt="" height="20">
+                        </div>
+                        <p class="text">Oprogramowanie KintarApp<br>jest własnością firmy Kintar Studio.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <h5 class="f-16 footer-list-title">Informacje i pomoc</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a href="mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Poproś o dane demonstracyjne</strong></small></a></li>
+                        <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Support techniczny</strong></small></a></li>
+                        <li><a href="{% url 'pomoc' %}"><small class="text-primary"><strong>Najczęściej zadawane pytania</strong></small></a></li>
+                        <li><a href="#"><small class="text-primary"><strong>Aktualności</strong></small></a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 offset-md-1">
+                    <h5 class="f-16 footer-list-title">Pomocne Informacje</h5>
+                    <ul class="list-unstyled mb-0 mt-3 footer-list">
+                        <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Regulamin</strong></small></a></li>
+                        <li><a href="{% url 'regulamin' %}"><small class="text-primary"><strong>Polityka prywatności</strong></small></a></li>
+                        <li><a href="Mailto:kintarstudio@gmail.com"><small class="text-primary"><strong>Napisz do nas</strong></small></a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- end row -->
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="float-left pull-none">
+                        <p class="small">2025 © KintarApp. Design and code by <a href="https://kintarstudio.pl/" target="_blank" class="">KintarSrudio.pl</a> </p>
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- container-fluid -->
+    </footer>
+    <!-- footer end -->
+
+    <!-- Back to top -->
+    <a href="#" class="back-to-top" id="back-to-top"> <i class="mdi mdi-chevron-up"> </i> </a>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/vendor.min.js' %}"></script>
+
+ <!-- custom js -->
+    <script type="text/javascript">
+        ! function($) {
+            "use strict";
+
+            var Ubold = function() {};
+
+            Ubold.prototype.initStickyMenu = function() {
+                    $(window).scroll(function() {
+                        var scroll = $(window).scrollTop();
+
+                        if (scroll >= 50) {
+                            $(".sticky").addClass("nav-sticky");
+                        } else {
+                            $(".sticky").removeClass("nav-sticky");
+                        }
+                    });
+                },
+
+                Ubold.prototype.initSmoothLink = function() {
+                    $('.navbar-nav a').on('click', function(event) {
+                        var $anchor = $(this);
+                        $('html, body').stop().animate({
+                            scrollTop: $($anchor.attr('href')).offset().top - 50
+                        }, 1500);
+                        event.preventDefault();
+                    });
+
+                    // general
+                    $("a.smooth-scroll").on('click', function(e) {
+                        e.preventDefault();
+                        var dest = $(this).attr('href');
+                        $('html,body').animate({
+                            scrollTop: $(dest).offset().top
+                        }, 'slow');
+                    });
+                },
+
+
+                Ubold.prototype.initBacktoTop = function() {
+                    $(window).scroll(function() {
+                        if ($(this).scrollTop() > 100) {
+                            $('.back-to-top').fadeIn();
+                        } else {
+                            $('.back-to-top').fadeOut();
+                        }
+                    });
+                    $('.back-to-top').click(function() {
+                        $("html, body").animate({
+                            scrollTop: 0
+                        }, 1000);
+                        return false;
+                    });
+                },
+
+
+                Ubold.prototype.init = function() {
+                    this.initStickyMenu();
+                    this.initSmoothLink();
+                    this.initBacktoTop();
+                },
+                //init
+                $.Ubold = new Ubold, $.Ubold.Constructor = Ubold
+        }(window.jQuery),
+
+        //initializing
+        function($) {
+            "use strict";
+            $.Ubold.init();
+        }(window.jQuery);
+    </script>
+{% endblock javascript %}

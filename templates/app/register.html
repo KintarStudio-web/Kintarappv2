@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    
+</head>
+<body>
+    <div class="container">
+        <h2>Register</h2>
+        <p>Wybrany plan: {{ plan }}</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }} <!-- Renderuje formularz z użyciem <p> dla każdego pola -->
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+        <p>Already have an account? <a href="{% url 'app:login' %}">Login here</a></p>
+    </div>
+</body>
+</html>

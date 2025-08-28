@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>{% block head_title %}{% endblock head_title %} | Kintar App - Biznes pod kontrolą</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta content="Miej kontrolę nad procesami twojej firmy" name="description" />
+  <meta content="Kintar Studio" name="author" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+  <!--[if lt IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+  <![endif]-->
+
+  <!-- App favicon -->
+  <link rel="icon" href="{% static 'images/favicon-16x16.png' %}">
+<!-- App css -->
+
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NNQNHLLN');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-04709S6XZK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-04709S6XZK');
+</script>
+
+
+  {% block css %}
+
+  {% block extra_css %}
+  {% endblock %}
+  <!-- This file stores project-specific CSS -->
+	
+  {% block css_wrapper %}
+{% include "partials/head-css.html" %}
+  {% endblock css_wrapper %}
+
+  <!-- icons -->
+  <link href="{% static 'css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+  {% endblock %}
+</head>
+
+<body {% block body_extra %}{% endblock %}>
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNQNHLLN"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  {% block page_content %}{% endblock %}
+</body>
+
+<!-- Le javascript
+  ================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+{% block javascript %}
+<script src="https://kintarapp.pl/static/js/vendor.min.js"></script>
+{% block extra_javascript %}{% endblock %}
+<script src="{% static 'js/bundle.min.js' %}"></script>
+{% endblock javascript %}
+{% block extra_javascript_bottom %}{% endblock %}
+</html>

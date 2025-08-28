@@ -1,0 +1,299 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Materiał" %}{% endblock head_title %} 
+{% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Blog</a>
+            </li>
+            <li class="breadcrumb-item active">{{ post.title }}</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Szczegóły publikacji</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          
+          
+          <a
+            href="{% url 'blog:home' tenant_path=request.tenant.schema_name %}"
+            class="btn btn-light waves-effect waves-light"
+            ><b>WRÓĆ DO LISTY PUBLIKACJI</b></a
+          >
+        </div>
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+
+  <div class="row">
+    <div class="col-xl-8 col-lg-6">
+      <!-- project card -->
+      <div class="card d-block">
+        <div class="card-body">
+          <div class="dropdown float-end">
+            <a
+              href="#"
+              class="dropdown-toggle arrow-none card-drop"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="dripicons-dots-3"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end">
+              {% if request.user.is_admin and post.status != 'published' %}
+                      <a href="{% url 'blog:publish_post' tenant_path=request.tenant.schema_name post_id=post.id %}" class="dropdown-item">
+                        <i class="fas fa-arrow-circle-right"></i> Opublikuj
+                      </a>
+                      
+                  {% endif %}
+                  <a href="{% url 'blog:post-status-update' tenant_path=request.tenant.schema_name pk=post.pk %}"  class="dropdown-item"><i class="fas fa-edit"></i>Edytuj status</a>
+              <!-- item-->
+              <a href="{% url 'blog:post-update' tenant_path=request.tenant.schema_name pk=post.pk %}" class="dropdown-item"><i class="fas fa-edit"></i> Edytuj</a>
+              
+             
+            </div>
+          </div>
+          <!-- project title-->
+          <h3 class="mt-0 font-20">{{ post.title }}</h3>
+          <div class="badge {{ post.get_status_class }} mb-3">{{ post.get_status_display }}</div>
+
+          
+
+          <p class="text-muted mb-2">
+            {{ post.content|safe }}
+          </p>
+          <br>
+          <hr>
+          <br>
+          <p><strong>Link do serwera zewnętrznego</strong></p>
+          <p class="text-muted mb-2">
+            {{ post.server_link }}
+          </p>
+
+          
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Data dodania</h5>
+                <p><small class="text-muted">{{ post.date_posted }}</small></p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Autor</h5>
+                <p>
+                  <small class="text-muted">{{ post.author.first_name }} {{ post.author.last_name }}</small>
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Sugerowana data publikacji</h5>
+                <p>{{ post.furure_date }}</p>
+              </div>
+            </div>
+          </div>
+
+          
+        </div>
+        <!-- end card-body-->
+      </div>
+      <!-- end card-->
+
+      <div class="card">
+        <div class="card-body">
+            <h4 class="mt-0 mb-3">Komentarze ({{ comments.count }})</h4>
+    
+            <!-- Formularz dodawania komentarza -->
+            <form method="post" class="comment-form">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="comment-body" class="form-label">Dodaj komentarz</label>
+                    <textarea class="form-control" id="comment-body" name="body" rows="3" placeholder="Napisz swój komentarz..."></textarea>
+                </div>
+    
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary">Dodaj komentarz</button>
+                </div>
+            </form>
+    
+            <!-- Sekcja komentarzy -->
+            <div class="mt-4">
+                {% for comment in comments %}
+                <div class=" align-items-start mb-1 ">
+                    
+                    <div class="w-100">
+                        <h5 class="mt-0">{{ comment.author.username }}</h5>
+                        <p class="text-muted">{{ comment.body|safe }}</p>
+                        <small class="text-muted">dodano: <b>{{ comment.date_posted|date:"d M Y H:i" }}</b></small>
+                    </div>
+                </div>
+                {% empty %}
+                <p>Brak komentarzy.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+      <!-- end card-->
+    </div>
+    <!-- end col -->
+
+    <div class="col-lg-6 col-xl-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Zdjęcie</h5>
+          {% if post.image %}
+          <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}">
+          {% endif %}
+        </div>
+      </div>
+      <!-- end card-->
+
+      <!--<div class="card">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Pliki</h5>
+
+          <div class="card mb-1 shadow-none border">
+            <div class="p-2">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <div class="avatar-sm">
+                    <span
+                      class="
+                        avatar-title
+                        badge-soft-primary
+                        text-primary
+                        rounded
+                      "
+                    >
+                      ZIP
+                    </span>
+                  </div>
+                </div>
+                <div class="col ps-0">
+                  <a href="javascript:void(0);" class="text-muted fw-bold"
+                    >Ubold-sketch-design.zip</a
+                  >
+                  <p class="mb-0">2.3 MB</p>
+                </div>
+                <div class="col-auto">
+                 
+                  <a
+                    href="javascript:void(0);"
+                    class="btn btn-link btn-lg text-muted"
+                  >
+                    <i class="dripicons-download"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-1 shadow-none border">
+            <div class="p-2">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <div class="avatar-sm">
+                    <span
+                      class="
+                        avatar-title
+                        badge-soft-primary
+                        text-primary
+                        rounded
+                      "
+                    >
+                      JPG
+                    </span>
+                  </div>
+                </div>
+                <div class="col ps-0">
+                  <a href="javascript:void(0);" class="text-muted fw-bold"
+                    >Dashboard-design.jpg</a
+                  >
+                  <p class="mb-0">3.25 MB</p>
+                </div>
+                <div class="col-auto">
+                  
+                  <a
+                    href="javascript:void(0);"
+                    class="btn btn-link btn-lg text-muted"
+                  >
+                    <i class="dripicons-download"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-0 shadow-none border">
+            <div class="p-2">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <div class="avatar-sm">
+                    <span
+                      class="
+                        avatar-title
+                        badge-soft-primary
+                        text-primary
+                        rounded
+                      "
+                    >
+                      MP4
+                    </span>
+                  </div>
+                </div>
+                <div class="col ps-0">
+                  <a href="javascript:void(0);" class="text-muted fw-bold"
+                    >Admin-bug-report.mp4</a
+                  >
+                  <p class="mb-0">7.05 MB</p>
+                </div>
+                <div class="col-auto">
+                  
+                  <a
+                    href="javascript:void(0);"
+                    class="btn btn-link btn-lg text-muted"
+                  >
+                    <i class="dripicons-download"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>-->
+    </div>
+  </div>
+  <!-- end row -->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+
+<!-- Third party js -->
+<script src="{% static 'libs/chart.js/Chart.bundle.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/project-details.init.js' %}"></script>
+<!-- Init js end -->
+{% endblock %}

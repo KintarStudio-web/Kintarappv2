@@ -1,0 +1,159 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Archiwum zadań" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Projekty</a>
+            </li>
+            <li class="breadcrumb-item active">Utwórz projekt</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Zarchiwizowane zadania prektu </h4>
+        <div class="float-start">
+            <a href="{% url 'projects:project_kanban' tenant_path=tenant_path project_id=project_id %}" class="btn btn-sm btn-secondary">
+              <i class="mdi mdi-arrow-left"></i> Wróć do tablicy Kanban
+            </a><br><br>
+          </div>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+            <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Tytuł zadania</th>
+                    <th>Osoba odpowiedzialna</th>
+                    <th>Data zakończenia</th>
+                    <th>Akcje</th>
+                  </tr>
+                </thead>
+                <tbody>
+                    {% for task in archived_tasks %}
+                    <tr>
+                      <td>
+                        <a href="{% url 'projects:task_detail' tenant_path=tenant_path task_id=task.id %}">
+                          {{ task.title }}
+                        </a>
+                      </td>
+                      <td>
+                        {% for user in task.assigned_to.all %}
+                          {{ user.username }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                      </td>
+                      <td>{{ task.due_date|date:"Y-m-d" }}</td>
+                      <td>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="confirmDelete('{{ task.id }}', '{{ tenant_path }}')">Usuń</button>
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="4">Brak zarchiwizowanych zadań.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+              </table>
+
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+
+<script src="{% static 'libs/sweetalert2/sweetalert2.all.min.js' %}"></script>
+<script>
+  function confirmDelete(taskId, tenantPath) {
+    Swal.fire({
+      title: 'Czy na pewno chcesz usunąć to zadanie?',
+      text: "Tej operacji nie można cofnąć!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Tak, usuń',
+      cancelButtonText: 'Anuluj'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = `/${tenantPath}/task/${taskId}/delete/`;
+        
+        const csrfToken = document.createElement('input');
+        csrfToken.type = 'hidden';
+        csrfToken.name = 'csrfmiddlewaretoken';
+        csrfToken.value = '{{ csrf_token }}';  // Generuj CSRF token w widoku
+
+        form.appendChild(csrfToken);
+        document.body.appendChild(form);
+        form.submit();
+      }
+    });
+  }
+</script>
+
+<script>
+  $(document).ready(function() {
+      // Inicjalizacja select2 dla członków zespołu
+      $('.select2').select2();
+      
+      // Inicjalizacja Flatpickr dla dat
+      flatpickr("#id_start_date", {
+          dateFormat: "Y-m-d",
+      });
+      flatpickr("#id_end_date", {
+          dateFormat: "Y-m-d",
+      });
+  });
+</script>
+{% endblock %}

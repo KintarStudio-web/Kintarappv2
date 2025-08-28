@@ -1,0 +1,278 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Zadania Projektu" %}{% endblock head_title %} 
+{% block content %}
+<!-- Start Content-->
+<div id="kanban-board" data-tenant-path="{{ request.tenant.schema_name }}" data-project-id="{{ project.id }}">
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Projekty</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">{{ project.title }}</a>
+            </li>
+            <li class="breadcrumb-item active">Zadania projektu</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Zadania projektu / działu : <b>{{ project.title }}</b></h4>
+        <div class="float-start">
+          <a href="{% url 'projects:project_detail' tenant_path=tenant_path pk=project.id %}" class="btn btn-sm btn-secondary">
+            <i class="mdi mdi-arrow-left"></i> Wróć do projektu
+        </a><br><br>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+  
+  <div class="row">
+    <div class="col-lg-3">
+      <div class="card">
+        <div class="card-body">
+          
+          <!-- end dropdown -->
+
+          <h4 class="header-title">Do zrobienia</h4>
+          <p class="sub-header">
+            Przydzielone zadania i czekające na podjęcie działań
+          </p>
+
+          <ul class="sortable-list tasklist list-unstyled" id="todo" data-status="TO_DO">
+            {% for task in tasks_to_do %}
+            <li data-task-id="{{ task.id }}" class="border-primary border">
+                <span class="badge {{ task.get_priority_class }} float-end">{{ task.get_priority_display }}</span>
+                <h5 class="mt-0">
+                  <a href="{% url 'projects:task_detail' tenant_path=request.tenant.schema_name task_id=task.id %}" class="text-dark">{{ task.title }}</a>
+                </h5>
+                <div class="form-check float-end ps-0">
+                    
+                </div>
+                <p>{{ task.description|safe|truncatechars:50 }}</p>
+                <span class="badge {{ task.get_status_class }} float-end">{{ status_display }}</span>
+                <div class="clearfix"></div>
+                <div class="row">
+                    <div class="col">
+                        <p class="font-13 mt-2 mb-0">
+                            <i class="mdi mdi-calendar"></i> Deadline:  {{ task.due_date|date:"M d, Y" }}
+                        </p>
+                    </div>
+                    <div class="col-auto">
+                        <div class="text-end">
+                            {% for user in task.assigned_to.all %}
+                            <a href="javascript: void(0);" class="text-muted">
+                                <img src="{{ user.avatar.url }}" alt="task-user" class="avatar-sm img-thumbnail rounded-circle" />
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+          <a
+            href="{% url 'projects:add_task_for_project' tenant_path=request.tenant.schema_name project_id=project.id %}"
+            class="btn btn-primary w-100 mt-3 waves-effect waves-light"
+            ><i class="mdi mdi-plus-circle"></i> Dodaj nowe zadanie</a
+          >
+        </div>
+      </div>
+    </div>
+    <!-- end col -->
+
+    <div class="col-lg-3">
+      <div class="card">
+        <div class="card-body">
+          
+          <!-- end dropdown -->
+
+          <h4 class="header-title">W trakcie</h4>
+          <p class="sub-header">Zadania nad którymi aktualnie trwają prace lub czekają na akceptacje</p>
+
+          <ul class="sortable-list tasklist list-unstyled" id="in-progress" data-status="IN_PROGRESS">
+            {% for task in tasks_in_progress %}
+            <li data-task-id="{{ task.id }}" class="border-warning border">
+                <span class="badge {{ task.get_priority_class }} float-end">{{ task.get_priority_display }}</span>
+                <h5 class="mt-0">
+                    <a href="{% url 'projects:task_detail' tenant_path=request.tenant.schema_name task_id=task.id %}" class="text-dark">{{ task.title }} </a>
+                </h5>
+                <div class="form-check float-end ps-0">
+                    
+                </div>
+                <p>{{ task.description|safe|truncatechars:50 }}</p>
+                <span class="badge {{ task.get_status_class }} float-end">{{ status_display }}</span>
+                <div class="clearfix"></div>
+                <div class="row">
+                    <div class="col">
+                        <p class="font-13 mt-2 mb-0">
+                            <i class="mdi mdi-calendar"></i>Deadline:  {{ task.due_date|date:"M d, Y" }}
+                        </p>
+                    </div>
+                    <div class="col-auto">
+                        <div class="text-end">
+                            {% for user in task.assigned_to.all %}
+                            <a href="javascript: void(0);" class="text-muted">
+                                <img src="{{ user.avatar.url }}" alt="task-user" class="avatar-sm img-thumbnail rounded-circle" />
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+          </ul>
+          
+        </div>
+      </div>
+      <!-- end card -->
+    </div>
+    <!-- end col -->
+
+    <div class="col-lg-3">
+      <div class="card">
+        <div class="card-body">
+          
+          <!-- end dropdown -->
+
+          <h4 class="header-title">Zakończone</h4>
+          <p class="sub-header">
+            Zadania, zakończone i nie wymagające już interwencji
+          </p>
+
+          <ul class="sortable-list tasklist list-unstyled" id="done" data-status="DONE">
+            {% for task in tasks_done %}
+            <li data-task-id="{{ task.id }}" class="border-success border">
+                <span class="badge {{ task.get_priority_class }} float-end"> {{ task.get_priority_display }}</span>
+                <h5 class="mt-0">
+                    <a href="{% url 'projects:task_detail' tenant_path=request.tenant.schema_name task_id=task.id %}" class="text-dark">{{ task.title }} </a>
+                </h5>
+                <div class="form-check float-end ps-0">
+                    
+                </div>
+                <p>{{ task.description|safe|truncatechars:50 }}</p>
+                <span class="badge {{ task.get_status_class }} float-end">{{ status_display }}</span>
+                <div class="clearfix"></div>
+                <div class="row">
+                    <div class="col">
+                        <p class="font-13 mt-2 mb-0">
+                            <i class="mdi mdi-calendar"></i>Deadline:  {{ task.due_date|date:"M d, Y" }}
+                        </p>
+                    </div>
+                    <div class="col-auto">
+                        <div class="text-end">
+                            {% for user in task.assigned_to.all %}
+                            <a href="javascript: void(0);" class="text-muted">
+                                <img src="{{ user.avatar.url }}" alt="task-user" class="avatar-sm img-thumbnail rounded-circle" />
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+          </ul>
+          
+        </div>
+      </div>
+      <!-- end card -->
+    </div>
+    <!-- end col -->
+
+    <div class="col-lg-3">
+      <div class="card">
+        <div class="card-body">
+          <h5>Eksport do pliku</h5>
+          <div class="export-tasks">
+            <a href="{% url 'projects:export_tasks_excel' tenant_path=request.tenant.schema_name project_id=project.id %}" class="btn btn-success">
+                <i class="mdi mdi-file-excel"></i> Eksportuj do Excel
+            </a>
+            <a href="{% url 'projects:export_tasks_csv' tenant_path=request.tenant.schema_name project_id=project.id %}" class="btn btn-primary">
+              <i class="mdi mdi-file"></i> Eksportuj do CSV
+          </a>
+        </div>
+        </div>
+      </div>
+      <!-- instrukcja -->
+      <div class="card border-primary border mb-3">
+        <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+        <div class="card-body">
+          <small>
+            <h5>Jak korzystać z tablicy Kanban?</h5>
+            <p>
+                Tablica Kanban to wizualne narzędzie do zarządzania zadaniami w projekcie. Każde zadanie jest przedstawione jako karta, którą można przeciągać i upuszczać między kolumnami, takimi jak "Do zrobienia", "W trakcie" i "Zakończone".
+            </p>
+            <p>
+                Aby zaktualizować status zadania, po prostu przeciągnij kartę zadania do odpowiedniej kolumny. Status zadania zostanie automatycznie zaktualizowany w systemie. 
+            </p>
+            <p>
+                Możesz także kliknąć na nazwę zadania, aby zobaczyć szczegóły, dodać podzadania, lub edytować informacje o zadaniu. 
+            </p>
+            <p>
+                Tablica Kanban pomaga śledzić postęp projektu i zarządzać pracą zespołu w przejrzysty sposób, dzięki czemu łatwiej monitorować, które zadania są w toku, a które już zakończone.
+            </p>
+            <hr>
+            <center>
+              <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=tenant_path %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=tenant_path %}">Administratorem</a>
+              </small>
+            </center>
+          </small>
+        </div>
+      </div>
+
+
+      
+      <div class="card text-white bg-primary text-xs-center">
+        <div class="card-body">
+          <strong>Biznes pod kontrolą!</strong>
+          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+          <a href="{% url 'tenants:contact' tenant_path=tenant_path %}" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h4 class="header-title">Zarchiwizowane zadania</h4>
+          <small>Ostatnich 5 zarchiwizowanych zadań</small>
+          <ul class="sortable-list tasklist list-unstyled" id="archived" data-status="ARCHIVED">
+            {% for task in tasks_archived %}
+            <li data-task-id="{{ task.id }}">
+              <h5 class="mt-0">
+                <a href="{% url 'projects:task_detail' tenant_path=request.tenant.schema_name task_id=task.id %}" class="text-dark">{{ task.title }}</a>
+              </h5>
+            </li>
+            {% endfor %}
+            <a href="{% url 'projects:archived_task_list' tenant_path=tenant_path %}" class="btn btn-secondary w-100 mt-3">Wszystkie archiwalne zadania</a>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- end col -->
+  </div>
+  <!-- end row -->
+</div>
+<!-- container -->
+</div>
+
+
+
+
+
+
+<script src="{% static 'js/pages/kanban.init.js' %}"></script>
+{% endblock %} {% block extra_javascript %}
+
+<!-- Third party js -->
+<script src="{% static 'libs/sortablejs/Sortable.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/kanban.init.js' %}"></script>
+<!-- Init js end -->
+
+{% endblock %}

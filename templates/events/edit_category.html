@@ -1,0 +1,139 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Edycja kategorii" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+
+<link
+  href="{% static 'libs/clockpicker/bootstrap-clockpicker.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Wydarzenia</a>
+            </li>
+            <li class="breadcrumb-item active">Edycja kategorii</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Edycja kategorii wydarzenia</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-12 text-center">
+              <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label" for="name">Nazwa kategorii</label>
+                    {{ form.name }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="colorpicker-default">Wybierz kolor kategorii</label>
+                    {{ form.color }}
+                </div>
+                <button type="submit" class="btn btn-primary">Zapisz</button>
+            </form>
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-6">
+      <!-- instrukcja -->
+      <div class="card border-primary border mb-3">
+          
+        <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+        <div class="card-body">
+          
+          <small>
+            
+
+            <h5>Kategorie wydarzeń</h5>
+            <p>
+              Aby lepiej zorganizować wydarzenia, zadania czy materiały, możesz korzystać z kategorii, które umożliwiają przypisywanie elementów do różnych grup tematycznych.
+            </p>
+
+            <p>Ustaw też odpowiadający Ci kolor kategorii co pozwoli na łatwą identyfikację wydarzeń na kalendarzu. </p>
+            
+            <hr>
+            <center>
+              <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=tenant_path %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=tenant_path %}">Administratorem</a>
+              </small>
+            </center>
+          </small>
+        </div>
+      </div>
+
+      <div class="card text-white bg-primary text-xs-center">
+        <div class="card-body">
+          <strong>Biznes pod kontrolą!</strong>
+          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+          <a href="mailto:kintarstudio@gmail.com" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<script src="{% static 'libs/clockpicker/bootstrap-clockpicker.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/form-pickers.init.js' %}"></script
+<!-- Init js end -->
+{% endblock %}

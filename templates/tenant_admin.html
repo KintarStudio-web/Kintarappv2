@@ -1,0 +1,826 @@
+{% extends "vertical_base.html" %}
+{% load static i18n %} 
+{% block head_title%}
+{% trans "Administracja" %}
+{% endblock head_title %} 
+{% block extra_css %}
+
+<!-- third party css -->
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css -->
+
+<!-- third party css end -->
+<link
+  href="{% static 'libs/selectize/css/selectize.bootstrap3.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+
+<link
+  href="{% static 'libs/sweetalert2/sweetalert2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+
+{% endblock %}
+ {% block content %}
+
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+
+  <h1>Panel administracyjny dla : <strong>{{ tenant.name }}</strong></h1>
+
+  
+
+  <div class="row">
+    <div class="col-xl-6">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="header-title mb-4">Zarządzanie Zespołem</h4>
+            <!-- Obsługa błędów formularza -->
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                <ul>
+                    {% for field, errors in form.errors.items %}
+                        <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            <ul class="nav nav-pills navtab-bg nav-justified">
+              <li class="nav-item">
+                <a
+                  href="#zespol1"
+                  data-bs-toggle="tab"
+                  aria-expanded="false"
+                  class="nav-link  active"
+                >
+                  Twój zespół
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  href="#Administracja1"
+                  data-bs-toggle="tab"
+                  aria-expanded="true"
+                  class="nav-link"
+                >
+                  Administracja
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  href="#DodajDoZespolu1"
+                  data-bs-toggle="tab"
+                  aria-expanded="false"
+                  class="nav-link"
+                >
+                  Dodaj do zespołu
+                </a>
+              </li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane show active" id="zespol1">
+                <p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped mb-0">
+                          <thead>
+                            <tr>
+                              <th>ID</th>
+                              <th></th>
+                              <th>Użytkownik</th>
+                              <th>e-mail</th>
+                              <th>Administrator</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for member in team_members %}
+                            <tr>
+                              <th scope="row">{{ member.id }}</th>
+                              <td>
+                                
+                                    
+                                    {% if member.avatar %}
+                                        <img
+                                            src="/media/{{ request.tenant.schema_name }}/avatars/{{ member.avatar.name }}"
+                                            alt="{{ member.username }}'s avatar"
+                                            class="rounded-circle"
+                                            style="width: 25px; height: 25px;"
+                                        />
+                                        <script>console.log("Avatar URL: /media/{{ request.tenant.schema_name }}/avatars/{{ member.avatar.name }}");</script>
+                                    {% else %}
+                                        <img
+                                            src="/media/default/default_avatar.png"
+                                            alt="default avatar"
+                                            class="rounded-circle"
+                                            style="width: 25px; height: 25px;"
+                                        />
+                                        <script>console.log("Default avatar used.");</script>
+                                    {% endif %}
+                                
+                              </td>
+                              <td>{{ member.username }}</td>
+                              <td>{{ member.email }}</td>
+                              <td>
+                                {% if member.is_admin %}
+                                <i class="fas fa-check fa-primary"></i>
+                                {% else %}
+                                <i class="fas fa-times"></i>
+                                {% endif %}
+                              </td>
+                            </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                </p>
+                <p class="mb-0">
+                  <center>
+                  <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Liczba możliwych członków zespołu określona jest zgodnie z wybranym planem subscrybcji.
+                    <br>Jeśli potrzebujesz zwiększyć lug ograniczyć swój zespół przejdź do <a href="#">Zmień plan</a>
+                  </small>
+                </center>
+                </p>
+                
+                <p class="mb-0">
+                  <small>Możliwe działania: 
+                  <ul>
+                    <li> Przejdź do zakłądki <b>Administracja</b> aby <b>usunąć</b> lub <b>edytować</b> użytkowników</li>
+                    <li> Dodaj nowego użytkownika w zakładce <b>Dodaj do zespołu</b></li>
+                  </ul>
+                </small>
+                </p>
+
+                <p class="mb-0">
+                  <small>
+                    Administratorzy twojego konta zostaną zaznaczeni na liście. Jeśli jeszcze nie dodałeś administratora możesz to zrobić w zakładce <b>Administracja</b>.
+                  </small>
+                </p>
+              </div>
+              <div class="tab-pane" id="Administracja1">
+                <p>
+                    <div class="table-responsive">
+                        <table class="table table-striped mb-0">
+                          <thead>
+                            <tr>
+                              <th>Użytkownik</th>
+                              
+                              <th>e-mail</th>
+                              <th>Usuń</th>
+                              <th>Administrator</th>
+                              <th></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            
+                            {% for member in team_members %}
+                                <tr>
+                                    <th scope="row">{{ member.username }}</th>
+                                    <td>{{ member.email }}</td>
+                                    <td>
+                                      <form method="POST" action="{% url 'tenants:remove_user' tenant_path=tenant.schema_name user_id=member.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="button" class="btn btn-sm btn-danger btn-rounded waves-effect waves-light delete-btn" data-url="{% url 'tenants:remove_user' tenant_path=tenant.schema_name user_id=member.id %}">
+                                            Usuń użytkownika
+                                        </button>
+                                    </form>
+                                    </td>
+                                    <td>
+                                      {% if member.is_admin %}
+                                      <i class="fas fa-check fa-primary"></i>
+                                      {% else %}
+                                      <i class="fas fa-times"></i>
+                                      {% endif %}
+                                    </td>
+                                    <td>
+                                      {% if member.is_admin %}
+                                        <button class="btn btn-danger btn-xs toggle-admin" data-user-id="{{ member.id }}" data-username="{{ member.username }}">
+                                            Usuń Administratora
+                                        </button>
+                                      {% else %}
+                                      <button class="btn btn-primary btn-xs toggle-admin" data-user-id="{{ member.id }}" data-username="{{ member.username }}">
+                                        Ustaw jako administratora
+                                      </button>
+                                      {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                    </div>
+                </p>
+                <p class="mb-0">
+                  
+                  <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Pamiętaj, że wykonane akcje są trwałe. Usunięcie użytkownika jest permanentne. Możesz utworzyć go ponownie w zakładce <b>Dodaj do zespołu</b><br>
+                  Administratorzy twojego konta zostaną zaznaczeni na liście. Jeśli jeszcze nie dodałeś administratora możesz to zrobić używając przycisku powyżej <i class=" fas fa-arrow-up"></i>.</small>
+    
+                </p>
+              </div>
+              <div class="tab-pane" id="DodajDoZespolu1">
+                <p>
+                    {% if user_limit_reached %}
+                    <div class="alert alert-warning" role="alert">
+                        Osiągnięto maksymalną liczbę użytkowników dla tego planu.
+                    </div>
+                    {% else %}
+                    
+            
+                    <form method="POST" action="{% url 'tenants:add_user' tenant_path=tenant.schema_name %}">
+                      {% csrf_token %}
+                      <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Nazwa użytkownika</label>
+                                <input type="text" class="form-control" id="username" name="username" value="{{ form.username.value|default_if_none:'' }}">
+                                {% if form.username.errors %}
+                                    <div class="text-danger">
+                                        {{ form.username.errors|join:", " }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                              <label for="first_name" class="form-label">Imię</label>
+                              <input type="text" class="form-control" id="first_name" name="first_name" value="{{ form.first_name.value|default_if_none:'' }}">
+                              {% if form.first_name.errors %}
+                                  <div class="text-danger">
+                                      {{ form.first_name.errors|join:", " }}
+                                  </div>
+                              {% endif %}
+                          </div>
+              
+                          <div class="mb-3">
+                              <label for="last_name" class="form-label">Nazwisko</label>
+                              <input type="text" class="form-control" id="last_name" name="last_name" value="{{ form.last_name.value|default_if_none:'' }}">
+                              {% if form.last_name.errors %}
+                                  <div class="text-danger">
+                                      {{ form.last_name.errors|join:", " }}
+                                  </div>
+                              {% endif %}
+                          </div>
+                        
+                            
+                        
+                            
+                        <!-- end col -->
+                        </div>
+                        <div class="col-6">
+                        
+                            <!-- Dodane pole: Numer telefonu -->
+                            <div class="mb-3">
+                                <label for="phone_number" class="form-label">Numer telefonu</label>
+                                <input type="text" class="form-control" id="phone_number" name="phone_number" value="{{ form.phone_number.value|default_if_none:'' }}">
+                                {% if form.phone_number.errors %}
+                                    <div class="text-danger">
+                                        {{ form.phone_number.errors|join:", " }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        
+                            <!-- Dodane pole: Stanowisko -->
+                            <div class="mb-3">
+                                <label for="stanowisko" class="form-label">Stanowisko</label>
+                                <input type="text" class="form-control" id="stanowisko" name="stanowisko" value="{{ form.stanowisko.value|default_if_none:'' }}">
+                                {% if form.stanowisko.errors %}
+                                    <div class="text-danger">
+                                        {{ form.stanowisko.errors|join:", " }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                              <label for="email" class="form-label">Adres e-mail</label>
+                              <input type="email" class="form-control" id="email" name="email" value="{{ form.email.value|default_if_none:'' }}">
+                              {% if form.email.errors %}
+                                  <div class="text-danger">
+                                      {{ form.email.errors|join:", " }}
+                                  </div>
+                              {% endif %}
+                          </div>
+
+                        <!-- end col -->
+                        </div>
+                    <!-- end row -->
+
+                        <div class="row">
+                          <div class="col-6">
+                            <div class="mb-3">
+                              <label for="password" class="form-label">Hasło</label>
+                              <input type="password" class="form-control" id="password" name="password">
+                              {% if form.password.errors %}
+                                  <div class="text-danger">
+                                      {{ form.password.errors|join:", " }}
+                                  </div>
+                              {% endif %}
+                          </div>
+                          </div>
+                          <div class="col-6">
+
+                          </div>
+                        </div>
+                    </div>
+                  
+                      <button type="submit" class="btn btn-primary">Dodaj użytkownika</button>
+                  </form>
+                  {% endif %}
+                    
+                </p>
+            
+                
+            </div>
+            </div>
+          </div>
+        </div>
+        <!-- end card-->
+
+        <div class="card">
+          <div class="card-body">
+           
+           
+                      <h4 class="header-title">Kategorie Postów i Punkty</h4>
+                      <div class="table-responsive">
+                        <table class="table table-striped mb-0">
+                          <thead>
+                            <tr>
+                              <th>Nazwa</th>
+                              <th>Punkty</th>
+                              <th></th>
+                              <th></th>
+                              
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for category in categories_with_points %}
+                              <tr>
+                                <th scope="row">{{ category.name }}</th>
+                                {% if tenant.plan == 'ultra' or tenant.plan == 'enterprise' %}
+                                <td><span class="badge bg-primary text-light">{{ category.points }}</span> pkt</td>
+                                {% elif tenant.plan == 'premium' %}
+                                <td><span class="badge bg-secondary text-light">Niedostępne w tym planie</span></td>
+                                {% endif %}
+                                
+                                <td></td>
+                                <td>
+                                  
+                                  <a href="{% url 'blog:home' tenant_path=tenant.schema_name %}" class="btn btn-outline-success btn-sm">Przejdź do aplikacji</a>
+                              </td>
+                              </tr>
+                          {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                     
+                      <br>
+
+              
+                      <h4 class="header-title">Kategorie Postów i Liczba Postów</h4>
+                      <div class="table-responsive">
+                        <table class="table table-striped mb-0">
+                          <thead>
+                            <tr>
+                              <th>Nazwa</th>
+                              <th>ilość postów</th>
+                              <th></th>
+                              
+                              
+                            </tr>
+                          </thead>
+                          <tbody>
+                          {% for category in categories_with_post_counts %}
+                              <tr>
+                                <th scope="row">{{ category.name }}</th>
+                                <td><span class="badge bg-primary text-light">{{ category.post_count }}</span> postów</td>
+                                <td></td>
+                              </tr>
+                          {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                      
+                  
+
+          </div>
+        </div>
+        <!-- end card -->
+      </div>
+      <!-- end col -->
+
+      <div class="col-md-4">
+
+              <div class="card">
+                <h3 class="card-header">
+                  Twój plan 
+                  <span class="badge bg-primary text-light">{{ tenant_plan }}</span>
+                </h3>
+                <div class="card-body">
+                  
+                  <a
+                    href="{% url 'app:change_plan' tenant_path=tenant.schema_name %}"
+                    class="btn btn-sm btn-outline-success waves-effect waves-light"
+                    >Zmień plan</a
+                  >
+                </div>
+              </div>
+              <!-- end card-->
+
+              <div class="card">
+                
+                <div class="card-body">
+                  <div class="card-widgets">
+                      <a href="javascript: void(0);" data-toggle="reload"><i class="mdi mdi-refresh"></i></a>
+                      <a data-bs-toggle="collapse" href="#cardCollpase4" role="button" aria-expanded="false"
+                          aria-controls="cardCollpase4"><i class="mdi mdi-minus"></i></a>
+                      <a href="javascript: void(0);" data-toggle="remove"><i class="mdi mdi-close"></i></a>
+                  </div>
+                  <h4 class="header-title mb-0">Projekty / Działy
+                    <span class="badge bg-primary text-light">{{ total_projects }}</span>
+                  </h4>
+
+                  <div id="cardCollpase4" class="collapse pt-3 show">
+                      <div class="table-responsive">
+                          <table class="table table-centered table-nowrap table-borderless mb-0">
+                              <thead class="table-light">
+                                  <tr>
+                                      <th>Project Name</th>
+                                      <th>Due Date</th>
+                                      <th>Team</th>
+                                      <th>Status</th>
+                                      
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                {% for project in recent_projects %}
+                                  <tr>
+                                      <td><a href="{% url 'projects:project_detail' tenant_path=tenant.schema_name pk=project.pk %}">
+                                        {{ project.title }}
+                                    </a></td>
+                                      
+                                      <td>{{ project.end_date }}</td>
+                                      <td id="tooltip-container">
+                                          <div class="avatar-group">
+                                            {% if project.team_members.exists %}
+                                                {% for member in project.team_members.all %}  <!-- Użyj all tutaj -->
+                                                <a href="javascript: void(0);" class="avatar-group-item"
+                                                    data-bs-container="#tooltip-container" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="{{ member.username }}">
+                                                    {% if member.avatar %}
+                                                        <img src="{{ member.avatar.url }}" class="rounded-circle avatar-xs" alt="{{ member.username }}">
+                                                    {% else %}
+                                                        <img src="{% static 'default/default_avatar.png' %}" class="rounded-circle avatar-xs" alt="{{ member.username }}">
+                                                    {% endif %}
+                                                </a>
+                                            {% endfor %}
+                                            {% endif %}
+
+                                          </div>
+                                      </td>
+                                      <td>
+                                        <span class="badge p-1 
+                                            {% if project.status == 'ongoing' %} bg-soft-primary text-primary 
+                                            {% elif project.status == 'completed' %} bg-soft-success text-success 
+                                            {% elif project.status == 'on_hold' %} bg-soft-warning text-warning 
+                                            {% elif project.status == 'cancelled' %} bg-soft-danger text-danger 
+                                            {% elif project.status == 'archived' %} bg-soft-secondary text-secondary 
+                                            {% endif %}
+                                            ">
+                                            {% if project.status == 'ongoing' %}
+                                                W trakcie
+                                            {% elif project.status == 'completed' %}
+                                                Zakończone
+                                            {% elif project.status == 'on_hold' %}
+                                                Wstrzymano
+                                            {% elif project.status == 'cancelled' %}
+                                                Anulowano
+                                            {% elif project.status == 'archived' %}
+                                                Archiwum
+                                            {% endif %}
+                                        </span>
+                                      </td>
+                                      
+                                  </tr>
+                                  {% endfor %}
+                              </tbody>
+                          </table>
+                          <hr>
+                          <a href="{% url 'projects:project_list' tenant_path=request.tenant.schema_name %}" class="btn btn-xs btn-primary">Zobacz wszystkie projekty</a>
+                      </div> <!-- .table-responsive -->
+                  </div> <!-- end collapse-->
+              </div> <!-- end card-body-->
+              </div> <!-- end card-->
+        
+        <!-- end card-->
+
+            <div class="card">
+              
+              <div class="card-body">
+                <div class="card-widgets">
+                  <a href="javascript: void(0);" data-toggle="reload"><i class="mdi mdi-refresh"></i></a>
+                  <a data-bs-toggle="collapse" href="#cardCollpase5" role="button" aria-expanded="false"
+                      aria-controls="cardCollpase5"><i class="mdi mdi-minus"></i></a>
+                  <a href="javascript: void(0);" data-toggle="remove"><i class="mdi mdi-close"></i></a>
+              </div>
+              <h4 class="header-title mb-0">Eventy / Wydarzenia 
+                <span class="badge bg-primary text-light">{{ total_events }}</span> 
+              </h4>
+
+              <div id="cardCollpase5" class="collapse pt-3 show">
+                
+                <div class="table-responsive">
+                  <table class="table table-centered table-nowrap table-borderless mb-0">
+                      <thead class="table-light">
+                          <tr>
+                              <th>Nazwa</th>
+                              <th>Start</th>
+                              <th>Kategoria</th>
+                              <th>Zespół</th>
+                              <th>Priorytet</th>
+                              
+                          </tr>
+                      </thead>
+                      <tbody>
+                        {% for event in recent_events %}
+                          <tr>
+                              <td><a href="{% url 'events:event_detail' tenant_path=tenant.schema_name event_id=event.id %}">
+                                {{ event.title }}
+                            </a></td>
+                              <td>{{ event.start_time}}</td>
+                              <td>{{ event.category }}</td>
+                              <td id="tooltip-container">
+                                  <div class="avatar-group">
+                                    {% for member in event.assigned_users.all %}  <!-- Użyj all tutaj -->
+                                        <a href="javascript: void(0);" class="avatar-group-item"
+                                            data-bs-container="#tooltip-container" data-bs-toggle="tooltip"
+                                            data-bs-placement="top" title="{{ member.username }}">
+                                            {% if member.avatar %}
+                                                <img src="{{ member.avatar.url }}" class="rounded-circle avatar-xs" alt="{{ member.username }}">
+                                            {% else %}
+                                                <img src="{% static 'default/default_avatar.png' %}" class="rounded-circle avatar-xs" alt="{{ member.username }}">
+                                            {% endif %}
+                                        </a>
+                                    {% endfor %}
+
+                                  </div>
+                              </td>
+                              <td><span
+                                      class="badge 
+                                      {% if event.priority == 'low' %}
+                                          bg-success
+                                      {% elif event.priority == 'medium' %}
+                                          bg-warning
+                                      {% elif event.priority == 'high' %}
+                                          bg-danger
+                                      {% endif %}
+                                      text-black p-1">{{ event.get_priority_display }}</span>
+                              </td>
+                              
+                          </tr>
+                          {% endfor %}
+                      </tbody>
+                  </table>
+                  
+              </div> <!-- .table-responsive -->
+                <hr>
+                <h5>Nadchodzące wydarzenia</h5>
+                <div class="table-responsive">
+                  <table class="table table-centered table-nowrap table-borderless mb-0">
+                      <thead class="table-light">
+                          <tr>
+                              <th>Nazwa</th>
+                              <th>Start</th>
+                              <th>Kategoria</th>
+                              <th>Zespół</th>
+                              <th>Priorytet</th>
+                              
+                          </tr>
+                      </thead>
+                      <tbody>
+                        {% for uevent in upcoming_events %}
+                          <tr>
+                              <td><a href="{% url 'events:event_detail' tenant_path=tenant.schema_name event_id=uevent.id %}">
+                                {{ uevent.title }}
+                            </a></td>
+                              <td>{{ uevent.start_time}}</td>
+                              <td>{{ uevent.category }}</td>
+                              <td id="tooltip-container">
+                                  <div class="avatar-group">
+                                    {% for member in uevent.assigned_users.all %}  <!-- Użyj all tutaj -->
+                                        <a href="javascript: void(0);" class="avatar-group-item"
+                                            data-bs-container="#tooltip-container" data-bs-toggle="tooltip"
+                                            data-bs-placement="top" title="{{ member.username }}">
+                                            {% if member.avatar %}
+                                                <img src="{{ member.avatar.url }}" class="rounded-circle avatar-xs" alt="{{ member.username }}">
+                                            {% else %}
+                                                <img src="{% static 'default/default_avatar.png' %}" class="rounded-circle avatar-xs" alt="{{ member.username }}">
+                                            {% endif %}
+                                        </a>
+                                    {% endfor %}
+
+                                  </div>
+                              </td>
+                              <td><span
+                                      class="badge 
+                                      {% if uevent.priority == 'low' %}
+                                          bg-success
+                                      {% elif uevent.priority == 'medium' %}
+                                          bg-warning
+                                      {% elif uevent.priority == 'high' %}
+                                          bg-danger
+                                      {% endif %}
+                                      text-black p-1">{{ uevent.get_priority_display }}</span>
+                              </td>
+                              
+                          </tr>
+                          {% endfor %}
+                      </tbody>
+                  </table>
+                  
+              </div> <!-- .table-responsive -->
+
+                <small class="muted">Powyżej zobaczysz ostatnio dodane wydarzenia. Przejdź do kalendarza by zobaczyć wszystkie</small><br /><br>
+                <a
+                  href="{% url 'events:calendar' tenant_path=request.tenant.schema_name %}"
+                  class="btn btn-primary  btn-sm waves-effect waves-light"
+                  >Przejdź do kalendarza</a
+                >
+              </div>
+              </div>
+            </div>
+            <!-- end card-->
+      </div>
+      <div class="col-2">
+        
+        <!-- instrukcja -->
+        <div class="card border-primary border mb-3">
+          <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+          <div class="card-body">
+            <small>
+              
+  
+              <h5>Twój Panel Administracyjny – Pełna Kontrola nad Twoją Organizacją</h5>
+              <p>
+                Panel administracyjny to serce zarządzania Twoją organizacją. Zapewnia łatwy dostęp do wszystkich kluczowych funkcji, które pozwalają Ci efektywnie zarządzać zespołem, projektami oraz zasobami. Dzięki temu narzędziu możesz w pełni wykorzystać potencjał Twojego zespołu i upewnić się, że wszystko działa zgodnie z planem.
+              </p>
+              
+              <hr>
+              <center>
+                <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=request.tenant.schema_name %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                  <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=request.tenant.schema_name %}">Administratorem</a>
+                </small>
+              </center>
+            </small>
+          </div>
+        </div>
+
+        <div class="card text-white bg-primary text-xs-center">
+          <div class="card-body">
+            <strong>Biznes pod kontrolą!</strong>
+            <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+            <a href="{% url 'tenants:contact' tenant_path=tenant_path %}" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+          </div>
+        </div>
+  
+      </div>
+
+  </div>
+
+    
+
+    
+
+    
+
+    
+
+  <!-- ZUPPELNIE NOWY ROW -->            
+
+
+
+  
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/sweetalert2/sweetalert2.all.min.js' %}"></script>
+<!-- Third party js ends -->
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const deleteButtons = document.querySelectorAll('.delete-btn');
+
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function(event) {
+            event.preventDefault();
+            const url = this.dataset.url;
+
+            // Debugowanie: Sprawdź, czy URL jest poprawnie ustawiony
+            console.log("URL przekierowania:", url);
+
+            Swal.fire({
+                title: 'Czy na pewno chcesz usunąć tego użytkownika?',
+                text: "Tej operacji nie można cofnąć!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Tak, usuń!',
+                cancelButtonText: 'Anuluj'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (url !== undefined && url !== "") {
+                        console.log("Przekierowanie na URL:", url);
+                        window.location.href = url;
+                    } else {
+                        console.error("URL jest niezdefiniowany lub pusty");
+                    }
+                }
+            });
+        });
+    });
+});
+
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.toggle-admin').forEach(button => {
+        button.addEventListener('click', function() {
+            const userId = this.getAttribute('data-user-id');
+            const username = this.getAttribute('data-username');
+            const tenantPath = "{{ tenant.schema_name }}";
+  
+            Swal.fire({
+                title: `Czy na pewno chcesz zmienić status użytkownika ${username}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Tak, zmień!',
+                cancelButtonText: 'Anuluj'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch(`/${tenantPath}/set-admin-status/${userId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': '{{ csrf_token }}',
+                            'Content-Type': 'application/json'
+                        }
+                    }).then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            Swal.fire('Sukces!', data.message, 'success')
+                            .then(() => location.reload());
+                        } else {
+                            Swal.fire('Błąd!', data.message, 'error');
+                        }
+                    });
+                }
+            });
+        });
+    });
+});
+  </script>
+<!-- Third party js -->
+<script src="{% static 'libs/moment/min/moment.min.js' %}"></script>
+
+
+<script src="{% static 'libs/selectize/js/standalone/selectize.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<script type="text/javascript">
+  var chatSocket = new WebSocket(
+      'ws://' + window.location.host + '/ws/chat/'
+  );
+
+  chatSocket.onmessage = function(e) {
+      var data = JSON.parse(e.data);
+      document.querySelector('#chat-log').value += (data.message + '\n');
+  };
+
+  chatSocket.onclose = function(e) {
+      console.error('Chat socket closed unexpectedly');
+  };
+
+  document.querySelector('#chat-message-input').focus();
+  document.querySelector('#chat-message-input').onkeyup = function(e) {
+      if (e.keyCode === 13) {  // Enter key
+          var message = document.querySelector('#chat-message-input').value;
+          chatSocket.send(JSON.stringify({
+              'message': message
+          }));
+          document.querySelector('#chat-message-input').value = '';
+      }
+  };
+</script>
+
+
+
+
+
+{% endblock %}

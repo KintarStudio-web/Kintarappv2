@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powiadomienie o zmianie statusu zadania</title>
+</head>
+<body>
+    <p>Witaj {{ post.author.username }},</p>
+
+<p>Twój post "{{ post.title }}" został opublikowany. Sprawdź go na stronie:</p>
+
+<p><a href="{{ post.get_absolute_url }}">Zobacz post</a></p>
+
+<p>Pozdrawiamy,<br>
+Zespół {{ post.tenant.name }}</p>
+<strong>KintarApp.pl</strong>
+</body>
+</html>

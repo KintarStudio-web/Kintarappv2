@@ -1,0 +1,62 @@
+{% extends "account_base.html" %}
+{% load static i18n %}
+{% block head_title %}Dashboard brak organizacji{% endblock %}
+
+
+{% block page_content %}
+<h1>Panel Superadmina</h1>
+
+<h2>Lista użytkowników</h2>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Login</th>
+    <th>Email</th>
+    <th>Akcje</th>
+</tr>
+{% for user in users %}
+<tr>
+    <td>{{ user.id }}</td>
+    <td>{{ user.username }}</td>
+    <td>{{ user.email }}</td>
+    <td>
+        <form method="POST" action="{% url 'app:delete_user' user.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Usuń</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Lista tenantów</h2>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Nazwa</th>
+    <th>Schema</th>
+    <th>Akcje</th>
+</tr>
+{% for tenant in tenants %}
+<tr>
+    <td>{{ tenant.id }}</td>
+    <td>{{ tenant.name }}</td>
+    <td>{{ tenant.schema_name }}</td>
+    <td>
+        <form method="POST" action="{% url 'app:delete_tenant' tenant.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Usuń</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Wykonaj zapytanie SQL</h2>
+<form method="POST">
+{% csrf_token %}
+<textarea name="sql_query" rows="5" cols="80" placeholder="Wpisz zapytanie SQL tutaj..."></textarea><br>
+<button type="submit" class="btn btn-primary">Wykonaj</button>
+</form>
+
+{% endblock %}

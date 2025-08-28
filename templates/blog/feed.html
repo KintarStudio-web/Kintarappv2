@@ -1,0 +1,544 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Blog" %}{% endblock head_title %} 
+{% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Aplikacje</a>
+            </li>
+            <li class="breadcrumb-item active">Blog</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Publikacje</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-xl-3 col-lg-6 order-lg-1 order-xl-1">
+      <!-- start profile info -->
+      <div class="card">
+        <div class="card-body">
+          <div class="dropdown float-end">
+            <a
+              href="#"
+              class="dropdown-toggle arrow-none card-drop"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="mdi mdi-dots-horizontal"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end">
+              <!-- item-->
+              <a href="{% url 'user_profile' tenant_path=request.tenant.schema_name %}" class="dropdown-item"
+                ><i class="fas fa-user"></i></i> Przejdź do profilu</a
+              >
+              <a href="{% url 'edit_profile' tenant_path=request.tenant.schema_name %}" class="dropdown-item"
+                ><i class="fas fa-user-cog"></i></i> Edytuj profil</a
+              >
+              
+            </div>
+          </div>
+          {% if user.is_authenticated %}
+          <div class="d-flex align-items-start">
+            
+            {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="d-flex align-items-start rounded me-2" width="50">
+                  {% else %}
+                    <img src="{% static 'default_avatar.png' %}" alt="{{ user.username }}" class="d-flex align-items-start rounded me-2" width="50">
+                  {% endif %}
+            <div class="w-100 ps-1">
+              <h5 class="mt-1 mb-0">{{ user.first_name }} {{ user.last_name }}</h5>
+              <p class="mb-1 mt-1 text-muted">{{ user.stanowisko }}</p>
+            </div>
+          </div>
+
+          <div class="">
+            
+                {% if tenant.plan == 'ultra' or tenant.plan == 'enterprise' %}
+                    <div class="user-points">
+                        <hr>
+                        <p><h3>Twoje punkty: <strong>{{ user.points }}</strong></h3></p>
+                        <p><h3>Punkty zdobyte w tym kwartale: <strong>{{ quarter_points }}</strong></h3></p>
+                    </div>
+                {% elif tenant.plan == 'premium' %}
+                    <div class="alert alert-info">
+                        <small>Twój plan nie obsługuje systemu punktów.<br>Aby korzystać z tej funkcji, zaktualizuj swój plan.</small>
+                    </div>
+                {% endif %}
+            {% endif %}
+          </div>
+
+          
+
+          
+
+            
+          </div>
+        </div>
+      
+
+      <div class="card">
+        <div class="card-body">
+          
+          <div class="px-2">
+            <h6 class="font-13 text-muted ps-3 my-3 text-uppercase">
+            Kategorie publikacji z ilością postów
+          </h6>
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Nazwa kategorii</th>
+                  <th>Liczba postów</th>
+                  {% if request.user.is_owner or request.user.is_admin %}
+                    <th>Akcje</th>
+                  {% endif %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for category in categories %}
+                <tr>
+                  <td>{{ category.name }}</td>
+                  <td><span class="badge bg-pink">{{ category.post_count }}</span></td>
+                  {% if request.user.is_owner or request.user.is_admin %}
+                  <td>
+                    <!-- Edytuj kategorię -->
+                    <a href="{% url 'blog:category-edit' tenant_path=request.tenant.schema_name pk=category.pk %}" class="btn btn-sm btn-primary">Edytuj</a>
+            
+                    <!-- Usuń kategorię z potwierdzeniem SweetAlert -->
+                    <button class="btn btn-sm btn-danger delete-category" data-category-url="{% url 'blog:category-delete' tenant_path=request.tenant.schema_name pk=category.pk %}">
+                      Usuń
+                    </button>
+                  </td>
+                  {% endif %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+
+           
+            <h6 class="font-13 text-muted ps-3 my-3 text-uppercase">
+              Punkty użytkowników za bieżący kwartał
+            </h6>
+            {% if tenant.plan == 'ultra' or tenant.plan == 'enterprise' %}
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Imię i nazwisko</th>
+                  <th>Punkty za obecny kwartał</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for user in users_points %}
+                <tr>
+                  <td>{{ user.user__first_name }}{{ user.user__last_name }}</td>
+                  <td>{{ quarter_points }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% elif tenant.plan == 'premium' %}
+                    <div class="alert alert-info">
+                        <small>Twój plan nie obsługuje systemu punktów.<br>Aby korzystać z tej funkcji, zaktualizuj swój plan.</small>
+                    </div>
+            {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+    <!-- end profile info -->
+      
+    </div>
+    <!-- end col -->
+
+    <div class="col-xl-5 col-lg-12 order-lg-2 order-xl-1">
+
+      <a
+            href="{% url 'blog:post-create' tenant_path=request.tenant.schema_name %}"
+            class="btn btn-danger btn-rounded waves-effect waves-light mb-3"
+        >
+            <i class="mdi mdi-plus"></i> Stwórz nowy materiał
+      </a>
+
+      <a
+            href="{% url 'blog:category-create' tenant_path=request.tenant.schema_name %}"
+            class="btn btn-secondary btn-rounded waves-effect waves-light mb-3"
+        >
+            <i class="mdi mdi-plus"></i> Stwórz nową kategorię
+      </a>
+      <!-- START WIDOKU -->
+      {% if posts.exists %}
+      {% for post in posts %}
+      <div class="card">
+        <div class="card-body">
+        
+          <div class="d-flex align-items-start">
+           
+            <div class="w-100">
+              <div class="dropdown float-end text-muted">
+                <a
+                  href="#"
+                  class="dropdown-toggle text-muted font-18"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="mdi mdi-dots-horizontal"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                  <!-- item-->
+                  <a href="{% url 'blog:post-update' tenant_path=request.tenant.schema_name pk=post.pk %}" class="dropdown-item"><i class="fas fa-edit"></i> Edytuj</a>
+                  
+        
+                  {% if request.user.is_admin and post.status != 'published' %}
+                      <a href="{% url 'blog:publish_post' tenant_path=request.tenant.schema_name post_id=post.id %}" class="dropdown-item">
+                        <i class="fas fa-arrow-circle-right"></i> Opublikuj
+                      </a>
+                      
+                  {% endif %}
+                  <a href="{% url 'blog:post-status-update' tenant_path=request.tenant.schema_name pk=post.pk %}"  class="dropdown-item"><i class="fas fa-edit"></i>Edytuj status</a>
+                  <!-- item-->
+                  <a href="#" class="dropdown-item" onclick="confirmDelete('{{ post.pk }}')"><i class="fas fa-trash-alt"></i> Usuń</a>
+
+                  <script type="text/javascript">
+                    function confirmDelete(postId) {
+                      Swal.fire({
+                        title: 'Czy na pewno chcesz usunąć post?',
+                        text: "Tej operacji nie można cofnąć!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Tak, usuń to!'
+                      }).then((result) => {
+                        if (result.isConfirmed) {
+                          // Wysyłanie żądania usunięcia przy pomocy AJAX
+                          fetch("{% url 'blog:post-delete' tenant_path=request.tenant.schema_name pk=0 %}".replace('0', postId), {
+                            method: 'DELETE',
+                            headers: {
+                              'X-CSRFToken': '{{ csrf_token }}'
+                            }
+                          })
+                          .then(response => {
+                            if (response.ok) {
+                              Swal.fire(
+                                'Usunięto!',
+                                'Twój post został usunięty.',
+                                'success'
+                              ).then(() => {
+                                // Przekierowanie na stronę główną
+                                window.location.href = "{% url 'blog:home' tenant_path=request.tenant.schema_name %}";
+                              });
+                            } else {
+                              Swal.fire(
+                                'Błąd!',
+                                'Nie udało się usunąć posta.',
+                                'error'
+                              );
+                            }
+                          });
+                        }
+                      });
+                    }
+                  </script>
+                </div>
+              </div>
+              <h4 class="m-0">
+                <a href="{% url 'blog:post-detail' request.tenant.schema_name post.pk %}" class="text-reset"
+                  >{{ post.title }}</a>
+              </h4>
+              <p class="text-muted"><small>Autor: <b>{{ post.author.first_name }} {{ post.author.last_name }}</b> dnia : <b>{{ post.date_posted|date:"Y-m-d" }}</b></small></p>
+              <p class="text-muted">
+                
+                <small>
+                    <span class="badge {{ post.get_status_class }}">{{ post.get_status_display }}</span>
+                </small>
+            </p>
+            </div>
+          </div>
+          {% if post.image %}
+          <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}">
+          {% endif %}
+
+          <p>
+            {{ post.content_mini|safe|truncatewords:20 }}
+          </p>
+
+
+          <div class="mt-2">
+           
+            <a
+              href="javascript: void(0);"
+              class="btn btn-sm btn-link text-muted"
+              ><i class="mdi mdi-comment-multiple-outline"></i> {{ post.comments.count }} </a
+            >
+            
+            <a
+              href="{% url 'blog:post-detail' request.tenant.schema_name post.pk %}"
+              class="btn btn-sm btn-primary text-white"
+              ><i class="mdi mdi-share-variant"></i> Zobacz szczegóły</a
+            >
+
+          </div>
+
+          
+          
+        </div>
+      </div>
+      {% endfor %}
+
+        
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-center">
+            {% if is_paginated %}
+                <ul class="pagination">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Poprzednia">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    {% for i in paginator.page_range %}
+                        <li class="page-item {% if page_obj.number == i %}active{% endif %}">
+                            <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                        </li>
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Następna">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>Nie ma jeszcze żadnych postów.</p>
+
+        <!-- Sprawdzenie, czy użytkownik jest właścicielem tenanta -->
+        {% if request.user.is_owner %}
+            <!-- Komunikat dla właściciela tenanta -->
+            <div class="alert alert-warning mt-4">
+              <strong>Uwaga!</strong> Zanim dodasz pierwszy materiał, określ kategorie swoich postów i punkty za nie przydzielane. Możesz zrobić to <a href="{% url 'blog:category-create' tenant_path=request.tenant.schema_name %}" class="btn btn-xs btn-warning">tutaj</a>.
+            </div>
+
+            <!-- Opcje zarządzania punktami w zależności od planu -->
+            {% if request.user.tenant.plan == 'premium' %}
+            <div class="alert alert-danger mt-2">
+              <i data-feather="alert-circle" class="icon icons-xs"></i> Plan Premium nie umożliwia zarządzania punktami. Możesz zmienić plan subskrybcji <a href="" class="btn btn-xs btn-primary text-white">tutaj</a>.
+            </div>
+            {% elif request.user.tenant.plan == 'enterprise' or request.user.tenant.plan == 'ultra' %}
+                <a href="#" class="btn btn-sm btn-primary">Zarządzaj kategoriami i punktami</a><hr>
+                
+            {% else %}
+                <p class="text-muted">Zaktualizuj plan, aby uzyskać dostęp do pełnych funkcjonalności.</p>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+      <!-- END WIDOKU -->
+
+      
+
+      
+
+      
+
+      
+    </div>
+
+    <div class="col-xl-4 col-lg-6 order-lg-1 order-xl-2">
+      <div class="card text-white bg-primary text-xs-center">
+        <div class="card-body">
+          <strong>Biznes pod kontrolą!</strong>
+          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+          <a href="{% url 'tenants:contact' tenant_path=tenant_path %}" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+        </div>
+      </div>
+
+      <!--Użytkownicy-->
+      <div class="card">
+        <div class="card-header">
+          <strong><i class="mdi mdi-account-multiple-outline font-16 me-1"></i> Użytkownicy Twojej organizacji</strong>
+        </div>
+        <div class="card-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                
+                <th>Użytkownik</th>
+                <th>Informacje</th>
+                
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in tenant_users %}
+              <tr>
+                <td>
+                  {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="img-thumbnail" width="50">
+                  {% else %}
+                    <img src="{% static 'default_avatar.png' %}" alt="{{ user.username }}" class="img-thumbnail" width="50">
+                  {% endif %}<br>
+                  <strong>{{ user.first_name }}  {{ user.last_name }}</strong><br>
+                  <small>{{ user.stanowisko }}</small>
+                </td>
+                
+                
+                <td><i class="mdi mdi-email-multiple-outline font-16 me-1"></i><a href="mailto:{{ user.email }}">{{ user.email }}</a><br>
+                  <i class="mdi mdi-cellphone-iphone font-16 me-1"></i><a href="tel:{{ user.phone_number }}">{{ user.phone_number }}</a>
+                </td>
+                
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- instrukcja -->
+      <div class="card border-primary border mb-3">
+        <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+        <div class="card-body">
+          <small>
+            <p>Aplikacja blogowa w Twoim systemie to wszechstronne narzędzie, które można elastycznie dostosować do potrzeb Twojego zespołu lub działu. Poniżej przedstawiamy dwa główne sposoby, w jakie możesz ją wykorzystać:</p>
+
+            <h5>Zarządzanie Materiałami Działu</h5>
+            <p>
+                Aplikacja blogowa może służyć jako wewnętrzne narzędzie do zarządzania treściami w obrębie jednego działu. 
+                Każdy członek zespołu może tworzyć, edytować i publikować materiały, które będą widoczne dla całego działu. 
+                Dzięki kategoryzacji i statusom, materiały mogą być łatwo organizowane i śledzone na każdym etapie ich przygotowania – od wersji roboczej, przez publikację, aż po archiwizację.
+            </p>
+            <p>
+                <strong>Przykład:</strong> Dział marketingu może używać aplikacji do tworzenia kampanii reklamowych, gdzie każdy post to osobna kampania lub jej element, nad którym pracuje zespół.
+            </p>
+
+            <h5>Przesyłanie Materiałów Pomiędzy Działami</h5>
+            <p>
+                Aplikacja może być również wykorzystana do przesyłania i zatwierdzania materiałów pomiędzy różnymi działami. 
+                Na przykład, dział kreatywny może tworzyć treści, które następnie są przesyłane do działu produkcji lub sprzedaży w celu zatwierdzenia, publikacji lub dalszej obróbki. 
+                Statusy i kategorie pozwalają na przejrzyste zarządzanie przepływem pracy i śledzenie postępów.
+            </p>
+            <p>
+                <strong>Przykład:</strong> Dział techniczny może tworzyć dokumentację produktów, którą dział sprzedaży przegląda i zatwierdza przed jej udostępnieniem klientom.
+            </p>
+            <hr>
+            <center>
+              <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=tenant_path %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=tenant_path %}">Administratorem</a>
+              </small>
+            </center>
+          </small>
+        </div>
+      </div>
+
+
+      
+      
+      
+      </div>
+      <!-- end video -->
+    </div>
+    <!-- end col -->
+  </div>
+  <!--end row -->
+</div>
+<!-- container -->
+
+<!-- Modal do edycji statusu -->
+<div class="modal fade" id="editStatusModal{{ post.pk }}" tabindex="-1" role="dialog" aria-labelledby="editStatusModalLabel{{ post.pk }}" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editStatusModalLabel{{ post.pk }}">Edytuj status posta</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form method="POST" action="#">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select class="form-control" id="status" name="status">
+              <option value="draft" {% if post.status == 'draft' %}selected{% endif %}>Szkic</option>
+              <option value="published" {% if post.status == 'published' %}selected{% endif %}>Opublikowany</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dodaj SweetAlert JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+
+<!-- Wywołaj SweetAlert po kliknięciu przycisku usunięcia -->
+<script type="text/javascript">
+    document.querySelector("#delete-btn").addEventListener("click", function (e) {
+        e.preventDefault();  // Zapobiega domyślnej akcji (wysyłania formularza)
+        const form = this.closest("form");
+
+        Swal.fire({
+            title: 'Czy na pewno chcesz usunąć post?',
+            text: "Tej operacji nie można cofnąć!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'Anuluj',
+            confirmButtonText: 'Tak, usuń to!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();  // Wyślij formularz, jeśli potwierdzono
+            }
+        });
+    });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const deleteButtons = document.querySelectorAll('.delete-category');
+    
+    deleteButtons.forEach(button => {
+      button.addEventListener('click', function () {
+        const deleteUrl = this.dataset.categoryUrl;
+
+        Swal.fire({
+          title: 'Czy na pewno chcesz usunąć tę kategorię?',
+          text: "Tej operacji nie można cofnąć!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Tak, usuń!',
+          cancelButtonText: 'Anuluj'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            // Przekierowanie do widoku usunięcia kategorii
+            window.location.href = deleteUrl;
+          }
+        });
+      });
+    });
+  });
+</script>
+
+{% endblock %}

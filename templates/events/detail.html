@@ -1,0 +1,469 @@
+{% extends "vertical_base.html" %}
+{% load static i18n %}
+{% block head_title %}{% trans "Wydarzenie" %}{% endblock head_title %}
+{% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Wydarzenia</a>
+            </li>
+            <li class="breadcrumb-item active">{{ event.title }}</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Szczegóły wydarzenia</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-md-6 col-xl-3">
+      <div class="widget-rounded-circle card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="avatar-lg rounded-circle bg-light">
+                <i class="fe-calendar font-26 avatar-title text-primary"></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-end">
+                <h3 class="text-dark mt-1">{{ event.start_time|date:"Y-m-d H:i" }}</h3>
+                <p class="text-muted mb-1 text-truncate">Data rozpoczęcia</p>
+              </div>
+            </div>
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+      <!-- end widget-rounded-circle-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-md-6 col-xl-3">
+      <div class="widget-rounded-circle card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="avatar-lg rounded-circle bg-light">
+                <i class="fe-clock font-26 avatar-title text-success"></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-end">
+                <h3 class="text-dark mt-1">{{ event.end_time|date:"Y-m-d H:i" }}</h3>
+                <p class="text-muted mb-1 text-truncate">Data zakończenia</p>
+              </div>
+            </div>
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+      <!-- end widget-rounded-circle-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-md-6 col-xl-3">
+      <div class="widget-rounded-circle card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="avatar-lg rounded-circle bg-light">
+                <i class="fe-bar-chart font-26 avatar-title text-info"></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-end">
+                <h3 class="text-dark mt-1">{{ event.get_priority_display }}</h3>
+                <p class="text-muted mb-1 text-truncate">Priorytet</p>
+              </div>
+            </div>
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+      <!-- end widget-rounded-circle-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          <h5 class="card-title text-white">Zarządzaj wydarzeniem</h5>
+          
+          <a
+            href="{% url 'events:edit_event' tenant_path=request.tenant.schema_name event_id=event.id %}"
+            class="btn btn-light waves-effect waves-light"
+            ><b>EDYTUJ WYDARZENIE</b></a
+          >
+          <!--<button type="button" class="btn btn-light waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#editDateModal">
+            <b>ZMIEŃ DATY WYDARZENIA</b>
+          </button>-->
+        </div>
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+
+  <div class="row">
+    <div class="col-xl-8 col-lg-6">
+      <!-- event card -->
+      <div class="card d-block">
+        <div class="card-body">
+          <div class="dropdown float-end">
+            <a
+              href="#"
+              class="dropdown-toggle arrow-none card-drop"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="dripicons-dots-3"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end">
+              <a href="{% url 'events:edit_event' tenant_path=request.tenant.schema_name event_id=event.id %}" class="dropdown-item">
+                <i class="mdi mdi-pencil me-1"></i>Edytuj
+            </a>
+              <!-- item-->
+              <a href="{% url 'events:delete_event' tenant_path=request.tenant.schema_name event_id=event.id %}" class="dropdown-item"
+                ><i class="mdi mdi-delete me-1"></i>Usuń</a
+              >
+              <!-- item-->
+              
+
+              
+            </div>
+          </div>
+          <!-- event title-->
+          <h3 class="mt-0 font-20">{{ event.title }}</h3>
+          <div class="badge bg-secondary text-light mb-3">{{ event.category }}</div>
+
+          <h5>Opis wydarzenia:</h5>
+
+          <p class="text-muted mb-2">
+            {{ event.description|safe }}
+          </p>
+          <hr>
+          <div class="mb-4">
+            <h5>Cele wydarzenia</h5>
+            {{ event.goals|safe }}
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Data rozpoczęcia</h5>
+                <p><small class="text-muted">{{ event.start_time }}</small></p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Data zakończenia</h5>
+                <p>
+                  <small class="text-muted">{{ event.end_time }}</small>
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Budżet</h5>
+                <p>{{ event.budget }} zł</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="tooltips-container">
+            <h5>Uczestnicy:</h5>
+            {% for user in event.assigned_users.all %}
+            <a
+              href="javascript:void(0);"
+              data-bs-container="#tooltips-container"
+              data-bs-toggle="tooltip"
+              data-bs-placement="top"
+              title="{{ user.username }}"
+              class="d-inline-block"
+            >
+            {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" class="rounded-circle avatar-xs" alt="{{ user.username }}">
+            {% else %}
+                <img src="{% static 'default/default_avatar.png' %}" class="rounded-circle avatar-xs" alt="{{ user.username }}">
+            {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+        <hr>
+
+        
+              <h5>Komentarze</h5>
+              
+              {% for comment in comments %}
+                  <div class="mb-3">
+                      <strong>{{ comment.user.username }}</strong>
+                      <p class="text-muted">{{ comment.created_at|date:"Y-m-d H:i" }}</p>
+                      <p>{{ comment.text }}</p>
+                  </div>
+                  <hr>
+              {% empty %}
+                  <p>Brak komentarzy.</p>
+              {% endfor %}
+      
+              <h6>Dodaj komentarz:</h6>
+              <form method="post">
+                  {% csrf_token %}
+                  {{ form.text }}
+                  <button type="submit" class="btn btn-primary mt-2">Dodaj komentarz</button>
+              </form>
+          
+        
+        <!-- end card-body-->
+       </div>
+      <!-- end card-->
+      </div>
+    <!-- end col -->
+   </div>
+    <div class="col-lg-3 col-xl-4">
+
+      <div class="card border-success border mb-3">
+        <h5 class="card-header">Materiały promocyjne na wydarzeniu</h5>
+        <div class="card-body">
+
+          {% if tenant_plan == 'free' or tenant_plan == 'premium' %}
+              <div class="alert alert-warning">
+                  Ta funkcja jest dostępna tylko dla użytkowników z planem Enterprise lub Ultra.
+              </div>
+          {% else %}
+              
+              {% if materials_used.exists %}
+                
+
+              <h3>Materiały przypisane do wydarzenia</h3>
+              <table class="table">
+                  <thead>
+                      <tr>
+                          <th>Nazwa materiału</th>
+                          <th>Ilość użyta</th>
+                          <th>Zwrotność</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                    {% for usage in materials_used %}
+                    <tr>
+                        <td>{{ usage.material.name }}</td>
+                        <td>{{ usage.quantity_used }}</td>
+                        <td>{% if usage.is_returnable %}
+                          <!-- Ikona ptaszka -->
+                          <span style="color: green;">&#10004;</span> <!-- Zielony ptaszek -->
+                      {% else %}
+                          <!-- Ikona krzyżyka -->
+                          <span style="color: red;">&#10008;</span> <!-- Czerwony krzyżyk -->
+                      {% endif %}</td>
+                    </tr>
+                {% endfor %}
+                  </tbody>
+              </table>
+              {% else %}
+                  <p>Brak przypisanych materiałów do tego wydarzenia.</p>
+              {% endif %}
+            <p><a href="{% url 'events:return_materials' tenant_path=tenant_path event_id=event.id %}" class="btn btn-sm btn-warning"><i class="fe-rotate-ccw"></i> <b>Zwróć materiały do magazynu</b></a></p>
+            <p><a href="{% url 'events:add_material_to_event' tenant_path=tenant_path event_id=event.id %}" class="btn btn-sm btn-success">Dodaj materiały do wydarzenia</a></p>
+          {% endif %}
+          
+      
+        
+        
+          <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl)
+                });
+            });
+         </script>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Załączniki</h5>
+
+          {% if event.attachments %}
+<div class="card mb-1 shadow-none border">
+  <div class="p-2">
+    <div class="row align-items-center">
+      <div class="col-auto">
+        <div class="avatar-sm">
+          <span class="avatar-title badge-soft-primary text-primary rounded">
+            {{ event.attachments.name|slice:"-3:"|upper }} <!-- Display file extension -->
+          </span>
+        </div>
+      </div>
+      <div class="col ps-0">
+        <a href="{{ event.attachments.url }}" class="text-muted fw-bold">{{ event.attachments.name }}</a>
+        <p class="mb-0">{{ event.attachments.size|filesizeformat }}</p> <!-- Display file size -->
+      </div>
+      <div class="col-auto">
+        <a href="{{ event.attachments.url }}" class="btn btn-link btn-lg text-muted">
+          <i class="dripicons-download"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h5>Powiązany projekt</h5>
+          {% if event.project %}
+      <p>Projekt: <a href="{% url 'projects:project_detail' tenant_path=tenant_path pk=event.project.id %}">{{ event.project.title }}</a></p>
+    {% else %}
+      <p>Brak powiązanego projektu.</p>
+    {% endif %}
+        </div>
+      </div>
+    
+    </div>
+  
+  <!-- end row -->
+</div>
+<!-- container -->
+
+
+<!-- Modal -->
+<div class="modal fade" id="editDateModal" tabindex="-1" aria-labelledby="editDateModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editDateModalLabel">Edytuj datę wydarzenia</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+       
+        <form method="post" id="editDateForm" action="{% url 'events:very_simple_edit_event3' tenant_path=tenant.schema_name event_id=event.id %}">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="start_time" class="form-label">Data rozpoczęcia</label>
+            <input type="datetime-local" class="form-control" name="start_time" id="start_time" value="{{ event.start_time|date:'Y-m-d\TH:i' }}">
+          </div>
+          <div class="mb-3">
+            <label for="end_time" class="form-label">Data zakończenia</label>
+            <input type="datetime-local" class="form-control" name="end_time" id="end_time" value="{{ event.end_time|date:'Y-m-d\TH:i' }}">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zamknij</button>
+        <button type="submit" form="editDateForm" class="btn btn-primary">Zapisz zmiany</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addParticipantModal" tabindex="-1" role="dialog" aria-labelledby="addParticipantModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addParticipantModalLabel">Dodaj uczestników do wydarzenia</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Zamknij">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Lista użytkowników -->
+        <form id="addParticipantsForm" data-action="{% url 'events:add_participants' tenant_path=tenant_path event_id=event.id %}">
+          <div id="participants-list">
+            <!-- Tutaj zostanie wczytana lista użytkowników -->
+          </div>
+          <button type="submit" class="btn btn-success">Dodaj wybrane osoby</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_javascript %}
+<script>
+  $(document).ready(function() {
+      console.log('JavaScript działa poprawnie');
+      
+      // Obsługa otwierania modala
+      $('#addParticipantModal').on('show.bs.modal', function (event) {
+          var button = $(event.relatedTarget);
+          var eventId = button.data('event-id');
+          var tenantPath = button.data('tenant-path');
+          
+          console.log('Przycisk został kliknięty');
+          console.log('Event ID:', eventId);
+          console.log('Tenant Path:', tenantPath);
+          
+          // Wywołanie AJAX do pobrania listy dostępnych użytkowników
+          $.ajax({
+              url: '/' + tenantPath + '/wydarzenie/' + eventId + '/lista-uczestnikow/',
+              type: 'GET',
+              success: function(data) {
+                  console.log('Pobrano użytkowników:', data);
+                  $('#participants-list').empty();
+                  // Wyświetlanie listy użytkowników w modalu
+                  $.each(data, function(index, user) {
+                      $('#participants-list').append(
+                          '<div class="form-check">' +
+                          '<input class="form-check-input" type="checkbox" value="' + user.id + '" id="user' + user.id + '">' +
+                          '<label class="form-check-label" for="user' + user.id + '">' + user.name + '</label>' +
+                          '</div>'
+                      );
+                  });
+              },
+              error: function(xhr, status, error) {
+                  console.log('Błąd pobierania użytkowników:', error);
+              }
+          });
+      });
+
+      // Obsługa zatwierdzenia formularza i wysyłania uczestników do serwera
+      $('#addParticipantsForm').submit(function(e) {
+          e.preventDefault();
+          var selectedUsers = [];
+          $('#participants-list input:checked').each(function() {
+              selectedUsers.push($(this).val());
+          });
+          
+          console.log('Wybrani użytkownicy:', selectedUsers);
+          
+          // Wywołanie AJAX do dodania uczestników do wydarzenia
+          $.ajax({
+              url: $(this).data('action'),
+              method: 'POST',
+              data: {
+                  'selected_users': selectedUsers,
+                  'csrfmiddlewaretoken': '{{ csrf_token }}'
+              },
+              success: function(data) {
+                  console.log('Odpowiedź serwera:', data);
+                  if (data.status === 'success') {
+                      alert('Uczestnicy zostali dodani!');
+                      $('#addParticipantModal').modal('hide');
+                      location.reload();  // Odświeżenie strony po dodaniu uczestników
+                  }
+              },
+              error: function(xhr, status, error) {
+                  console.log('Błąd dodawania uczestników:', error);
+              }
+          });
+      });
+  });
+</script>
+
+{% endblock %}

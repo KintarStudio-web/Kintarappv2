@@ -1,0 +1,527 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Projekt" %}{% endblock head_title %} 
+{% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Projekty</a>
+            </li>
+            <li class="breadcrumb-item active">Nazwa projektu</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Szczegóły projektu</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-md-6 col-xl-3">
+      <div class="widget-rounded-circle card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="avatar-lg rounded-circle bg-light">
+                <i class="fe-list font-26 avatar-title text-primary"></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-end">
+                <h3 class="text-dark mt-1">
+                  <span data-plugin="counterup">{{ total_tasks }}</span>
+                </h3>
+                <p class="text-muted mb-1 text-truncate">Wszystkich zadań</p>
+              </div>
+            </div>
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+      <!-- end widget-rounded-circle-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-md-6 col-xl-3">
+      <div class="widget-rounded-circle card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="avatar-lg rounded-circle bg-light">
+                <i
+                  class="fe-check-square font-26 avatar-title text-success"
+                ></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-end">
+                <h3 class="text-dark mt-1">
+                  <span data-plugin="counterup">{{ completed_tasks }}</span>
+                </h3>
+                <p class="text-muted mb-1 text-truncate">
+                  Zakończonych zadań
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+      <!-- end widget-rounded-circle-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-md-6 col-xl-3">
+      <div class="widget-rounded-circle card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="avatar-lg rounded-circle bg-light">
+                <i class="fe-users font-26 avatar-title text-info"></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-end">
+                <h3 class="text-dark mt-1">
+                  <span data-plugin="counterup"></span>
+                </h3>
+                <p class="text-muted mb-1 text-truncate">Wszystkich uczestników</p>
+              </div>
+            </div>
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+      <!-- end widget-rounded-circle-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          <h5 class="card-title text-white">Przejdź do tablicy zadań</h5>
+          
+          <a
+            href="{% url 'projects:project_kanban' tenant_path=request.tenant.schema_name project_id=project.id %}"
+            class="btn btn-light waves-effect waves-light"
+            ><b>PRZEJDŹ DO ZADAŃ</b></a
+          >
+        </div>
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+
+  <div class="row">
+    <div class="col-xl-8 col-lg-6">
+      <!-- project card -->
+      <div class="card d-block">
+        <div class="card-body">
+          <div class="dropdown float-end">
+            <a
+              href="#"
+              class="dropdown-toggle arrow-none card-drop"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="dripicons-dots-3"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end">
+              <!-- item-->
+              <a href="{% url 'projects:project_edit' tenant_path=request.tenant.schema_name pk=project.pk %}" class="dropdown-item"
+                ><i class="mdi mdi-pencil me-1"></i>Edytuj</a
+              >
+              <!-- item-->
+              <a href="#" class="dropdown-item" onclick="confirmDelete({{ project.pk }})"
+                ><i class="mdi mdi-delete me-1"></i>Usuń</a
+              >
+              <a href="#" class="dropdown-item" onclick="showStatusForm({{ project.pk }}, '{{ project.status }}')"><i class="mdi mdi-alert-circle me-1"></i> Zmień status</a>
+             
+              
+            </div>
+          </div>
+          <!-- project title-->
+          <h3 class="mt-0 font-20">{{ project.title }}</h3>
+          <div class="badge {% if project.status == 'ongoing' %} bg-soft-info text-info 
+          {% elif project.status == 'completed' %} bg-soft-success text-success 
+          {% elif project.status == 'on_hold' %} bg-soft-warning text-warning 
+          {% elif project.status == 'cancelled' %} bg-soft-danger text-danger 
+          {% elif project.status == 'archived' %} bg-soft-secondary text-secondary 
+          {% else %} bg-soft-dark text-dark 
+          {% endif %} mb-3">
+        {{ project.get_status_display }}
+          </div>
+
+          <h5>Opis projektu:</h5>
+
+          <p class="text-muted mb-2">
+            {{ project.description|safe }}
+          </p>
+
+         
+
+          <div class="mb-4">
+            <h5>Tagi</h5>
+            <div class="text-uppercase">
+            {% for tag in project.tags.all %}
+            <a href="#" class="badge badge-soft-primary me-1">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Data rozpoczęcia</h5>
+                <p><small class="text-muted">{{ project.start_date }}</small></p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Deadline</h5>
+                <p>
+                  <small class="text-muted">{{ project.end_date }}</small>
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mb-4">
+                <h5>Budżet</h5>
+                <p>{{ project.budget }} zł</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="tooltips-container">
+            <h5>Członkowie zepsołu projektu:</h5>
+            
+      
+          </div>
+        </div>
+        <!-- end card-body-->
+      </div>
+      <!-- end card-->
+
+      <div class="card mb-3">
+        <div class="card-body">
+            <h4 class="mt-0 mb-3">Komentarze ({{ comments.count }})</h4>
+    
+            <!-- Formularz dodawania komentarza -->
+            <form method="post" class="comment-form">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="comment-body" class="form-label">Dodaj komentarz</label>
+                    {{ comment_form.content }}
+                </div>
+    
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary">Dodaj komentarz</button>
+                </div>
+            </form>
+    
+            <!-- Wyświetlanie komentarzy -->
+            <div class="mt-4">
+                {% for comment in comments %}
+                <div class="align-items-start mb-1">
+                    <div class="w-100">
+                        <h5 class="mt-0">{{ comment.author.username }}</h5>
+                        <p class="text-muted">{{ comment.content|safe }}</p>
+                        <small class="text-muted">dodano: <b>{{ comment.created_at|date:"d M Y H:i" }}</b></small>
+                    </div>
+                </div>
+                {% empty %}
+                <p>Brak komentarzy.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+      <!-- end card-->
+    </div>
+    <!-- end col -->
+
+    <div class="col-lg-6 col-xl-4">
+      
+      <div class="card">
+        <div class="card-body">
+          <div class="card-widgets">
+            
+            <a data-bs-toggle="collapse" href="#cardCollpase5" role="button" aria-expanded="false"
+                aria-controls="cardCollpase5"><i class="mdi mdi-minus"></i></a>
+            <a href="javascript: void(0);" data-toggle="remove"><i class="mdi mdi-close"></i></a>
+        </div>
+
+        <h4 class="header-title mb-0">Progres zadań w tym tygodniu
+          
+        </h4>
+
+        <div id="cardCollpase5" class="collapse pt-3 show">
+            <div class="mt-3 chartjs-chart" style="height: 320px">
+              <canvas id="weekly-task-chart"></canvas>
+            </div>
+        </div>
+        </div>
+    </div>
+      <!-- end card-->
+
+      <div class="card">
+        <div class="card-body">
+
+          <div class="card-widgets">
+            
+            <a data-bs-toggle="collapse" href="#cardCollpase6" role="button" aria-expanded="false"
+                aria-controls="cardCollpase5"><i class="mdi mdi-minus"></i></a>
+            <a href="javascript: void(0);" data-toggle="remove"><i class="mdi mdi-close"></i></a>
+        </div>
+
+        <h4 class="header-title mb-0">Progres zadań w tym miesiącu
+          
+        </h4>
+
+
+
+        <div id="cardCollpase6" class="collapse pt-3 show">
+            <div class="mt-3 chartjs-chart" style="height: 320px">
+              <canvas id="monthly-task-chart"></canvas>
+            </div>
+        </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+
+          <div class="card-widgets">
+            
+            <a data-bs-toggle="collapse" href="#cardCollpase7" role="button" aria-expanded="false"
+                aria-controls="cardCollpase5"><i class="mdi mdi-minus"></i></a>
+            <a href="javascript: void(0);" data-toggle="remove"><i class="mdi mdi-close"></i></a>
+        </div>
+
+        <h4 class="header-title mb-0">Progres zadań w tym kwartale
+          
+        </h4>
+        
+        <div id="cardCollpase7" class="collapse pt-3 show">
+            <div class="mt-3 chartjs-chart" style="height: 320px">
+              <canvas id="quarterly-task-chart"></canvas>
+            </div>
+        </div>
+        </div>
+    </div>
+
+      
+
+
+    </div>
+  </div>
+  <!-- end row -->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+
+<!-- Third party js -->
+<script src="{% static 'libs/chart.js/Chart.bundle.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<script>
+  // Weekly Task Completion Chart
+  var ctxWeekly = document.getElementById('weekly-task-chart').getContext('2d');
+  var weeklyChart = new Chart(ctxWeekly, {
+      type: 'line',
+      data: {
+          labels: {{ task_completion_days|safe }},  // Labels for each day of the current week
+          datasets: [{
+              label: 'Zadania ukończone',
+              data: {{ task_completion_counts|safe }},  // Task completion data for each day
+              borderColor: 'rgba(75, 192, 192, 1)',
+              backgroundColor: 'rgba(75, 192, 192, 0.2)',
+              borderWidth: 2
+          }]
+      },
+      options: {
+          scales: {
+              y: {
+                  beginAtZero: true
+              }
+          }
+      }
+  });
+
+  // Monthly Task Completion Chart
+  var ctxMonthly = document.getElementById('monthly-task-chart').getContext('2d');
+  var monthlyChart = new Chart(ctxMonthly, {
+      type: 'line',
+      data: {
+          labels: {{ task_completion_month_days|safe }},  // Labels for each day of the current month
+          datasets: [{
+              label: 'Zadania ukończone',
+              data: {{ task_completion_month_counts|safe }},  // Task completion data for each day of the month
+              borderColor: 'rgba(54, 162, 235, 1)',
+              backgroundColor: 'rgba(54, 162, 235, 0.2)',
+              borderWidth: 2
+          }]
+      },
+      options: {
+          scales: {
+              y: {
+                  beginAtZero: true
+              }
+          }
+      }
+  });
+
+  // Quarterly Task Completion Chart
+  var ctxQuarterly = document.getElementById('quarterly-task-chart').getContext('2d');
+  var quarterlyChart = new Chart(ctxQuarterly, {
+      type: 'line',
+      data: {
+          labels: {{ task_completion_quarter_days|safe }},  // Labels for each day of the current quarter
+          datasets: [{
+              label: 'Zadania ukończone',
+              data: {{ task_completion_quarter_counts|safe }},  // Task completion data for each day of the quarter
+              borderColor: 'rgba(255, 206, 86, 1)',
+              backgroundColor: 'rgba(255, 206, 86, 0.2)',
+              borderWidth: 2
+          }]
+      },
+      options: {
+          scales: {
+              y: {
+                  beginAtZero: true
+              }
+          }
+      }
+  });
+</script>
+
+<script>
+  const tenantPath = "{{ request.tenant.schema_name }}";
+</script>
+
+<script>
+  function showStatusForm(projectId, currentStatus) {
+      Swal.fire({
+          title: 'Zmień status projektu',
+          html: `
+              <form id="status-form">
+                  <div style="text-align: left;">
+                      <label><input type="radio" name="status" value="ongoing" ${currentStatus === 'ongoing' ? 'checked' : ''}> W trakcie</label><br>
+                      <label><input type="radio" name="status" value="completed" ${currentStatus === 'completed' ? 'checked' : ''}> Zakończone</label><br>
+                      <label><input type="radio" name="status" value="on_hold" ${currentStatus === 'on_hold' ? 'checked' : ''}> Wstrzymano</label><br>
+                      <label><input type="radio" name="status" value="cancelled" ${currentStatus === 'cancelled' ? 'checked' : ''}> Anulowano</label><br>
+                      <label><input type="radio" name="status" value="archived" ${currentStatus === 'archived' ? 'checked' : ''}> Archiwum</label>
+                  </div>
+              </form>
+          `,
+          showCancelButton: true,
+          confirmButtonText: 'Zapisz zmiany',
+          preConfirm: () => {
+              const status = Swal.getPopup().querySelector('input[name="status"]:checked').value;
+              return fetch("{% url 'projects:project_update_status' tenant_path=request.tenant.schema_name %}", {
+                  method: 'POST',
+                  headers: {
+                      'Content-Type': 'application/json',
+                      'X-CSRFToken': '{{ csrf_token }}',
+                  },
+                  body: JSON.stringify({
+                      project_id: projectId,
+                      status: status
+                  })
+              })
+              .then(response => {
+                  if (!response.ok) {
+                      throw new Error(response.statusText);
+                  }
+                  return response.json();
+              })
+              .catch(error => {
+                  Swal.showValidationMessage(`Request failed: ${error}`);
+              });
+          }
+      }).then((result) => {
+          if (result.isConfirmed) {
+              Swal.fire('Zmieniono!', 'Status projektu został zaktualizowany.', 'success').then(() => {
+                  window.location.reload();  // Przeładuj stronę, aby zaktualizować status
+              });
+          }
+      });
+  }
+  </script>
+
+<script>
+function addTeamMembers(projectId) {
+    Swal.fire({
+        title: 'Dodaj osoby do projektu',
+        html: `
+            <form id="team-members-form">
+                <div style="text-align: left;">
+                    {% for user in available_users %}
+                        <label><input type="checkbox" name="team_members" value="{{ user.pk }}"> {{ user.username }}</label><br>
+                    {% endfor %}
+                </div>
+            </form>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'Dodaj osoby',
+        cancelButtonText: 'Anuluj',
+        preConfirm: () => {
+            const selectedMembers = Array.from(document.querySelectorAll('input[name="team_members"]:checked')).map(el => el.value);
+            if (selectedMembers.length === 0) {
+                Swal.showValidationMessage('Musisz wybrać co najmniej jedną osobę!');
+                return false;
+            }
+            return fetch(`/{{ request.tenant.schema_name }}/projekty/add_members/${projectId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+                body: JSON.stringify({
+                    team_members: selectedMembers
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(response.statusText);
+                }
+                return response.json();
+            })
+            .catch(error => {
+                Swal.showValidationMessage(`Dodawanie nie powiodło się: ${error}`);
+            });
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire('Dodano!', 'Osoby zostały dodane do projektu.', 'success').then(() => {
+                window.location.reload();  // Przeładuj stronę po dodaniu osób
+            });
+        }
+    });
+}
+  </script>
+
+<script>
+  // Sprawdzamy, czy są jakieś wiadomości z Django messages i wyświetlamy je w SweetAlert
+  {% if messages %}
+      {% for message in messages %}
+          Swal.fire({
+              title: 'Sukces!',
+              text: "{{ message }}",
+              icon: 'success',
+              showConfirmButton: false,
+              timer: 2000
+          });
+      {% endfor %}
+  {% endif %}
+</script>
+{% endblock %}

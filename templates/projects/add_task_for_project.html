@@ -1,0 +1,211 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Utwórz zadanie" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+{% if form %}
+        {{ form.media }}  <!-- Załadowanie plików multimedialnych CKEditor, jeśli formularz zawiera pole RichText -->
+{% endif %}
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Projekty</a>
+            </li>
+            <li class="breadcrumb-item active">Utwórz zadanie</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Utwórz Zadanie </h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-sm-12 col-lg-6">
+
+      {% if form.errors %}
+<div class="alert alert-danger">
+    <strong>Wystąpiły błędy w formularzu:</strong>
+    <ul>
+        {% for field, errors in form.errors.items %}
+            <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+      <div class="card">
+        <div class="card-body">
+          
+          <div class="row mt-3">
+            <div class="col-sm-12 col-lg-12">
+              <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                 <!-- Dodaj ukryte pole przekazujące ID projektu -->
+                 <!--<input type="hidden" name="project" value="{{ project.id }}">-->
+                 
+                 <!-- Pole wyboru projektu -->
+                <div class="mb-3">
+                  <label for="project" class="form-label">Zadanie dodawane do projektu: </label>
+                  {{ form.project }}
+                  {% if form.project.errors %}
+                      <div class="text-danger">{{ form.project.errors|join:", " }}</div>
+                  {% endif %}
+                </div>
+                
+                <!-- Tytuł zadania -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Tytuł zadania:</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                        <div class="text-danger">{{ form.title.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+        
+                <!-- Opis zadania -->
+                <div class="mb-3">
+                  <label for="description" class="form-label">Opis projektu:</label>
+                  {{ form.description }}
+                  {% if form.description.errors %}
+                      <div class="text-danger">{{ form.description.errors|join:", " }}</div>
+                  {% endif %}
+              </div>
+
+        
+                <!-- Przypisani użytkownicy -->
+                <div class="mb-3">
+                  <label for="assigned_to" class="form-label">Przypisani użytkownicy:</label>
+                  <select name="assigned_to" id="assigned_to" class="form-control select2" multiple="multiple">
+                      {% for user in form.fields.assigned_to.queryset %}
+                          <option value="{{ user.id }}" {% if user.id|stringformat:"s" in selected_users %}selected{% endif %}>
+                              {{ user.username }}
+                          </option>
+                      {% endfor %}
+                  </select>
+                  {% if form.assigned_to.errors %}
+                      <div class="text-danger">{{ form.assigned_to.errors|join:", " }}</div>
+                  {% endif %}
+              </div>
+        
+                <!-- Data ukończenia -->
+                <div class="mb-3">
+                    <label for="due_date" class="form-label">Data ukończenia:</label>
+                    {{ form.due_date }}
+                    {% if form.due_date.errors %}
+                        <div class="text-danger">{{ form.due_date.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+        
+                <!-- Plik -->
+                <div class="mb-3">
+                    <label for="file" class="form-label">Załącz plik:</label>
+                    {{ form.file }}
+                    {% if form.file.errors %}
+                        <div class="text-danger">{{ form.file.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+        
+                <!-- Dodatkowe materiały -->
+                <div class="mb-3">
+                    <label for="additional_materials" class="form-label">Dodatkowe materiały:</label>
+                    {{ form.additional_materials }}
+                    {% if form.additional_materials.errors %}
+                        <div class="text-danger">{{ form.additional_materials.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+        
+                <!-- Status -->
+                <div class="mb-3">
+                    <label for="status" class="form-label">Status zadania:</label>
+                    {{ form.status }}
+                    {% if form.status.errors %}
+                        <div class="text-danger">{{ form.status.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+        
+                <!-- Priorytet -->
+                <div class="mb-3">
+                    <label for="priority" class="form-label">Priorytet zadania:</label>
+                    {{ form.priority }}
+                    {% if form.priority.errors %}
+                        <div class="text-danger">{{ form.priority.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+        
+                <button type="submit" class="btn btn-primary">Dodaj zadanie</button>
+                <a href="{% url 'projects:project_detail' tenant_path=request.tenant.schema_name pk=project.id %}" class="btn btn-secondary">Powrót do projektu</a>
+            </form>
+              <hr>
+              <a href="{% url 'projects:project_detail' tenant_path=request.tenant.schema_name pk=project.id %}">Powrót do szczegółów projektu</a>
+
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+
+<script>
+  $(document).ready(function() {
+      // Inicjalizacja select2 dla pola użytkowników
+      $('#assigned_to').select2({
+          placeholder: "Wybierz użytkowników",
+          allowClear: true
+      });
+  });
+</script>
+
+<script src="{% static 'js/tinymce/tinymce.min.js' %}"></script>
+<script>
+  tinymce.init({
+    selector: 'textarea',  // Zainicjuj TinyMCE na wszystkich polach textarea
+    menubar: false,
+    plugins: 'lists link image preview',
+    toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright | outdent indent | link image',
+    height: 300
+  });
+</script>
+{% endblock %}

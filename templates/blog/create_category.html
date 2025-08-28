@@ -1,0 +1,122 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Nowa Kategoria" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Blog</a>
+            </li>
+            <li class="breadcrumb-item active">Utwórz kategorię</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Dodaj nową kategorię postów</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-12 text-center">
+              
+                
+                {% if messages %}
+                <div>
+                    {% for message in messages %}
+                    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Dodaj kategorię</button>
+                </form>
+            
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+
+    <!-- instrukcja -->
+    <div class="col-6">
+    <div class="card border-primary border mb-3">
+      <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+      <div class="card-body">
+        <small>
+          <h5> <i data-feather="award" class="icon"></i> Dlaczego warto korzystać z punktów w kategoriach?</h5>
+          <p>
+            Punkty w kategoriach to proste, a zarazem potężne narzędzie, które pozwala na bardziej zróżnicowaną i motywującą organizację treści w Twojej aplikacji blogowej. Dzięki punktom możesz nagradzać autorów za ich wkład w tworzenie materiałów, co nie tylko zwiększa ich zaangażowanie, ale również wprowadza zdrową rywalizację w zespole.
+          </p>
+          <p>
+            Możliwość przypisywania punktów do różnych kategorii pozwala na elastyczne zarządzanie priorytetami i celami zespołu. Dział marketingu może na przykład nagradzać za tworzenie kluczowych treści, które są strategiczne dla firmy, podczas gdy inne działy mogą skupić się na różnych aspektach tworzenia wartościowych materiałów.
+          </p>
+          <p>
+            Zastosowanie tej funkcji może przynieść dodatkową wartość Twojemu zespołowi, poprawiając nie tylko jakość tworzonych materiałów, ale także satysfakcję z pracy. Spróbuj przypisać punkty do swoich kategorii i zobacz, jak Twoi pracownicy zareagują na dodatkową motywację!
+          </p>
+          <hr>
+          <center>
+            <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=tenant_path %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+              <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=tenant_path %}">Administratorem</a>
+            </small>
+          </center>
+        </small>
+      </div>
+    </div>
+  </div>
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "vertical_base.html" %} 
+{% load static i18n %} 
+{% block head_title%}{% trans "Dodaj materiał" %}{% endblock head_title %}
+{% block extra_css %}
+<!-- third party css -->
+<link
+  href="{% static 'libs/dropzone/min/dropzone.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/select2/css/select2.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<link
+  href="{% static 'libs/flatpickr/flatpickr.min.css' %}"
+  rel="stylesheet"
+  type="text/css"
+/>
+<!-- third party css end -->
+{% endblock %}
+ {% block content %}
+<!-- Start Content-->
+<div class="container-fluid">
+  <!-- start page title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Start</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="javascript: void(0);">Eventy</a>
+            </li>
+            <li class="breadcrumb-item active">Dodaj materiał</li>
+          </ol>
+        </div>
+        <h4 class="page-title">Dodaj materiał do wydarzenia</h4>
+      </div>
+    </div>
+  </div>
+  <!-- end page title -->
+
+  <div class="row">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-body">
+          
+
+          <div class="row mt-3">
+            <div class="col-12 text-center">
+                <h3>Dodaj materiały do wydarzenia: {{ event.title }}</h3>
+
+                <form method="post">
+                  {% csrf_token %}
+                  <table class="table">
+                      <thead>
+                          <tr>
+                              <th>Nazwa materiału</th>
+                              <th>Dostępna ilość</th>
+                              <th>Wybierz ilość do przypisania</th>
+                              <th style="width:10%;">Czy zwrotne?</th>  <!-- Dodajemy nową kolumnę -->
+                          </tr>
+                      </thead>
+                      <tbody>
+                          {% for material in materials %}
+                              <tr>
+                                  <td>{{ material.name }}</td>
+                                  <td>{{ material.available_quantity }}</td>
+                                  <td>
+                                      <input type="number" name="quantity_{{ material.id }}" min="0" max="{{ material.available_quantity }}" class="form-control" />
+                                  </td>
+                                  <td>
+                                      <!-- Checkbox dla zwrotności materiału -->
+                                      <input type="checkbox" name="is_returnable_{{ material.id }}" />
+                                  </td>  
+                              </tr>
+                          {% endfor %}
+                      </tbody>
+                  </table>
+                  <button type="submit" class="btn btn-primary">Przypisz materiały do wydarzenia</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- end card-body -->
+      </div>
+      <!-- end card-->
+    </div>
+    <!-- end col-->
+
+    <div class="col-sm-6 col-lg-3">
+
+      <!-- instrukcja -->
+      <div class="card border-primary border mb-3">
+        <div class="card-header"><small> <i data-feather="help-circle" class="icons-xs icon-dual"></i> Szybka pomoc</small></div>
+        <div class="card-body">
+          <small>
+            
+
+            <h5>Materiały promocyjne na wydarzeniach</h5>
+            <p>
+              Z listy materiałów dostępnych w twojej organizacji wybierz te, które będą Ci potrzebne na wydarzeniu.
+            </p>
+            <p>
+              <strong class="'text-primary">Pamiętaj!</strong> Zaznacz jeśli użyte materiały są zwrotne / wielokrotnego użytku jak np. rollup, instalacja itd. W tedy będzież mógł użyć opcji automatycznego zwrotu materiałów do magazynu.
+            </p>
+            <p>
+              Nie zaznaczaj tej opcji jeśli materiały nie są wielokrotnego użytku jak foldery, gadżety itd.
+            </p>
+            <hr>
+            <center>
+              <span class="badge badge-soft-warning rounded-pill">Uwaga</span></span><small> Jeśli potrzebujesz pomocy techniczenej odwiedź <a href="{% url 'faqs' tenant_path=tenant_path %}"> <i data-feather="help-circle" class="icons-xs"></i> Centrum Pomocy</a>
+                <br>lub skontaktuj się z <a href="{% url 'tenants:contact' tenant_path=tenant_path %}">Administratorem</a>
+              </small>
+            </center>
+          </small>
+        </div>
+      </div>
+
+      <div class="card text-white bg-primary text-xs-center">
+        <div class="card-body">
+          <strong>Biznes pod kontrolą!</strong>
+          <p>Chcesz mieć ten system na wyłączność w swojej firmie? Skontaktuj się z nami, aby zamówić i dostosować go do swoich potrzeb!</p>
+          <a href="{% url 'tenants:contact' tenant_path=tenant_path %}" class="btn btn-sm btn-light waves-effect">Napisz do nas</a>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+  <!-- end row-->
+</div>
+<!-- container -->
+{% endblock %} {% block extra_javascript %}
+<!-- Third party js -->
+<script src="{% static 'libs/dropzone/min/dropzone.min.js' %}"></script>
+<script src="{% static 'libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'libs/flatpickr/flatpickr.min.js' %}"></script>
+<!-- Third party js ends -->
+
+<!-- Init js -->
+<script src="{% static 'js/pages/create-project.init.js' %}"></script>
+<!-- Init js end -->
+{% endblock %}
